@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MKO — Painel Operacional</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -25,6 +26,7 @@
       justify-content: space-between;
       gap: 24px;
       z-index: 2;
+      flex-shrink: 0;
     }
     .brand h2 { margin: 0 0 4px; font-size: 20px; color: #ffffff; letter-spacing: 0.4px; }
     .brand p { margin: 0; font-size: 12px; color: #94a3b8; }
@@ -82,6 +84,7 @@
       cursor: pointer;
     }
     button.logout:hover { background: #b91c1c; }
+
     main {
       flex: 1;
       padding: 32px;
@@ -90,17 +93,19 @@
       background-position: center;
       background-repeat: no-repeat;
       transition: background-image 0.35s ease;
+      overflow-x: auto;
     }
     main.bg-transporte {
       background-image:
-        linear-gradient(rgba(241, 245, 249, 0.86), rgba(241, 245, 249, 0.90)),
+        linear-gradient(rgba(241, 245, 249, 0.88), rgba(241, 245, 249, 0.92)),
         url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80");
     }
     main.bg-turismo {
       background-image:
-        linear-gradient(rgba(255, 251, 235, 0.84), rgba(241, 245, 249, 0.88)),
+        linear-gradient(rgba(255, 251, 235, 0.86), rgba(241, 245, 249, 0.90)),
         url("https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=1600&q=80");
     }
+
     header { margin-bottom: 24px; }
     .unit-pill {
       display: inline-block;
@@ -115,13 +120,14 @@
     .unit-pill.turismo { background: #fef3c7; color: #92400e; }
     header h1 { margin: 0 0 6px; font-size: 26px; color: #0a2540; }
     header p { margin: 0; color: #334155; font-size: 14px; font-weight: 500; }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 18px;
     }
     .card {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid #cbd5e1;
       border-radius: 12px;
       padding: 20px;
@@ -140,6 +146,129 @@
       padding: 3px 8px;
       border-radius: 6px;
     }
+
+    /* Matrizes de Dados — Abas e Round-Trip */
+    .matrix-panel {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+    }
+    .subtab {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .subtab:hover { background: #e2e8f0; }
+    .subtab.active {
+      background: #0a2540;
+      color: #ffffff;
+      border-color: #0a2540;
+    }
+    .rt-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .rt-header h2 { margin: 0; font-size: 19px; color: #0a2540; }
+    .rt-header small { color: #64748b; font-size: 12px; display: block; margin-top: 2px; }
+    .rt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-download { background: #0a2540; color: #fff; }
+    .btn-download:hover:not(:disabled) { background: #163659; }
+    .btn-upload { background: #1d4ed8; color: #fff; }
+    .btn-upload:hover:not(:disabled) { background: #1e40af; }
+    .btn-import { background: #059669; color: #fff; }
+    .btn-import:hover:not(:disabled) { background: #047857; }
+    .rt-note {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+    .rt-status {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .rt-status.info { display: block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .rt-status.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .rt-status.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .rt-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pill-stat {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pill-new { background: #dbeafe; color: #1e40af; }
+    .pill-upd { background: #fef3c7; color: #92400e; }
+    .pill-err { background: #fee2e2; color: #991b1b; }
+    .pill-same { background: #e2e8f0; color: #475569; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; white-space: nowrap; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; }
+    tr.row-new td { background: #f0f9ff; }
+    tr.row-upd td { background: #fffbeb; }
+    tr.row-err td { background: #fef2f2; color: #991b1b; }
+    .row-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .row-badge.novo { background: #dbeafe; color: #1e40af; }
+    .row-badge.alterado { background: #fef3c7; color: #92400e; }
+    .row-badge.erro { background: #fee2e2; color: #991b1b; }
+    .row-badge.igual { background: #e2e8f0; color: #475569; }
   </style>
 </head>
 <body>
@@ -154,6 +283,7 @@
         <div class="nav-group-title">MKO Transporte</div>
         <nav>
           <button class="nav-item active" data-unit="transporte" data-section="visao" type="button">Visão Geral</button>
+          <button class="nav-item" data-unit="transporte" data-section="matrizes" type="button">Matrizes de Dados</button>
           <button class="nav-item" data-unit="transporte" data-section="rotas" type="button">Rotas e CEPs</button>
           <button class="nav-item" data-unit="transporte" data-section="custos" type="button">Custos e Lucro Presumido</button>
           <button class="nav-item" data-unit="transporte" data-section="crm" type="button">CRM e Contratos</button>
@@ -186,13 +316,118 @@
       <p id="section-desc">Fretamento contínuo, corredores universitários e unit economics no Supabase.</p>
     </header>
 
-    <section class="grid" id="cards-grid"></section>
+    <section id="content-area"></section>
   </main>
 
   <script>
     const SUPABASE_URL = "https://fswtjkuxyyfvoiduvbwi.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_RlQVjAAWZeqBOzl-nbjD3w_GIiJ4Iov";
+    const SUPABASE_ANON_KEY = "sb_publishable_RlQVjAAWZeqB0zl-nbjD3w_GIiJ4Iov";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Definição dos 6 subgrupos de Matrizes de Dados (padrão round-trip)
+    const MATRICES = {
+      rotas: {
+        label: "Rotas",
+        table: "mko_rotas",
+        key: "codigo_rota",
+        columns: ["codigo_rota", "nome_rota", "origem_cep", "destino_cep", "km_ida_volta", "status"],
+        required: ["codigo_rota", "nome_rota"],
+        numeric: ["km_ida_volta"],
+        sample: {
+          codigo_rota: "RT-001",
+          nome_rota: "Pinheiros - Campus USP",
+          origem_cep: "05422-000",
+          destino_cep: "05508-000",
+          km_ida_volta: 24.5,
+          status: "ativa"
+        }
+      },
+      veiculos: {
+        label: "Veículos",
+        table: "mko_veiculos",
+        key: "placa",
+        columns: ["placa", "modelo", "tipo", "capacidade", "consumo_km_l", "status"],
+        required: ["placa", "modelo"],
+        numeric: ["capacidade", "consumo_km_l"],
+        sample: {
+          placa: "ABC1D23",
+          modelo: "Mercedes Sprinter",
+          tipo: "van",
+          capacidade: 15,
+          consumo_km_l: 8.5,
+          status: "ativo"
+        }
+      },
+      alunos: {
+        label: "Alunos",
+        table: "mko_alunos",
+        key: "matricula",
+        columns: ["matricula", "nome", "cep", "instituicao", "codigo_rota", "status"],
+        required: ["matricula", "nome"],
+        numeric: [],
+        sample: {
+          matricula: "AL-0001",
+          nome: "Exemplo Aluno",
+          cep: "05422-000",
+          instituicao: "Faculdade Exemplo",
+          codigo_rota: "RT-001",
+          status: "ativo"
+        }
+      },
+      motoristas: {
+        label: "Motoristas",
+        table: "mko_motoristas",
+        key: "codigo_motorista",
+        columns: ["codigo_motorista", "nome", "cnh_categoria", "telefone", "comissao_pct", "status"],
+        required: ["codigo_motorista", "nome"],
+        numeric: ["comissao_pct"],
+        sample: {
+          codigo_motorista: "MT-001",
+          nome: "Exemplo Motorista",
+          cnh_categoria: "D",
+          telefone: "11999999999",
+          comissao_pct: 10,
+          status: "ativo"
+        }
+      },
+      contratos: {
+        label: "Contratos",
+        table: "mko_contratos",
+        key: "numero_contrato",
+        columns: ["numero_contrato", "cliente", "valor_mensal", "inicio", "fim", "status"],
+        required: ["numero_contrato", "cliente"],
+        numeric: ["valor_mensal"],
+        sample: {
+          numero_contrato: "CT-2026-001",
+          cliente: "Empresa Exemplo LTDA",
+          valor_mensal: 12500.00,
+          inicio: "2026-01-01",
+          fim: "2026-12-31",
+          status: "ativo"
+        }
+      },
+      combustivel: {
+        label: "Combustível",
+        table: "mko_combustivel",
+        key: "id_lancamento",
+        columns: ["id_lancamento", "data", "placa", "litros", "valor_litro", "valor_total", "posto"],
+        required: ["id_lancamento", "placa"],
+        numeric: ["litros", "valor_litro", "valor_total"],
+        sample: {
+          id_lancamento: "CB-0001",
+          data: "2026-12-19",
+          placa: "ABC1D23",
+          litros: 60,
+          valor_litro: 6.19,
+          valor_total: 371.40,
+          posto: "Posto Exemplo"
+        }
+      }
+    };
+
+    let activeMatrixKey = "rotas";
+    let pendingRowsToImport = [];
+    let currentDbMap = {};
 
     const SECTIONS = {
       transporte: {
@@ -203,10 +438,15 @@
             title: "Visão Geral — MKO Transporte",
             desc: "Fretamento contínuo, corredores universitários e unit economics no Supabase.",
             cards: [
+              { title: "Matrizes de Dados", text: "Baixe, edite no Excel, valide e importe em massa Rotas, Veículos, Alunos, Motoristas, Contratos e Combustível.", tag: "Round-Trip" },
               { title: "Rotas e CEPs", text: "Levantamento de trajetos, ociosidade e endereços em São Paulo.", tag: "Operação" },
               { title: "Custos e Lucro Presumido", text: "Diesel, pedágios, comissão de motoristas, refeições e margem.", tag: "Unit Economics" },
               { title: "CRM e Contratos", text: "Acompanhamento de clientes corporativos e respostas via WhatsApp.", tag: "Comercial" }
             ]
+          },
+          matrizes: {
+            title: "Matrizes de Dados — MKO Transporte",
+            desc: "Fluxo seguro em Excel: Baixar Base → Editar → Upload e Conferir → Confirmar Importação."
           },
           rotas: {
             title: "Rotas e CEPs — MKO Transporte",
@@ -270,6 +510,249 @@
       }
     };
 
+    function setRtStatus(type, msg) {
+      const el = document.getElementById("rt-status");
+      if (!el) return;
+      el.className = "rt-status " + type;
+      el.textContent = msg;
+    }
+
+    function renderMatrizesView(matrixKey) {
+      activeMatrixKey = matrixKey;
+      pendingRowsToImport = [];
+      const cfg = MATRICES[matrixKey];
+      const area = document.getElementById("content-area");
+
+      const tabsHtml = Object.entries(MATRICES).map(([k, v]) => `
+        <button class="subtab ${k === matrixKey ? "active" : ""}" data-matrix="${k}" type="button">${v.label}</button>
+      `).join("");
+
+      area.innerHTML = `
+        <div class="matrix-panel">
+          <div class="subtabs">${tabsHtml}</div>
+
+          <div class="rt-header">
+            <div>
+              <h2>Matriz: ${cfg.label}</h2>
+              <small>Tabela no Supabase: <code>${cfg.table}</code> • Chave única: <code>${cfg.key}</code></small>
+            </div>
+          </div>
+
+          <div class="rt-actions">
+            <button class="btn btn-download" id="btn-rt-download" type="button">⬇ Baixar Base Atual (.xlsx)</button>
+            <button class="btn btn-upload" id="btn-rt-upload" type="button">⬆ Upload e Conferir (.xlsx)</button>
+            <button class="btn btn-import" id="btn-rt-import" type="button" disabled>✔ Confirmar Importação</button>
+            <input type="file" id="rt-file-input" accept=".xlsx,.xls,.csv" style="display:none" />
+          </div>
+
+          <div class="rt-note">
+            <strong>Colunas esperadas:</strong> ${cfg.columns.map(c => `<code>${c}</code>`).join(", ")}.
+            Não altere nem apague a coluna chave <code>${cfg.key}</code> nas linhas que deseja apenas atualizar.
+          </div>
+
+          <div id="rt-status" class="rt-status"></div>
+          <div id="rt-summary" class="rt-summary"></div>
+          <div id="rt-preview"></div>
+        </div>
+      `;
+
+      area.querySelectorAll(".subtab").forEach(btn => {
+        btn.addEventListener("click", () => renderMatrizesView(btn.dataset.matrix));
+      });
+
+      document.getElementById("btn-rt-download").addEventListener("click", () => handleDownload(matrixKey));
+      document.getElementById("btn-rt-upload").addEventListener("click", () => document.getElementById("rt-file-input").click());
+      document.getElementById("rt-file-input").addEventListener("change", (e) => handleUploadAndCheck(e, matrixKey));
+      document.getElementById("btn-rt-import").addEventListener("click", () => handleConfirmImport(matrixKey));
+    }
+
+    async function fetchTableRows(cfg) {
+      const { data, error } = await sb.from(cfg.table).select("*");
+      if (error) return { data: null, error };
+      return { data: data || [], error: null };
+    }
+
+    async function handleDownload(matrixKey) {
+      const cfg = MATRICES[matrixKey];
+      setRtStatus("info", `A carregar dados de ${cfg.table}...`);
+
+      const { data, error } = await fetchTableRows(cfg);
+      let rows = [];
+      let note = "";
+
+      if (error) {
+        rows = [cfg.sample];
+        note = `Tabela "${cfg.table}" ainda não encontrada no Supabase — foi gerado um arquivo modelo com as colunas corretas.`;
+      } else if (data.length === 0) {
+        rows = [cfg.sample];
+        note = `A tabela "${cfg.table}" está vazia — foi gerado um arquivo modelo com 1 linha de exemplo.`;
+      } else {
+        rows = data.map(r => {
+          const obj = {};
+          cfg.columns.forEach(c => { obj[c] = r[c] ?? ""; });
+          return obj;
+        });
+        note = `Base de ${cfg.label} descarregada (${rows.length} registro(s)).`;
+      }
+
+      const ws = XLSX.utils.json_to_sheet(rows, { header: cfg.columns });
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, cfg.label);
+      XLSX.writeFile(wb, `MKO_${cfg.label}_base.xlsx`);
+
+      setRtStatus("ok", note);
+    }
+
+    async function handleUploadAndCheck(event, matrixKey) {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+
+      const cfg = MATRICES[matrixKey];
+      setRtStatus("info", `A ler "${file.name}" e a comparar com a base atual...`);
+      document.getElementById("btn-rt-import").disabled = true;
+      pendingRowsToImport = [];
+
+      const { data: existing, error: dbErr } = await fetchTableRows(cfg);
+      currentDbMap = {};
+      if (!dbErr && existing) {
+        existing.forEach(r => {
+          if (r[cfg.key] !== undefined && r[cfg.key] !== null) {
+            currentDbMap[String(r[cfg.key]).trim()] = r;
+          }
+        });
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rawRows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+
+          if (rawRows.length === 0) {
+            setRtStatus("err", "O arquivo está vazio. Nenhuma linha encontrada.");
+            return;
+          }
+
+          let countNew = 0, countUpd = 0, countErr = 0, countSame = 0;
+          const analyzed = rawRows.map((raw, idx) => {
+            const clean = {};
+            cfg.columns.forEach(c => {
+              const v = raw[c];
+              clean[c] = typeof v === "string" ? v.trim() : v;
+            });
+
+            const errs = [];
+            cfg.required.forEach(req => {
+              if (clean[req] === "" || clean[req] === undefined || clean[req] === null) {
+                errs.push(`Falta "${req}"`);
+              }
+            });
+            cfg.numeric.forEach(num => {
+              const val = clean[num];
+              if (val !== "" && val !== undefined && val !== null) {
+                const parsed = Number(String(val).replace(",", "."));
+                if (Number.isNaN(parsed)) {
+                  errs.push(`"${num}" inválido`);
+                } else {
+                  clean[num] = parsed;
+                }
+              }
+            });
+
+            if (errs.length > 0) {
+              countErr++;
+              return { status: "erro", msg: errs.join(" • "), data: clean, line: idx + 2 };
+            }
+
+            const keyVal = String(clean[cfg.key]).trim();
+            const oldRow = currentDbMap[keyVal];
+
+            if (!oldRow) {
+              countNew++;
+              pendingRowsToImport.push(clean);
+              return { status: "novo", msg: "Novo registro", data: clean, line: idx + 2 };
+            }
+
+            const changed = cfg.columns.some(c => String(oldRow[c] ?? "") !== String(clean[c] ?? ""));
+            if (changed) {
+              countUpd++;
+              pendingRowsToImport.push(clean);
+              return { status: "alterado", msg: "Será atualizado", data: clean, line: idx + 2 };
+            }
+
+            countSame++;
+            return { status: "igual", msg: "Sem alterações", data: clean, line: idx + 2 };
+          });
+
+          document.getElementById("rt-summary").innerHTML = `
+            <span class="pill-stat pill-new">Novos: ${countNew}</span>
+            <span class="pill-stat pill-upd">Alterados: ${countUpd}</span>
+            <span class="pill-stat pill-same">Sem alteração: ${countSame}</span>
+            <span class="pill-stat pill-err">Erros: ${countErr}</span>
+          `;
+
+          const headCols = ["Linha", "Status", "Detalhe", ...cfg.columns];
+          const bodyHtml = analyzed.slice(0, 50).map(r => `
+            <tr class="row-${r.status === "novo" ? "new" : r.status === "alterado" ? "upd" : r.status === "erro" ? "err" : ""}">
+              <td>${r.line}</td>
+              <td><span class="row-badge ${r.status}">${r.status.toUpperCase()}</span></td>
+              <td>${r.msg}</td>
+              ${cfg.columns.map(c => `<td>${r.data[c] ?? ""}</td>`).join("")}
+            </tr>
+          `).join("");
+
+          document.getElementById("rt-preview").innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead><tr>${headCols.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+                <tbody>${bodyHtml}</tbody>
+              </table>
+            </div>
+          `;
+
+          if (countErr > 0) {
+            setRtStatus("err", `Check concluído com ${countErr} erro(s). Corrija as linhas a vermelho antes de importar.`);
+            document.getElementById("btn-rt-import").disabled = true;
+          } else if (pendingRowsToImport.length === 0) {
+            setRtStatus("info", "Nenhuma novidade ou alteração detectada em relação à base atual.");
+            document.getElementById("btn-rt-import").disabled = true;
+          } else {
+            const extra = dbErr ? ` (Nota: confirme se a tabela "${cfg.table}" já foi criada no Supabase antes de gravar.)` : "";
+            setRtStatus("ok", `Check OK! ${pendingRowsToImport.length} registro(s) pronto(s) para importar.${extra}`);
+            document.getElementById("btn-rt-import").disabled = false;
+          }
+        } catch (err) {
+          setRtStatus("err", "Erro ao ler o arquivo Excel: " + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    async function handleConfirmImport(matrixKey) {
+      const cfg = MATRICES[matrixKey];
+      if (pendingRowsToImport.length === 0) return;
+
+      const btn = document.getElementById("btn-rt-import");
+      btn.disabled = true;
+      setRtStatus("info", `A importar ${pendingRowsToImport.length} registro(s) para ${cfg.table}...`);
+
+      const { error } = await sb
+        .from(cfg.table)
+        .upsert(pendingRowsToImport, { onConflict: cfg.key });
+
+      if (error) {
+        setRtStatus("err", `Falha ao importar em "${cfg.table}": ${error.message}`);
+        btn.disabled = false;
+        return;
+      }
+
+      const total = pendingRowsToImport.length;
+      pendingRowsToImport = [];
+      setRtStatus("ok", `Importação concluída! ${total} registro(s) gravado(s)/atualizado(s) em ${cfg.table}.`);
+    }
+
     function renderSection(unit, sectionKey) {
       const unitData = SECTIONS[unit];
       const section = unitData.items[sectionKey];
@@ -284,14 +767,18 @@
       document.getElementById("welcome-title").textContent = section.title;
       document.getElementById("section-desc").textContent = section.desc;
 
-      const grid = document.getElementById("cards-grid");
-      grid.innerHTML = section.cards.map(c => `
-        <div class="card">
-          <h3>${c.title}</h3>
-          <p>${c.text}</p>
-          <span class="tag">${c.tag}</span>
-        </div>
-      `).join("");
+      if (unit === "transporte" && sectionKey === "matrizes") {
+        renderMatrizesView(activeMatrixKey);
+      } else {
+        const area = document.getElementById("content-area");
+        area.innerHTML = `<div class="grid">${section.cards.map(c => `
+          <div class="card">
+            <h3>${c.title}</h3>
+            <p>${c.text}</p>
+            <span class="tag">${c.tag}</span>
+          </div>
+        `).join("")}</div>`;
+      }
 
       document.querySelectorAll("button.nav-item").forEach(btn => {
         const active = btn.dataset.unit === unit && btn.dataset.section === sectionKey;
