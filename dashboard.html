@@ -790,12 +790,46 @@
       btn.addEventListener("click", () => renderSection(btn.dataset.unit, btn.dataset.section));
     });
 
-    async function init() {
-      const { data: { session } } = await sb.auth.getSession();
-      if (!session) {
-        window.location.href = "index.html";
-        return;
-      }
+   async function init() {
+  try {
+    const { data: sessionData, error: sessionError } = await sb.auth.getSession();
+    const session = sessionData?.session;
+
+    if (sessionError || !session) {
+      console.warn("Sem sessão ativa no dashboard:", sessionError);
+      document.getElementById("user-status").textContent = "Sem sessão — a voltar ao login...";
+      setTimeout(() => { window.location.href = "index.html"; }, 1500);
+      return;
+    }
+
+    const { data: perfil, error } = await sb
+      .from("perfis_usuarios")
+      .select("nome, email, status")
+      .eq("user_id", session.user.id)
+      .maybeSingle();
+
+    if (error || !perfil) {
+      console.error("Erro ao ler perfis_usuarios:", error, "user_id:", session.user.id);
+      document.getElementById("user-name").textContent = "Erro de perfil";
+      document.getElementById("user-email").textContent = session.user.email || "";
+      document.getElementById("user-status").textContent = error ? error.message : "Perfil não encontrado";
+      return;
+    }
+
+    if (perfil.status !== "aprovado") {
+      console.warn("Perfil não aprovado:", perfil.status);
+      window.location.href = "index.html";
+      return;
+    }
+
+    document.getElementById("user-name").textContent = perfil.nome || "Usuário";
+    document.getElementById("user-email").textContent = perfil.email || session.user.email;
+    document.getElementById("user-status").textContent = "Status: " + perfil.status;
+    renderSection("transporte", "visao");
+  } catch (err) {
+    console.error("Falha inesperada no init():", err);
+  }
+}
 
       const { data: perfil, error } = await sb
         .from("perfis_usuarios")
