@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MKO — Painel Operacional</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      width: 276px;
+      background: #0a2540;
+      color: #e2e8f0;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      z-index: 2;
+    }
+    .brand h2 { margin: 0 0 4px; font-size: 20px; color: #ffffff; letter-spacing: 0.4px; }
+    .brand p { margin: 0; font-size: 12px; color: #94a3b8; }
+    .nav-group { margin-top: 22px; }
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      padding: 0 12px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 8px;
+    }
+    .nav-group-title.turismo { color: #fcd34d; }
+    nav { display: flex; flex-direction: column; gap: 4px; }
+    nav button.nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #cbd5e1;
+      border: 0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav button.nav-item:hover { background: #163659; color: #ffffff; }
+    nav button.nav-item.active { background: #1d4ed8; color: #ffffff; font-weight: 600; }
+    .user-box {
+      border-top: 1px solid #1e3a5f;
+      padding-top: 16px;
+      font-size: 13px;
+    }
+    .user-box .name { font-weight: 600; color: #fff; margin-bottom: 2px; }
+    .user-box .email { color: #94a3b8; font-size: 12px; word-break: break-all; margin-bottom: 10px; }
+    .badge {
+      display: inline-block;
+      background: #065f46;
+      color: #d1fae5;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      margin-bottom: 12px;
+    }
+    button.logout {
+      width: 100%;
+      background: #dc2626;
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.logout:hover { background: #b91c1c; }
+    main {
+      flex: 1;
+      padding: 32px;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background-image 0.35s ease;
+    }
+    main.bg-transporte {
+      background-image:
+        linear-gradient(rgba(241, 245, 249, 0.86), rgba(241, 245, 249, 0.90)),
+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80");
+    }
+    main.bg-turismo {
+      background-image:
+        linear-gradient(rgba(255, 251, 235, 0.84), rgba(241, 245, 249, 0.88)),
+        url("https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=1600&q=80");
+    }
+    header { margin-bottom: 24px; }
+    .unit-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .unit-pill.turismo { background: #fef3c7; color: #92400e; }
+    header h1 { margin: 0 0 6px; font-size: 26px; color: #0a2540; }
+    header p { margin: 0; color: #334155; font-size: 14px; font-weight: 500; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(4px);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: #0a2540; }
+    .card p { margin: 0; font-size: 13px; color: #475569; line-height: 1.5; }
+    .tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <div class="brand">
+        <h2>Grupo MKO</h2>
+        <p>Operação • São Paulo</p>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">MKO Transporte</div>
+        <nav>
+          <button class="nav-item active" data-unit="transporte" data-section="visao" type="button">Visão Geral</button>
+          <button class="nav-item" data-unit="transporte" data-section="rotas" type="button">Rotas e CEPs</button>
+          <button class="nav-item" data-unit="transporte" data-section="custos" type="button">Custos e Lucro Presumido</button>
+          <button class="nav-item" data-unit="transporte" data-section="crm" type="button">CRM e Contratos</button>
+        </nav>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title turismo">MKO Turismo</div>
+        <nav>
+          <button class="nav-item" data-unit="turismo" data-section="eventos" type="button">Eventos em SP</button>
+          <button class="nav-item" data-unit="turismo" data-section="roteiros" type="button">Roteiros e Excursões</button>
+          <button class="nav-item" data-unit="turismo" data-section="frota" type="button">Frota Executiva</button>
+          <button class="nav-item" data-unit="turismo" data-section="orcamentos" type="button">Orçamentos e Alertas</button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="user-box">
+      <div class="name" id="user-name">A validar sessão...</div>
+      <div class="email" id="user-email"></div>
+      <div class="badge" id="user-status">Verificando...</div>
+      <button class="logout" id="btn-logout" type="button">Sair do Sistema</button>
+    </div>
+  </aside>
+
+  <main id="main-content" class="bg-transporte">
+    <header>
+      <span class="unit-pill" id="unit-pill">MKO Transporte</span>
+      <h1 id="welcome-title">Visão Geral — MKO Transporte</h1>
+      <p id="section-desc">Fretamento contínuo, corredores universitários e unit economics no Supabase.</p>
+    </header>
+
+    <section class="grid" id="cards-grid"></section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://fswtjkuxyyfvoiduvbwi.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_RlQVjAAWZeqBOzl-nbjD3w_GIiJ4Iov";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const SECTIONS = {
+      transporte: {
+        label: "MKO Transporte",
+        isTurismo: false,
+        items: {
+          visao: {
+            title: "Visão Geral — MKO Transporte",
+            desc: "Fretamento contínuo, corredores universitários e unit economics no Supabase.",
+            cards: [
+              { title: "Rotas e CEPs", text: "Levantamento de trajetos, ociosidade e endereços em São Paulo.", tag: "Operação" },
+              { title: "Custos e Lucro Presumido", text: "Diesel, pedágios, comissão de motoristas, refeições e margem.", tag: "Unit Economics" },
+              { title: "CRM e Contratos", text: "Acompanhamento de clientes corporativos e respostas via WhatsApp.", tag: "Comercial" }
+            ]
+          },
+          rotas: {
+            title: "Rotas e CEPs — MKO Transporte",
+            desc: "Base de corredores universitários, pontos de embarque e detecção de rotas ociosas.",
+            cards: [
+              { title: "Corredores Ativos", text: "Mapeamento de linhas de ida/volta e ocupação média.", tag: "Logística" },
+              { title: "Integração Maps / Colab", text: "Fluxo de validação de CEPs e animação de rotas.", tag: "Em breve" }
+            ]
+          },
+          custos: {
+            title: "Custos e Lucro Presumido — MKO Transporte",
+            desc: "Simulador financeiro para vans executivas e ônibus.",
+            cards: [
+              { title: "Variáveis de Viagem", text: "Combustível, pedágios, diárias e comissões por escala.", tag: "Financeiro" },
+              { title: "Tributação", text: "Estimativa de margem sob lucro presumido.", tag: "Fiscal" }
+            ]
+          },
+          crm: {
+            title: "CRM e Contratos — MKO Transporte",
+            desc: "Gestão de contas recorrentes e alinhamento operacional.",
+            cards: [
+              { title: "Clientes Ativos", text: "Renovações, SLAs e histórico de negociações.", tag: "CRM" }
+            ]
+          }
+        }
+      },
+      turismo: {
+        label: "MKO Turismo",
+        isTurismo: true,
+        items: {
+          eventos: {
+            title: "Eventos em SP — MKO Turismo",
+            desc: "Projeção de demanda, transfers e operações sazonais na capital.",
+            cards: [
+              { title: "Calendário de Eventos", text: "Feiras, shows e congressos com alocação de frota.", tag: "Receita" },
+              { title: "Janelas de Embarque", text: "Coordenação de chegadas, retornos e contingência.", tag: "Escala" }
+            ]
+          },
+          roteiros: {
+            title: "Roteiros e Excursões — MKO Turismo",
+            desc: "Planejamento de viagens regionais e traslados sob demanda.",
+            cards: [
+              { title: "Itinerários", text: "Paradas, tempos de deslocamento e vouchers.", tag: "Roteiros" }
+            ]
+          },
+          frota: {
+            title: "Frota Executiva — MKO Turismo",
+            desc: "Disponibilidade de vans e ônibus para grupos especiais.",
+            cards: [
+              { title: "Alocação", text: "Capacidade por veículo e revisão pré-saída.", tag: "Frota" }
+            ]
+          },
+          orcamentos: {
+            title: "Orçamentos e Alertas — MKO Turismo",
+            desc: "Cotações rápidas e notificações via EmailJS.",
+            cards: [
+              { title: "Disparo de Avisos", text: "Confirmações para juliomello_comex@yahoo.com.br.", tag: "EmailJS" }
+            ]
+          }
+        }
+      }
+    };
+
+    function renderSection(unit, sectionKey) {
+      const unitData = SECTIONS[unit];
+      const section = unitData.items[sectionKey];
+
+      const mainEl = document.getElementById("main-content");
+      mainEl.className = unitData.isTurismo ? "bg-turismo" : "bg-transporte";
+
+      const pill = document.getElementById("unit-pill");
+      pill.textContent = unitData.label;
+      pill.className = unitData.isTurismo ? "unit-pill turismo" : "unit-pill";
+
+      document.getElementById("welcome-title").textContent = section.title;
+      document.getElementById("section-desc").textContent = section.desc;
+
+      const grid = document.getElementById("cards-grid");
+      grid.innerHTML = section.cards.map(c => `
+        <div class="card">
+          <h3>${c.title}</h3>
+          <p>${c.text}</p>
+          <span class="tag">${c.tag}</span>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("button.nav-item").forEach(btn => {
+        const active = btn.dataset.unit === unit && btn.dataset.section === sectionKey;
+        btn.classList.toggle("active", active);
+      });
+    }
+
+    document.querySelectorAll("button.nav-item").forEach(btn => {
+      btn.addEventListener("click", () => renderSection(btn.dataset.unit, btn.dataset.section));
+    });
+
+    async function init() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      const { data: perfil, error } = await sb
+        .from("perfis_usuarios")
+        .select("nome, email, status")
+        .eq("user_id", session.user.id)
+        .single();
+
+      if (error || !perfil || perfil.status !== "aprovado") {
+        window.location.href = "index.html";
+        return;
+      }
+
+      document.getElementById("user-name").textContent = perfil.nome || "Usuário";
+      document.getElementById("user-email").textContent = perfil.email || session.user.email;
+      document.getElementById("user-status").textContent = "Status: " + perfil.status;
+      renderSection("transporte", "visao");
+    }
+
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      window.location.href = "index.html";
+    });
+
+    init();
+  </script>
+</body>
+</html>
