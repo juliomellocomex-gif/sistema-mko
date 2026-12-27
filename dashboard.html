@@ -324,6 +324,66 @@
 
     .table-wrap { overflow-x: auto; margin-top: 8px; }
 
+    /* Animação realista da rota no quadro da fachada */
+    .route-anim-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #0b1220;
+    }
+    .route-anim-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .route-hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .route-hud-pill {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .route-hud-bottom {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #e2e8f0;
+      font-size: 11px;
+    }
+    .route-progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .route-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #3b82f6);
+      transition: width 0.12s linear;
+    }
+
     @media (max-width: 860px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; }
@@ -460,7 +520,7 @@
           },
           consulta_rota: {
             title: "Consulta de Rota e Fachadas — MKO Transporte",
-            desc: "Digite o código da rota para ver passageiros, indicadores e a fachada de embarque."
+            desc: "Digite o código da rota para ver passageiros, indicadores, Street View gratuito e animação da rota."
           },
           custos: {
             title: "Custos e Lucro Presumido — MKO Transporte",
@@ -486,12 +546,50 @@
     let activeMatrixKey = "rotas";
     let pendingRows = [];
 
+    // Estado da animação realista da rota
+    let routeAnimState = {
+      rafId: null,
+      playing: true,
+      speed: 1,
+      points: [],          // [{ x, y, label, cep, kind }]
+      pathSamples: [],     // [{ x, y, angle, stopIndex }]
+      totalLen: 0,
+      dist: 0,
+      lastTs: 0,
+      wheelPhase: 0,
+      routeCode: "",
+      sourceType: "simulado",
+      selectedStopIdx: 0
+    };
+
     function esc(v) {
       return String(v ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function jsSingleQuote(v) {
+      return String(v ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function buildGoogleMapsUrl(cepOuEndereco) {
+      const limpo = String(cepOuEndereco || "").trim();
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${limpo}, Brasil`)}`;
+    }
+
+    function abrirStreetViewExterno(cepOuEndereco) {
+      const limpo = String(cepOuEndereco || "").trim();
+      if (!limpo) return;
+      window.open(buildGoogleMapsUrl(limpo), "_blank", "noopener,noreferrer");
+    }
+
+    function stopRouteAnimation() {
+      if (routeAnimState.rafId) {
+        cancelAnimationFrame(routeAnimState.rafId);
+        routeAnimState.rafId = null;
+      }
     }
 
     function normalizeVal(val, col, meta) {
@@ -512,6 +610,7 @@
     }
 
     function renderSection(unit, sectionKey) {
+      stopRouteAnimation();
       const unitObj = SECTIONS[unit];
       const sec = unitObj?.items[sectionKey];
       if (!sec) return;
@@ -865,18 +964,18 @@
       });
     }
 
-    // ===== VIEW: CONSULTA DE ROTA + STREET VIEW =====
+    // ===== VIEW: CONSULTA DE ROTA + STREET VIEW GRATUITO + ANIMAÇÃO REALISTA =====
     function renderConsultaRotaView() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
         <div class="matrix-panel">
           <div class="rt-header">
             <h2>Consulta por Código de Rota</h2>
-            <small>Cruza <code>mko_rotas</code>, <code>mko_alunos</code> e <code>mko_veiculos</code> com fachada em Street View.</small>
+            <small>Cruza <code>mko_rotas</code>, <code>mko_alunos</code> e <code>mko_veiculos</code> com Street View gratuito e animação contínua da rota.</small>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;">
-            <input id="rota-codigo-input" type="text" placeholder="Ex.: RT-001"
+            <input id="rota-codigo-input" type="text" placeholder="Ex.: RT-004"
               style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;min-width:220px;font-size:14px;" />
             <button class="btn btn-download" id="btn-buscar-rota" type="button">Buscar Rota</button>
           </div>
@@ -891,11 +990,11 @@
 
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-                <h3 style="margin:0;">Fachada do Embarque (Street View)</h3>
+                <h3 style="margin:0;">Animação da Rota &amp; Embarque</h3>
                 <span id="fachada-label" class="tag" style="margin:0;">Aguardando</span>
               </div>
-              <div id="fachada-frame" style="width:100%;height:320px;border-radius:10px;overflow:hidden;background:#0f172a;display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:13px;padding:16px;text-align:center;">
-                Selecione uma rota e um passageiro para exibir somente a fachada.
+              <div id="fachada-frame" style="width:100%;height:340px;border-radius:10px;overflow:hidden;background:#0b1220;display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:13px;padding:16px;text-align:center;">
+                Pesquise uma rota para iniciar a animação contínua do trajeto.
               </div>
               <div id="fachada-acoes" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"></div>
             </div>
@@ -916,12 +1015,80 @@
       el.textContent = msg;
     }
 
-    function renderFachadaSomente(cepOuEndereco, titulo) {
+    async function fetchCepCoords(cep) {
+      const digits = String(cep || "").replace(/\D/g, "");
+      if (digits.length !== 8) return null;
+      try {
+        const res = await fetch(`https://brasilapi.com.br/api/cep/v2/${digits}`);
+        if (!res.ok) return null;
+        const json = await res.json();
+        const lat = Number(json?.location?.coordinates?.latitude);
+        const lng = Number(json?.location?.coordinates?.longitude);
+        if (Number.isFinite(lat) && Number.isFinite(lng)) return { lat, lng };
+        return null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function fetchOsrmGeometry(coords) {
+      if (!coords || coords.length < 2) return null;
+      const str = coords.map(c => `${c.lng},${c.lat}`).join(";");
+      try {
+        const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${str}?overview=full&geometries=geojson`);
+        if (!res.ok) return null;
+        const json = await res.json();
+        const line = json?.routes?.[0]?.geometry?.coordinates;
+        if (Array.isArray(line) && line.length >= 2) {
+          return line.map(([lng, lat]) => ({ lat, lng }));
+        }
+        return null;
+      } catch {
+        return null;
+      }
+    }
+
+    function buildSmoothPolyline(pts, stepsPerSeg = 26) {
+      if (pts.length < 2) return pts.slice();
+      const out = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[Math.max(0, i - 1)];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[Math.min(pts.length - 1, i + 2)];
+        for (let s = 0; s < stepsPerSeg; s++) {
+          const t = s / stepsPerSeg;
+          const t2 = t * t;
+          const t3 = t2 * t;
+          const x = 0.5 * (
+            (2 * p1.x) +
+            (-p0.x + p2.x) * t +
+            (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 +
+            (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3
+          );
+          const y = 0.5 * (
+            (2 * p1.y) +
+            (-p0.y + p2.y) * t +
+            (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 +
+            (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3
+          );
+          out.push({ x, y });
+        }
+      }
+      out.push({ ...pts[pts.length - 1] });
+      return out;
+    }
+
+    function renderFachadaSomente(cepOuEndereco, titulo, options = {}) {
       const frame = document.getElementById("fachada-frame");
       const label = document.getElementById("fachada-label");
       const acoes = document.getElementById("fachada-acoes");
       const limpo = String(cepOuEndereco || "").trim();
       label.textContent = titulo || "Embarque";
+
+      if (typeof options.stopIndex === "number") {
+        routeAnimState.selectedStopIdx = options.stopIndex;
+      }
 
       if (!limpo) {
         frame.innerHTML = "CEP/endereço não cadastrado para este passageiro.";
@@ -929,83 +1096,429 @@
         return;
       }
 
-      if (!GOOGLE_MAPS_BROWSER_KEY || GOOGLE_MAPS_BROWSER_KEY === "SUA_CHAVE_GOOGLE_MAPS_RESTRITA") {
-        frame.innerHTML = `
-          <div>
-            <strong>CEP/Endereço:</strong> ${esc(limpo)}<br/>
-            Configure <code>GOOGLE_MAPS_BROWSER_KEY</code> no topo do script para carregar a foto da fachada.
-          </div>
-        `;
-        acoes.innerHTML = `<button class="btn btn-download" type="button" onclick="navigator.clipboard?.writeText('${esc(limpo)}')">Copiar CEP</button>`;
-        return;
+      const safeAttr = esc(limpo);
+      const safeJs = jsSingleQuote(limpo);
+
+      if (options.openExternalOnClick) {
+        abrirStreetViewExterno(limpo);
       }
 
-      const locationParam = encodeURIComponent(`${limpo}, Brasil`);
-      const imgUrl = `https://maps.googleapis.com/maps/api/streetview?size=640x360&location=${locationParam}&fov=80&pitch=5&key=${encodeURIComponent(GOOGLE_MAPS_BROWSER_KEY)}`;
-      frame.innerHTML = `<img src="${imgUrl}" alt="Fachada ${esc(limpo)}" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
-      acoes.innerHTML = `<button class="btn btn-download" type="button" onclick="navigator.clipboard?.writeText('${esc(limpo)}')">Copiar CEP/Endereço</button>`;
+      // Garante o container da animação realista no quadro da fachada
+      if (!document.getElementById("rota-canvas")) {
+        frame.style.padding = "0";
+        frame.innerHTML = `
+          <div class="route-anim-wrap">
+            <canvas id="rota-canvas"></canvas>
+            <div class="route-hud-top">
+              <span class="route-hud-pill" id="hud-mode">Rota animada • Gratuito</span>
+              <span class="route-hud-pill" id="hud-stop">Parada: ${safeAttr}</span>
+            </div>
+            <div class="route-hud-bottom">
+              <div style="display:flex;justify-content:space-between;gap:8px;">
+                <span id="hud-status">Preparando trajeto...</span>
+                <span id="hud-pct">0%</span>
+              </div>
+              <div class="route-progress-track">
+                <div class="route-progress-fill" id="hud-bar"></div>
+              </div>
+            </div>
+          </div>
+        `;
+        startRouteCanvasLoop();
+      } else {
+        const stopEl = document.getElementById("hud-stop");
+        if (stopEl) stopEl.textContent = `Parada: ${limpo}`;
+      }
+
+      const hasPaidKey = GOOGLE_MAPS_BROWSER_KEY && GOOGLE_MAPS_BROWSER_KEY !== "SUA_CHAVE_GOOGLE_MAPS_RESTRITA";
+      const svLabel = hasPaidKey ? "Abrir no Google Maps" : "Abrir no Street View (Grátis)";
+
+      acoes.innerHTML = `
+        <button class="btn btn-upload" type="button" onclick="abrirStreetViewExterno('${safeJs}')">${svLabel}</button>
+        <button class="btn btn-download" type="button" id="btn-toggle-anim">${routeAnimState.playing ? "Pausar Rota" : "Retomar Rota"}</button>
+        <button class="btn" type="button" id="btn-speed-anim" style="background:#e2e8f0;color:#0f172a;">Velocidade: ${routeAnimState.speed}x</button>
+        <button class="btn" type="button" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;" onclick="navigator.clipboard?.writeText('${safeJs}')">Copiar CEP</button>
+      `;
+
+      const toggleBtn = document.getElementById("btn-toggle-anim");
+      if (toggleBtn) {
+        toggleBtn.onclick = () => {
+          routeAnimState.playing = !routeAnimState.playing;
+          toggleBtn.textContent = routeAnimState.playing ? "Pausar Rota" : "Retomar Rota";
+        };
+      }
+
+      const speedBtn = document.getElementById("btn-speed-anim");
+      if (speedBtn) {
+        speedBtn.onclick = () => {
+          routeAnimState.speed = routeAnimState.speed === 1 ? 2 : (routeAnimState.speed === 2 ? 4 : 1);
+          speedBtn.textContent = `Velocidade: ${routeAnimState.speed}x`;
+        };
+      }
+    }
+
+    async function prepararAnimacaoRealista(codigo, rota, listaAlunos) {
+      routeAnimState.routeCode = codigo;
+
+      const stopsRaw = [
+        { label: `Origem (${rota?.origem_cep || "Partida"})`, cep: rota?.origem_cep || "", kind: "origem" },
+        ...listaAlunos.map((a, i) => ({
+          label: `${i + 1}. ${a.nome || a.matricula || "Aluno"}`,
+          cep: a.cep || "",
+          kind: "aluno"
+        })),
+        { label: `Destino (${rota?.destino_cep || "Chegada"})`, cep: rota?.destino_cep || "", kind: "destino" }
+      ];
+
+      // Busca coordenadas gratuitas via BrasilAPI (sem bloquear o painel)
+      const coordsList = await Promise.all(
+        stopsRaw.map(async (s) => ({ ...s, coord: await fetchCepCoords(s.cep) }))
+      );
+
+      const validStops = coordsList.filter(s => s.coord);
+      let geoLine = null;
+      if (validStops.length >= 2) {
+        geoLine = await fetchOsrmGeometry(validStops.map(s => s.coord));
+        routeAnimState.sourceType = geoLine ? "OSRM Ruas" : "BrasilAPI";
+      } else {
+        routeAnimState.sourceType = "Simulado";
+      }
+
+      const canvas = document.getElementById("rota-canvas");
+      if (!canvas) return;
+      const w = canvas.clientWidth || 520;
+      const h = canvas.clientHeight || 340;
+      const padX = 48;
+      const padY = 58;
+
+      let projStops = [];
+      let rawPolyline = [];
+
+      if (geoLine && geoLine.length >= 2 && validStops.length >= 2) {
+        const allLat = geoLine.map(p => p.lat);
+        const allLng = geoLine.map(p => p.lng);
+        const minLat = Math.min(...allLat), maxLat = Math.max(...allLat);
+        const minLng = Math.min(...allLng), maxLng = Math.max(...allLng);
+        const spanLat = Math.max(0.004, maxLat - minLat);
+        const spanLng = Math.max(0.004, maxLng - minLng);
+
+        const toXY = (c) => ({
+          x: padX + ((c.lng - minLng) / spanLng) * (w - padX * 2),
+          y: padY + (1 - (c.lat - minLat) / spanLat) * (h - padY * 2)
+        });
+
+        rawPolyline = geoLine.map(toXY);
+        projStops = validStops.map(s => ({ ...toXY(s.coord), label: s.label, cep: s.cep, kind: s.kind }));
+      } else {
+        // Fallback realista com curvas rodoviárias entre paradas
+        const count = Math.max(3, stopsRaw.length);
+        projStops = stopsRaw.map((s, idx) => {
+          const frac = idx / Math.max(1, count - 1);
+          const wave = Math.sin(frac * Math.PI * 2.2) * (h * 0.22);
+          return {
+            x: padX + frac * (w - padX * 2),
+            y: h * 0.52 + wave,
+            label: s.label,
+            cep: s.cep,
+            kind: s.kind
+          };
+        });
+        rawPolyline = buildSmoothPolyline(projStops, 28);
+      }
+
+      // Amostra comprimento acumulado para velocidade constante do ônibus
+      const samples = [];
+      let totalLen = 0;
+      for (let i = 0; i < rawPolyline.length; i++) {
+        const p = rawPolyline[i];
+        if (i > 0) {
+          const prev = rawPolyline[i - 1];
+          totalLen += Math.hypot(p.x - prev.x, p.y - prev.y);
+        }
+        const prev = rawPolyline[Math.max(0, i - 1)];
+        const next = rawPolyline[Math.min(rawPolyline.length - 1, i + 1)];
+        const angle = Math.atan2(next.y - prev.y, next.x - prev.x);
+        samples.push({ x: p.x, y: p.y, len: totalLen, angle });
+      }
+
+      routeAnimState.points = projStops;
+      routeAnimState.pathSamples = samples;
+      routeAnimState.totalLen = Math.max(1, totalLen);
+      routeAnimState.dist = 0;
+
+      const modeEl = document.getElementById("hud-mode");
+      if (modeEl) modeEl.textContent = `Rota animada • ${routeAnimState.sourceType}`;
+    }
+
+    function sampleAtDist(dist) {
+      const s = routeAnimState.pathSamples;
+      if (!s.length) return { x: 60, y: 170, angle: 0 };
+      let lo = 0, hi = s.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (s[mid].len < dist) lo = mid + 1;
+        else hi = mid;
+      }
+      return s[lo];
+    }
+
+    function startRouteCanvasLoop() {
+      stopRouteAnimation();
+      routeAnimState.lastTs = performance.now();
+
+      const draw = (ts) => {
+        const dt = Math.min(0.05, (ts - routeAnimState.lastTs) / 1000);
+        routeAnimState.lastTs = ts;
+
+        const canvas = document.getElementById("rota-canvas");
+        if (!canvas) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        const cssW = canvas.clientWidth || 520;
+        const cssH = canvas.clientHeight || 340;
+        if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+          canvas.width = Math.round(cssW * dpr);
+          canvas.height = Math.round(cssH * dpr);
+        }
+
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        // Fundo urbano/rodoviário sutil
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, cssH);
+        bgGrad.addColorStop(0, "#0f172a");
+        bgGrad.addColorStop(1, "#111827");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, cssW, cssH);
+
+        // Grade de quadras
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x < cssW; x += 36) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke();
+        }
+        for (let y = 0; y < cssH; y += 36) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke();
+        }
+
+        const samples = routeAnimState.pathSamples;
+        if (samples.length >= 2) {
+          // Avança distância do ônibus
+          if (routeAnimState.playing) {
+            const speedPx = 58 * routeAnimState.speed;
+            routeAnimState.dist += speedPx * dt;
+            if (routeAnimState.dist > routeAnimState.totalLen) {
+              routeAnimState.dist = 0;
+            }
+            routeAnimState.wheelPhase += dt * 14 * routeAnimState.speed;
+          }
+
+          const tracePath = () => {
+            ctx.beginPath();
+            ctx.moveTo(samples[0].x, samples[0].y);
+            for (let i = 1; i < samples.length; i++) ctx.lineTo(samples[i].x, samples[i].y);
+          };
+
+          // Acostamento / sombra da rodovia
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          tracePath();
+          ctx.strokeStyle = "rgba(2, 6, 23, 0.9)";
+          ctx.lineWidth = 18;
+          ctx.stroke();
+
+          // Asfalto
+          tracePath();
+          ctx.strokeStyle = "#334155";
+          ctx.lineWidth = 13;
+          ctx.stroke();
+
+          // Faixa percorrida (azul/verde)
+          const cur = sampleAtDist(routeAnimState.dist);
+          ctx.beginPath();
+          ctx.moveTo(samples[0].x, samples[0].y);
+          for (let i = 1; i < samples.length; i++) {
+            if (samples[i].len > routeAnimState.dist) break;
+            ctx.lineTo(samples[i].x, samples[i].y);
+          }
+          ctx.lineTo(cur.x, cur.y);
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
+          // Faixa central tracejada
+          tracePath();
+          ctx.setLineDash([7, 9]);
+          ctx.lineDashOffset = -routeAnimState.wheelPhase * 1.4;
+          ctx.strokeStyle = "rgba(248, 250, 252, 0.55)";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Pontos de parada (Origem, Alunos, Destino)
+          routeAnimState.points.forEach((pt, idx) => {
+            const isOrigin = pt.kind === "origem";
+            const isDest = pt.kind === "destino";
+            const color = isOrigin ? "#22c55e" : (isDest ? "#ef4444" : "#f59e0b");
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#0f172a";
+            ctx.stroke();
+
+            if (isOrigin || isDest || idx === routeAnimState.selectedStopIdx) {
+              ctx.font = "600 10px Inter, sans-serif";
+              ctx.fillStyle = "#e2e8f0";
+              ctx.fillText(isOrigin ? "ORIGEM" : (isDest ? "DESTINO" : "EMBARQUE"), pt.x - 20, pt.y - 12);
+            }
+          });
+
+          // Ônibus realista orientado ao trajeto
+          ctx.save();
+          ctx.translate(cur.x, cur.y);
+          ctx.rotate(cur.angle);
+
+          // Cone de farol dianteiro
+          const beam = ctx.createLinearGradient(14, 0, 52, 0);
+          beam.addColorStop(0, "rgba(254, 240, 138, 0.38)");
+          beam.addColorStop(1, "rgba(254, 240, 138, 0)");
+          ctx.fillStyle = beam;
+          ctx.beginPath();
+          ctx.moveTo(14, -5);
+          ctx.lineTo(52, -16);
+          ctx.lineTo(52, 16);
+          ctx.lineTo(14, 5);
+          ctx.closePath();
+          ctx.fill();
+
+          // Corpo do ônibus
+          ctx.fillStyle = "#f8fafc";
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(-18, -8.5, 36, 17, 4);
+          ctx.fill();
+          ctx.stroke();
+
+          // Faixa institucional MKO
+          ctx.fillStyle = "#2563eb";
+          ctx.fillRect(-16, -2.5, 32, 5);
+
+          // Janelas laterais
+          ctx.fillStyle = "#1e293b";
+          for (let jx = -13; jx <= 6; jx += 6.5) {
+            ctx.fillRect(jx, -6.5, 4.5, 3);
+            ctx.fillRect(jx, 3.5, 4.5, 3);
+          }
+
+          ctx.restore();
+
+          // Atualiza HUD inferior
+          const pct = Math.round((routeAnimState.dist / routeAnimState.totalLen) * 100);
+          const barEl = document.getElementById("hud-bar");
+          const pctEl = document.getElementById("hud-pct");
+          const stEl = document.getElementById("hud-status");
+          if (barEl) barEl.style.width = `${pct}%`;
+          if (pctEl) pctEl.textContent = `${pct}%`;
+          if (stEl) {
+            const code = routeAnimState.routeCode ? `${routeAnimState.routeCode} • ` : "";
+            stEl.textContent = `${code}${routeAnimState.playing ? "Ônibus em deslocamento" : "Pausado"}`;
+          }
+        }
+
+        ctx.restore();
+        routeAnimState.rafId = requestAnimationFrame(draw);
+      };
+
+      routeAnimState.rafId = requestAnimationFrame(draw);
     }
 
     async function carregarRotaCompleta() {
       const codigo = document.getElementById("rota-codigo-input").value.trim();
       if (!codigo) {
-        setRotaStatus("err", "Digite um código de rota (ex.: RT-001).");
+        setRotaStatus("err", "Digite um código de rota (ex.: RT-004).");
         return;
       }
 
       setRotaStatus("info", `Buscando dados da rota ${codigo}...`);
 
-      const [{ data: rota }, { data: alunos }, { data: veiculos }] = await Promise.all([
-        sb.from("mko_rotas").select("*").eq("codigo_rota", codigo).maybeSingle(),
-        sb.from("mko_alunos").select("*").eq("codigo_rota", codigo),
-        sb.from("mko_veiculos").select("*")
-      ]);
+      try {
+        const [{ data: rota, error: errRota }, { data: alunos, error: errAlunos }, { data: veiculos, error: errVeic }] =
+          await Promise.all([
+            sb.from("mko_rotas").select("*").eq("codigo_rota", codigo).maybeSingle(),
+            sb.from("mko_alunos").select("*").eq("codigo_rota", codigo),
+            sb.from("mko_veiculos").select("*")
+          ]);
 
-      const listaAlunos = alunos || [];
-      const totalPassageiros = listaAlunos.length;
-      const km = Number(rota?.km_ida_volta || 0);
-      const vanRef = (veiculos || []).find(v => Number(v.consumo_km_l) > 0);
-      const litrosEst = km && vanRef ? (km / Number(vanRef.consumo_km_l)).toFixed(1) : "—";
-      const capRef = vanRef?.capacidade ? Number(vanRef.capacidade) : null;
-      const ocupacaoPct = capRef ? Math.round((totalPassageiros / capRef) * 100) : null;
+        if (errRota || errAlunos || errVeic) {
+          throw new Error((errRota || errAlunos || errVeic).message);
+        }
 
-      const passageirosHtml = listaAlunos.length
-        ? listaAlunos.map((a, i) => `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e2e8f0;">
-              <div>
-                <strong>${i + 1}. ${esc(a.nome || a.matricula)}</strong><br/>
-                <small style="color:#64748b;">Matrícula: ${esc(a.matricula || "—")} • CEP: ${esc(a.cep || "—")}</small>
+        const listaAlunos = alunos || [];
+        const totalPassageiros = listaAlunos.length;
+        const km = Number(rota?.km_ida_volta || 0);
+        const vanRef = (veiculos || []).find(v => Number(v.consumo_km_l) > 0);
+        const litrosEst = km && vanRef ? (km / Number(vanRef.consumo_km_l)).toFixed(1) : "—";
+        const capRef = vanRef?.capacidade ? Number(vanRef.capacidade) : null;
+        const ocupacaoPct = capRef ? Math.round((totalPassageiros / capRef) * 100) : null;
+
+        const passageirosHtml = listaAlunos.length
+          ? listaAlunos.map((a, i) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e2e8f0;">
+                <div>
+                  <strong>${i + 1}. ${esc(a.nome || a.matricula)}</strong><br/>
+                  <small style="color:#64748b;">Matrícula: ${esc(a.matricula || "—")} • CEP: ${esc(a.cep || "—")}</small>
+                </div>
+                <button class="btn btn-upload" type="button" data-idx="${i}">Ver fachada</button>
               </div>
-              <button class="btn btn-upload" type="button" data-idx="${i}">Ver fachada</button>
-            </div>
-          `).join("")
-        : `<p style="margin-top:8px;">Nenhum aluno vinculado a <code>${esc(codigo)}</code> em <code>mko_alunos</code>.</p>`;
+            `).join("")
+          : `<p style="margin-top:8px;">Nenhum aluno vinculado a <code>${esc(codigo)}</code> em <code>mko_alunos</code>.</p>`;
 
-      document.getElementById("rota-detalhes").innerHTML = `
-        <h3>Rota ${esc(codigo)}${rota?.nome_rota ? ` — ${esc(rota.nome_rota)}` : ""}</h3>
-        <p>
-          <strong>Passageiros:</strong> ${totalPassageiros}
-          ${ocupacaoPct !== null ? `(${ocupacaoPct}% de ${capRef} lugares)` : ""}<br/>
-          <strong>Origem → Destino:</strong> ${esc(rota?.origem_cep || "—")} → ${esc(rota?.destino_cep || "—")}<br/>
-          <strong>KM Ida/Volta:</strong> ${km || "—"} • <strong>Diesel est.:</strong> ${litrosEst === "—" ? "—" : `${litrosEst} L`}<br/>
-          <strong>Status:</strong> ${esc(rota?.status || (rota ? "—" : "Não encontrada em mko_rotas"))}
-        </p>
-        <div style="margin-top:14px;">
-          <strong>Pontos de Embarque</strong>
-          <div id="lista-embarque">${passageirosHtml}</div>
-        </div>
-      `;
+        document.getElementById("rota-detalhes").innerHTML = `
+          <h3>Rota ${esc(codigo)}${rota?.nome_rota ? ` — ${esc(rota.nome_rota)}` : ""}</h3>
+          <p>
+            <strong>Passageiros:</strong> ${totalPassageiros}
+            ${ocupacaoPct !== null ? `(${ocupacaoPct}% de ${capRef} lugares)` : ""}<br/>
+            <strong>Origem → Destino:</strong> ${esc(rota?.origem_cep || "—")} → ${esc(rota?.destino_cep || "—")}<br/>
+            <strong>KM Ida/Volta:</strong> ${km || "—"} • <strong>Diesel est.:</strong> ${litrosEst === "—" ? "—" : `${litrosEst} L`}<br/>
+            <strong>Status:</strong> ${esc(rota?.status || (rota ? "—" : "Não encontrada em mko_rotas"))}
+          </p>
+          <div style="margin-top:14px;">
+            <strong>Pontos de Embarque</strong>
+            <div id="lista-embarque">${passageirosHtml}</div>
+          </div>
+        `;
 
-      document.querySelectorAll("#lista-embarque button[data-idx]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const aluno = listaAlunos[Number(btn.dataset.idx)];
-          renderFachadaSomente(aluno?.cep || rota?.origem_cep, aluno?.nome || codigo);
+        document.querySelectorAll("#lista-embarque button[data-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.idx);
+            const aluno = listaAlunos[idx];
+            const cepAlvo = aluno?.cep || rota?.origem_cep;
+            renderFachadaSomente(cepAlvo, aluno?.nome || codigo, {
+              stopIndex: idx + 1,
+              openExternalOnClick: true
+            });
+          });
         });
-      });
 
-      const primeiro = listaAlunos[0];
-      renderFachadaSomente(primeiro?.cep || rota?.origem_cep || rota?.destino_cep, primeiro?.nome || codigo);
-      setRotaStatus("ok", `Rota ${codigo} carregada (${totalPassageiros} passageiro(s)).`);
+        const primeiro = listaAlunos[0];
+        renderFachadaSomente(
+          primeiro?.cep || rota?.origem_cep || rota?.destino_cep,
+          primeiro?.nome || codigo,
+          { stopIndex: 1, openExternalOnClick: false }
+        );
+        setRotaStatus("ok", `Rota ${codigo} carregada (${totalPassageiros} passageiro(s)).`);
+
+        prepararAnimacaoRealista(codigo, rota, listaAlunos).catch(err => {
+          console.warn("Animação em modo fallback:", err);
+        });
+      } catch (err) {
+        setRotaStatus("err", "Erro ao consultar rota: " + err.message);
+      }
     }
 
     // ===== NAVEGAÇÃO =====
