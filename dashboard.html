@@ -105,6 +105,14 @@
 
     /* Main */
     .main { flex: 1; padding: 28px 32px; overflow-x: hidden; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
     .unit-badge {
       display: inline-block;
       background: #dbeafe;
@@ -116,7 +124,7 @@
       margin-bottom: 10px;
     }
     .page-title { margin: 0; font-size: 28px; font-weight: 800; color: var(--text); }
-    .page-desc { margin: 6px 0 22px; font-size: 14px; color: var(--muted); }
+    .page-desc { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
 
     /* Cards */
     .cards-grid {
@@ -189,6 +197,13 @@
     .btn-download { background: var(--navy); color: #fff; }
     .btn-upload { background: var(--blue); color: #fff; }
     .btn-import { background: var(--green); color: #fff; }
+    .btn-strategic {
+      background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 11px;
+      box-shadow: 0 6px 16px rgba(37,99,235,0.22);
+    }
     .btn-danger {
       background: #fee2e2;
       color: #b91c1c;
@@ -259,7 +274,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .kpi-card {
       background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
@@ -280,71 +295,69 @@
     .kpi-val { font-size: 24px; font-weight: 900; color: var(--text); margin-top: 4px; }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
+    /* SLA Highlight Strip */
+    .sla-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(148,163,184,0.22);
+    }
+    .sla-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin: 0 0 12px;
+    }
+    .sla-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .sla-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .sla-k { font-size: 11px; color: #94a3b8; font-weight: 700; }
+    .sla-v { font-size: 20px; font-weight: 900; color: #fff; margin-top: 4px; }
+    .sla-note { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+
     /* Charts Grid */
     .charts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 16px;
       margin-top: 18px;
     }
     .chart-canvas { width: 100%; height: 220px; display: block; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
 
     /* Animação 3D MKO */
-    .route-anim-wrap {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: #070d19;
-    }
+    .route-anim-wrap { position: relative; width: 100%; height: 100%; background: #070d19; }
     .route-anim-wrap canvas { width: 100%; height: 100%; display: block; }
     .route-hud-top {
-      position: absolute;
-      top: 10px; left: 10px; right: 10px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      pointer-events: none;
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none;
     }
     .route-hud-pill {
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #f8fafc;
-      font-size: 11px; font-weight: 600;
-      padding: 5px 10px; border-radius: 999px;
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #f8fafc; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(6px);
     }
     .route-hud-bottom {
-      position: absolute;
-      left: 10px; right: 10px; bottom: 10px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 10px;
-      padding: 8px 10px;
-      color: #e2e8f0; font-size: 11px;
+      position: absolute; left: 10px; right: 10px; bottom: 10px;
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px; padding: 8px 10px; color: #e2e8f0; font-size: 11px;
     }
-    .route-progress-track {
-      width: 100%; height: 5px; border-radius: 999px;
-      background: rgba(148, 163, 184, 0.25); overflow: hidden; margin-top: 6px;
-    }
-    .route-progress-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, #22c55e, #3b82f6, #38bdf8);
-      transition: width 0.12s linear;
-    }
+    .route-progress-track { width: 100%; height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.25); overflow: hidden; margin-top: 6px; }
+    .route-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #3b82f6, #38bdf8); transition: width 0.12s linear; }
 
     /* ETA & AI Risk Panel Animado */
-    .eta-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .eta-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: #f8fafc;
-      cursor: pointer;
-      transition: transform 0.12s, border-color 0.12s;
-    }
+    .eta-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
+    .eta-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #f8fafc; cursor: pointer; transition: transform 0.12s, border-color 0.12s; }
     .eta-item:hover { transform: translateY(-1px); border-color: var(--blue); }
     .eta-item.active { border-color: var(--blue); background: #eff6ff; }
     .eta-time { font-size: 11px; font-weight: 700; color: #1d4ed8; }
@@ -352,23 +365,14 @@
     .eta-cep { font-size: 11px; color: var(--muted); }
 
     .ai-panel {
-      position: relative;
-      overflow: hidden;
-      margin-top: 18px;
-      border-radius: 18px;
-      padding: 20px;
+      position: relative; overflow: hidden; margin-top: 18px; border-radius: 18px; padding: 20px;
       background: linear-gradient(135deg, #070d19 0%, #0f172a 48%, #172554 100%);
-      color: #f8fafc;
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+      color: #f8fafc; border: 1px solid rgba(96, 165, 250, 0.35); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
     }
     .ai-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: linear-gradient(105deg, transparent 35%, rgba(56, 189, 248, 0.12) 50%, transparent 65%);
-      transform: translateX(-120%);
-      pointer-events: none;
+      transform: translateX(-120%); pointer-events: none;
     }
     .ai-panel.scanning::before { animation: aiSweep 1.35s ease-out; }
     @keyframes aiSweep { 0% { transform: translateX(-120%); } 100% { transform: translateX(130%); } }
@@ -417,6 +421,26 @@
     .chip-ok   { background: rgba(34,197,94,0.22); color: #86efac; }
     .chip-rec  { background: rgba(56,189,248,0.22); color: #7dd3fc; }
 
+    /* Modal Relatório Estratégico */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 999;
+      backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 540px; background: #fff; border-radius: 18px;
+      padding: 22px; box-shadow: 0 24px 54px rgba(15,23,42,0.35); border: 1px solid var(--border);
+    }
+    .modal-card h3 { margin: 0 0 6px; font-size: 20px; }
+    .modal-card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .modal-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .modal-field label { font-size: 12px; font-weight: 700; color: #334155; }
+    .modal-field input, .modal-field textarea {
+      border: 1px solid #cbd5e1; border-radius: 9px; padding: 9px 11px; font-size: 13px; font-family: inherit;
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+
     @media (max-width: 860px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; }
@@ -455,18 +479,48 @@
   </aside>
 
   <main class="main">
-    <span class="unit-badge" id="unit-badge">MKO Transporte</span>
-    <h1 class="page-title" id="page-title">Visão Geral — MKO Transporte</h1>
-    <p class="page-desc" id="page-desc">Fretamento contínuo, corredores universitários e unit economics no Supabase.</p>
+    <div class="top-bar">
+      <div>
+        <span class="unit-badge" id="unit-badge">MKO Transporte</span>
+        <h1 class="page-title" id="page-title">Visão Geral — MKO Transporte</h1>
+        <p class="page-desc" id="page-desc">Fretamento contínuo, corredores universitários e unit economics no Supabase.</p>
+      </div>
+      <button class="btn btn-strategic" id="btn-open-strategic-modal" type="button">Enviar Relatório Estratégico</button>
+    </div>
     <div id="content-area"></div>
   </main>
+
+  <!-- Modal Relatório Estratégico -->
+  <div class="modal-backdrop" id="strategic-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title">Enviar Relatório Estratégico</h3>
+      <p>Compartilhe o diagnóstico da rota, SLAs, risco web e recomendações por E-mail ou WhatsApp.</p>
+      <div class="modal-field">
+        <label for="modal-email">E-mail de destino</label>
+        <input id="modal-email" type="email" value="juliomello_comex@yahoo.com.br" />
+      </div>
+      <div class="modal-field">
+        <label for="modal-whatsapp">WhatsApp (DDI+DDD+Número — ex.: Kazuo Marcio)</label>
+        <input id="modal-whatsapp" type="text" placeholder="5511999999999" />
+      </div>
+      <div class="modal-field">
+        <label for="modal-resumo">Prévia do relatório</label>
+        <textarea id="modal-resumo" rows="6" readonly></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" type="button" style="background:#e2e8f0;color:#0f172a;" id="btn-close-modal">Fechar</button>
+        <button class="btn btn-download" type="button" id="btn-send-email">Enviar por E-mail</button>
+        <button class="btn btn-import" type="button" id="btn-send-whatsapp">Enviar por WhatsApp</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // ===== CONFIGURAÇÕES =====
     const SUPABASE_URL = "https://fswtjkuxyyfvoiduvbwi.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZzd3Rqa3V4eXlmdm9pZHV2YndpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODM1MDIsImV4cCI6MjExMzI1OTUwMn0.NW4_AdBgBt1LbGvGe1BO2aA2PFu_4_tYaIxv2nYiPz8";
     const GOOGLE_MAPS_BROWSER_KEY = "SUA_CHAVE_GOOGLE_MAPS_RESTRITA"; // opcional para Street View
-    const DEFAULT_DIESEL_PRICE = 6.19; // fallback R$/L quando não há lançamento recente
+    const DEFAULT_DIESEL_PRICE = 6.19;
 
     window.MKO_AI_CONFIG = window.MKO_AI_CONFIG || { enabled: false, endpoint: "" };
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -490,13 +544,13 @@
             desc: "Fretamento contínuo, corredores universitários e unit economics no Supabase.",
             cards: [
               { title: "Matrizes de Dados", text: "Baixe, edite no Excel, valide, importe em massa e inclua ou exclua linhas direto no painel.", tag: "Round-Trip + CRUD" },
-              { title: "Consulta de Rota", text: "Big numbers, gráficos críticos, resumo por rota, 3D MKO, ETA e IA de risco.", tag: "Operação AI" },
+              { title: "Consulta de Rota", text: "Big numbers, SLAs em destaque, gráficos críticos, 3D MKO e IA web em tempo real.", tag: "Operação AI" },
               { title: "Custos e Lucro Presumido", text: "Diesel, pedágios, comissão de motoristas, refeições e margem operacional.", tag: "Unit Economics" },
               { title: "CRM e Contratos", text: "Acompanhamento de clientes corporativos e contratos ativos de 2026.", tag: "Comercial" }
             ]
           },
           matrizes: { title: "Matrizes de Dados — MKO Transporte", desc: "Fluxo seguro em Excel e gestão manual de linhas." },
-          consulta_rota: { title: "Consulta de Rota e Análise Crítica — MKO Transporte", desc: "Big numbers, resumo geral por rota, gráficos operacionais, simulação 3D MKO e IA de risco." },
+          consulta_rota: { title: "Consulta de Rota e Análise Crítica — MKO Transporte", desc: "Big numbers, SLAs, gráficos operacionais, simulação 3D MKO e risco web automático." },
           custos: { title: "Custos e Lucro Presumido — MKO Transporte", desc: "Indicadores financeiros a partir de combustível, contratos e rotas." },
           crm: { title: "CRM e Contratos — MKO Transporte", desc: "Gestão comercial integrada às matrizes de contratos e clientes." }
         }
@@ -568,6 +622,47 @@
         ? `<div class="cards-grid">${sec.cards.map(c => `<div class="card"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="tag">${esc(c.tag)}</span></div>`).join("")}</div>`
         : `<div class="card"><h3>${esc(sec.title)}</h3><p>${esc(sec.desc)}</p></div>`;
     }
+
+    // ===== MODAL RELATÓRIO ESTRATÉGICO =====
+    function montarTextoRelatorio() {
+      const s = lastRouteSnapshot;
+      if (!s) {
+        return `Grupo MKO — Relatório Estratégico\nPágina: ${document.getElementById("page-title").textContent}\nNenhuma rota específica selecionada ainda. Abra "Consulta de Rota" e busque um código (ex.: RT-004) para incluir SLAs e risco web.`;
+      }
+      return [
+        `GRUPO MKO — RELATÓRIO ESTRATÉGICO (${s.codigo})`,
+        `Rota: ${s.nome} | Status: ${s.status}`,
+        `Passageiros: ${s.pax} | Veículos frota: ${s.veicCount}`,
+        `SLAs -> Ocupação: ${s.ocupPct}% | KM/Pax: ${s.kmPerPax.toFixed(1)} | Ocioso: ${s.idleMin} min | R$/Pax: R$ ${s.custoPax.toFixed(2)} | R$/KM: R$ ${s.custoKm.toFixed(2)} | REI: ${s.rei}/100`,
+        `Risco IA (Web): ${s.score}/100 (${s.nivel})`,
+        `Alertas: ${s.alertas.join(" | ")}`,
+        `Recomendações: ${s.recs.join(" | ")}`
+      ].join("\n");
+    }
+
+    function openStrategicModal() {
+      document.getElementById("modal-resumo").value = montarTextoRelatorio();
+      document.getElementById("strategic-modal").classList.add("open");
+    }
+    function closeStrategicModal() { document.getElementById("strategic-modal").classList.remove("open"); }
+
+    document.getElementById("btn-open-strategic-modal").addEventListener("click", openStrategicModal);
+    document.getElementById("btn-close-modal").addEventListener("click", closeStrategicModal);
+    document.getElementById("strategic-modal").addEventListener("click", (e) => { if (e.target.id === "strategic-modal") closeStrategicModal(); });
+
+    document.getElementById("btn-send-email").addEventListener("click", () => {
+      const to = document.getElementById("modal-email").value.trim() || "juliomello_comex@yahoo.com.br";
+      const body = document.getElementById("modal-resumo").value;
+      const subject = encodeURIComponent(`Grupo MKO — Relatório Estratégico ${lastRouteSnapshot?.codigo || ""}`.trim());
+      window.open(`mailto:${encodeURIComponent(to)}?subject=${subject}&body=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("btn-send-whatsapp").addEventListener("click", () => {
+      const phone = document.getElementById("modal-whatsapp").value.replace(/\D/g, "");
+      const text = encodeURIComponent(document.getElementById("modal-resumo").value);
+      const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
 
     // ===== MATRIZES + CRUD =====
     function renderMatrizesView(key) {
@@ -684,14 +779,14 @@
       }));
     }
 
-    // ===== CONSULTA DE ROTA + BIG NUMBERS + GRÁFICOS + RESUMO + 3D + IA =====
+    // ===== CONSULTA DE ROTA + BIG NUMBERS + SLAs + GRÁFICOS + 3D + IA WEB =====
     function renderConsultaRotaView() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
         <div class="matrix-panel">
           <div class="rt-header">
             <h2>Consulta de Rota &amp; Análise Crítica</h2>
-            <small>Cruza <code>mko_rotas</code>, <code>mko_alunos</code>, <code>mko_veiculos</code> e <code>mko_combustivel</code> com KPIs, gráficos, 3D MKO e IA de risco.</small>
+            <small>Cruza <code>mko_rotas</code>, <code>mko_alunos</code>, <code>mko_veiculos</code> e <code>mko_combustivel</code> com SLAs, 3D MKO e risco web automático.</small>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center;">
@@ -704,13 +799,26 @@
           <div id="rota-status" class="rt-status"></div>
 
           <!-- BIG NUMBERS -->
-          <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi-grid">
             <div class="kpi-card" style="--kpi-color:#2563eb;"><div class="kpi-label">Passageiros</div><div class="kpi-val" id="kpi-pax">—</div><div class="kpi-sub" id="kpi-ocup">Ocupação: —</div></div>
             <div class="kpi-card" style="--kpi-color:#0f172a;"><div class="kpi-label">Veículos Frota</div><div class="kpi-val" id="kpi-veic">—</div><div class="kpi-sub" id="kpi-van-ref">Ref.: —</div></div>
             <div class="kpi-card" style="--kpi-color:#0284c7;"><div class="kpi-label">Diesel Est.</div><div class="kpi-val" id="kpi-diesel">—</div><div class="kpi-sub" id="kpi-km">KM: —</div></div>
             <div class="kpi-card" style="--kpi-color:#16a34a;"><div class="kpi-label">Custo Diesel</div><div class="kpi-val" id="kpi-custo-diesel">—</div><div class="kpi-sub" id="kpi-pax-custo">R$/pax: —</div></div>
             <div class="kpi-card" style="--kpi-color:#d97706;"><div class="kpi-label">ETA Total</div><div class="kpi-val" id="kpi-eta">—</div><div class="kpi-sub" id="kpi-ceps">CEPs únicos: —</div></div>
             <div class="kpi-card" style="--kpi-color:#dc2626;"><div class="kpi-label">Risco IA</div><div class="kpi-val" id="kpi-risco">—</div><div class="kpi-sub" id="kpi-risco-nivel">Aguardando</div></div>
+          </div>
+
+          <!-- SLAs EM DESTAQUE -->
+          <div class="sla-banner">
+            <h3 class="sla-title">SLAs Operacionais em Destaque</h3>
+            <div class="sla-grid">
+              <div class="sla-card"><div class="sla-k">1. Ocupação por Rota</div><div class="sla-v" id="sla-ocup">—</div><div class="sla-note">Maior ocupação reduz risco até 100%</div></div>
+              <div class="sla-card"><div class="sla-k">2. KM por Passageiro</div><div class="sla-v" id="sla-km-pax">—</div><div class="sla-note">Eficiência quilométrica</div></div>
+              <div class="sla-card"><div class="sla-k">3. Tempo Ocioso</div><div class="sla-v" id="sla-ocioso">—</div><div class="sla-note">Folga/espera entre embarques</div></div>
+              <div class="sla-card"><div class="sla-k">4. Custo por Passageiro</div><div class="sla-v" id="sla-custo-pax">—</div><div class="sla-note">Diesel + pedágio + comissão + ref.</div></div>
+              <div class="sla-card"><div class="sla-k">5. Custo por KM</div><div class="sla-v" id="sla-custo-km">—</div><div class="sla-note">Unit cost operacional</div></div>
+              <div class="sla-card"><div class="sla-k">6. Route Efficiency Index</div><div class="sla-v" id="sla-rei">—</div><div class="sla-note">Índice composto (0–100)</div></div>
+            </div>
           </div>
 
           <!-- GRID PRINCIPAL: DETALHES + 3D MKO -->
@@ -743,7 +851,7 @@
             </div>
           </div>
 
-          <!-- GRÁFICOS DE ANÁLISE CRÍTICA -->
+          <!-- GRÁFICOS (SEM UNIT ECONOMICS) -->
           <div class="charts-grid">
             <div class="card">
               <h3>Ocupação vs. Capacidade (Top Rotas)</h3>
@@ -753,20 +861,16 @@
               <h3>Concentração de Passageiros por CEP</h3>
               <canvas id="chart-ceps" class="chart-canvas"></canvas>
             </div>
-            <div class="card">
-              <h3>Unit Economics Estimado (Viagem)</h3>
-              <canvas id="chart-custos" class="chart-canvas"></canvas>
-            </div>
           </div>
 
-          <!-- PAINEL ANIMADO DE IA -->
+          <!-- PAINEL ANIMADO DE IA + RISCO WEB AUTOMÁTICO -->
           <div id="ai-risk-panel" class="ai-panel">
             <div class="ai-top">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span class="ai-pulse" id="ai-pulse-dot"></span>
                 <div>
-                  <div style="font-size:15px;font-weight:800;">MKO Risk AI — Telemetria e Análise Crítica</div>
-                  <div id="ai-subtitle" style="font-size:12px;color:#93c5fd;">Aguardando rota para calcular score, alertas e recomendações...</div>
+                  <div style="font-size:15px;font-weight:800;">MKO Risk AI — Varredura Web Automática em Tempo Real</div>
+                  <div id="ai-subtitle" style="font-size:12px;color:#93c5fd;">Aguardando rota para consultar CEPs, malha viária e riscos...</div>
                 </div>
               </div>
               <div class="ai-score-card">
@@ -787,9 +891,9 @@
 
             <div class="ai-columns">
               <div class="ai-section">
-                <h4 class="ai-section-title">Alertas Operacionais</h4>
+                <h4 class="ai-section-title">Alertas Operacionais &amp; Web</h4>
                 <div class="ai-list" id="ai-alerts-list">
-                  <div class="ai-item" style="--accent:#64748b;--d:0ms;">Pesquise uma rota (ex.: RT-004) para gerar alertas.</div>
+                  <div class="ai-item" style="--accent:#64748b;--d:0ms;">Pesquise uma rota (ex.: RT-004) para análise automática.</div>
                 </div>
               </div>
               <div class="ai-section">
@@ -824,43 +928,30 @@
 
     function copiarResumoCritico() {
       if (!lastRouteSnapshot) return;
-      const s = lastRouteSnapshot;
-      const txt = [
-        `MKO Transporte — Análise Crítica ${s.codigo} (${s.nome})`,
-        `Passageiros: ${s.pax} (${s.ocupPct}% de ${s.cap} lugares) | Veículos: ${s.veicCount}`,
-        `KM: ${s.km} | Diesel est.: ${s.litros.toFixed(1)} L | Custo diesel: R$ ${s.custoDiesel.toFixed(2)} | R$/pax: R$ ${s.custoPax.toFixed(2)}`,
-        `ETA est.: ~${s.etaMin} min | Risco IA: ${s.score}/100 (${s.nivel})`,
-        `Alertas: ${s.alertas.join(" | ")}`,
-        `Recomendações: ${s.recs.join(" | ")}`
-      ].join("\n");
-      navigator.clipboard?.writeText(txt);
+      navigator.clipboard?.writeText(montarTextoRelatorio());
       setRotaStatus("ok", "Resumo crítico copiado para a área de transferência.");
     }
 
-    async function carregarResumoGeralRotas(preloaded = null) {
+    async function carregarResumoGeralRotas() {
       const wrap = document.getElementById("resumo-rotas-table");
       if (!wrap) return;
       try {
-        let rotas = preloaded?.rotas, alunos = preloaded?.alunos, veiculos = preloaded?.veiculos;
-        if (!rotas || !alunos || !veiculos) {
-          const [r1, r2, r3] = await Promise.all([
-            sb.from("mko_rotas").select("*").order("codigo_rota", { ascending: true }),
-            sb.from("mko_alunos").select("*"),
-            sb.from("mko_veiculos").select("*")
-          ]);
-          rotas = r1.data || []; alunos = r2.data || []; veiculos = r3.data || [];
-        }
-        const van = (veiculos || []).find(v => Number(v.consumo_km_l) > 0) || { capacidade: 15, consumo_km_l: 8.8 };
-        const cap = Number(van.capacidade || 15);
-        const consumo = Number(van.consumo_km_l || 8.8);
+        const [r1, r2, r3] = await Promise.all([
+          sb.from("mko_rotas").select("*").order("codigo_rota", { ascending: true }),
+          sb.from("mko_alunos").select("*"),
+          sb.from("mko_veiculos").select("*")
+        ]);
+        const rotas = r1.data || [], alunos = r2.data || [], veiculos = r3.data || [];
+        const van = veiculos.find(v => Number(v.consumo_km_l) > 0) || { capacidade: 15, consumo_km_l: 8.8 };
+        const cap = Number(van.capacidade || 15), consumo = Number(van.consumo_km_l || 8.8);
 
-        const rows = (rotas || []).map(r => {
-          const pax = (alunos || []).filter(a => a.codigo_rota === r.codigo_rota).length;
+        const rows = rotas.map(r => {
+          const pax = alunos.filter(a => a.codigo_rota === r.codigo_rota).length;
           const km = Number(r.km_ida_volta || 0);
           const litros = km > 0 ? km / consumo : 0;
           const ocup = Math.round((pax / Math.max(1, cap)) * 100);
-          const diag = pax === 0 ? "OCIOSA" : (ocup > 95 ? "LOTADA" : (ocup >= 75 ? "ATENÇÃO" : "SAUDÁVEL"));
-          const cls = pax === 0 ? "badge-err" : (ocup > 95 ? "badge-err" : (ocup >= 75 ? "badge-upd" : "badge-new"));
+          const diag = pax === 0 ? "OCIOSA" : (ocup > 100 ? "SUPERLOTAÇÃO" : (ocup >= 70 ? "OTIMIZADA" : "BAIXA OCUP."));
+          const cls = pax === 0 ? "badge-err" : (ocup > 100 ? "badge-err" : (ocup >= 70 ? "badge-new" : "badge-upd"));
           return { cod: r.codigo_rota, nome: r.nome_rota || "—", pax, ocup, km, litros, diag, cls };
         });
 
@@ -885,96 +976,49 @@
     function drawOcupacaoChart(rows) {
       const c = document.getElementById("chart-ocupacao");
       if (!c) return;
-      const dpr = window.devicePixelRatio || 1;
-      const w = c.clientWidth || 320, h = c.clientHeight || 220;
+      const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 320, h = c.clientHeight || 220;
       c.width = w * dpr; c.height = h * dpr;
       const ctx = c.getContext("2d"); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
 
       const top = rows.slice(0, 6);
       if (!top.length) return;
-      const padL = 34, padB = 28, padT = 18, padR = 12;
-      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const padL = 34, padB = 28, padT = 18, padR = 12, plotW = w - padL - padR, plotH = h - padT - padB;
       const maxY = Math.max(100, ...top.map(r => r.ocup));
-
-      // Linha 80% alerta
-      const y80 = padT + plotH * (1 - 80 / maxY);
-      ctx.strokeStyle = "#f59e0b"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(padL, y80); ctx.lineTo(w - padR, y80); ctx.stroke(); ctx.setLineDash([]);
+      const y100 = padT + plotH * (1 - 100 / maxY);
+      ctx.strokeStyle = "#ef4444"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(padL, y100); ctx.lineTo(w - padR, y100); ctx.stroke(); ctx.setLineDash([]);
 
       const bw = Math.min(42, (plotW / top.length) * 0.62);
       top.forEach((r, i) => {
         const x = padL + (i + 0.5) * (plotW / top.length) - bw / 2;
-        const bh = (r.ocup / maxY) * plotH;
-        const y = padT + plotH - bh;
-        ctx.fillStyle = r.ocup > 95 ? "#ef4444" : (r.ocup >= 75 ? "#f59e0b" : "#2563eb");
+        const bh = (r.ocup / maxY) * plotH, y = padT + plotH - bh;
+        ctx.fillStyle = r.ocup > 100 ? "#ef4444" : (r.ocup >= 70 ? "#16a34a" : "#f59e0b");
         ctx.beginPath(); ctx.roundRect(x, y, bw, bh, [6, 6, 0, 0]); ctx.fill();
         ctx.fillStyle = "#334155"; ctx.font = "600 10px Inter, sans-serif";
-        ctx.fillText(r.cod, x, h - 10);
-        ctx.fillText(`${r.ocup}%`, x, Math.max(12, y - 4));
+        ctx.fillText(r.cod, x, h - 10); ctx.fillText(`${r.ocup}%`, x, Math.max(12, y - 4));
       });
     }
 
     function drawCepsChart(alunos) {
       const c = document.getElementById("chart-ceps");
       if (!c) return;
-      const dpr = window.devicePixelRatio || 1;
-      const w = c.clientWidth || 320, h = c.clientHeight || 220;
+      const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 320, h = c.clientHeight || 220;
       c.width = w * dpr; c.height = h * dpr;
       const ctx = c.getContext("2d"); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
 
       const map = new Map();
-      (alunos || []).forEach(a => {
-        const k = String(a.cep || "Sem CEP").trim();
-        map.set(k, (map.get(k) || 0) + 1);
-      });
+      (alunos || []).forEach(a => { const k = String(a.cep || "Sem CEP").trim(); map.set(k, (map.get(k) || 0) + 1); });
       const items = [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
       if (!items.length) return;
-      const maxV = Math.max(...items.map(x => x[1]));
-      const padL = 86, padR = 26, padT = 16;
-      const rowH = (h - padT - 12) / items.length;
-
+      const maxV = Math.max(...items.map(x => x[1])), padL = 86, padR = 26, padT = 16, rowH = (h - padT - 12) / items.length;
       items.forEach(([cep, cnt], i) => {
-        const y = padT + i * rowH;
-        const bw = ((w - padL - padR) * cnt) / Math.max(1, maxV);
-        ctx.fillStyle = "#0f172a"; ctx.font = "600 11px Inter, sans-serif";
-        ctx.fillText(cep, 10, y + rowH * 0.62);
-        ctx.fillStyle = "#38bdf8";
-        ctx.beginPath(); ctx.roundRect(padL, y + 6, Math.max(8, bw), rowH - 12, 5); ctx.fill();
+        const y = padT + i * rowH, bw = ((w - padL - padR) * cnt) / Math.max(1, maxV);
+        ctx.fillStyle = "#0f172a"; ctx.font = "600 11px Inter, sans-serif"; ctx.fillText(cep, 10, y + rowH * 0.62);
+        ctx.fillStyle = "#2563eb"; ctx.beginPath(); ctx.roundRect(padL, y + 6, Math.max(8, bw), rowH - 12, 5); ctx.fill();
         ctx.fillStyle = "#0f172a"; ctx.fillText(`${cnt}`, padL + bw + 6, y + rowH * 0.62);
       });
     }
 
-    function drawCustosChart(custoDiesel, pedagioEst, comissaoEst, refeicaoEst) {
-      const c = document.getElementById("chart-custos");
-      if (!c) return;
-      const dpr = window.devicePixelRatio || 1;
-      const w = c.clientWidth || 320, h = c.clientHeight || 220;
-      c.width = w * dpr; c.height = h * dpr;
-      const ctx = c.getContext("2d"); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
-
-      const parts = [
-        { label: "Diesel", val: custoDiesel, color: "#2563eb" },
-        { label: "Pedágio", val: pedagioEst, color: "#0ea5e9" },
-        { label: "Comissão", val: comissaoEst, color: "#16a34a" },
-        { label: "Refeição", val: refeicaoEst, color: "#f59e0b" }
-      ];
-      const total = Math.max(1, parts.reduce((acc, p) => acc + p.val, 0));
-      const cx = 86, cy = h / 2, r = 64;
-      let ang = -Math.PI / 2;
-
-      parts.forEach((p, i) => {
-        const slice = (p.val / total) * Math.PI * 2;
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, ang, ang + slice); ctx.closePath();
-        ctx.fillStyle = p.color; ctx.fill();
-        ang += slice;
-
-        const ly = 36 + i * 38;
-        ctx.fillStyle = p.color; ctx.fillRect(168, ly - 8, 12, 12);
-        ctx.fillStyle = "#0f172a"; ctx.font = "600 11px Inter, sans-serif";
-        ctx.fillText(`${p.label}: R$ ${p.val.toFixed(0)}`, 186, ly + 2);
-      });
-    }
-
-    async function fetchCepCoords(cep) {
+    async function fetchCepInfo(cep) {
       const digits = String(cep || "").replace(/\D/g, "");
       if (digits.length !== 8) return null;
       try {
@@ -982,7 +1026,10 @@
         if (!res.ok) return null;
         const j = await res.json();
         const lat = Number(j?.location?.coordinates?.latitude), lng = Number(j?.location?.coordinates?.longitude);
-        return (Number.isFinite(lat) && Number.isFinite(lng)) ? { lat, lng } : null;
+        return {
+          coord: (Number.isFinite(lat) && Number.isFinite(lng)) ? { lat, lng } : null,
+          city: j?.city || "", state: j?.state || "", street: j?.street || ""
+        };
       } catch { return null; }
     }
 
@@ -996,7 +1043,17 @@
         const r = j?.routes?.[0];
         const line = r?.geometry?.coordinates;
         if (!Array.isArray(line) || line.length < 2) return null;
-        return { coords: line.map(([lng, lat]) => ({ lat, lng })), durationSec: Number(r.duration || 0) };
+        return { coords: line.map(([lng, lat]) => ({ lat, lng })), durationSec: Number(r.duration || 0), distanceM: Number(r.distance || 0) };
+      } catch { return null; }
+    }
+
+    async function fetchWebRoadContext(coord) {
+      if (!coord) return null;
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${coord.lat}&lon=${coord.lng}`, { headers: { Accept: "application/json" } });
+        if (!res.ok) return null;
+        const j = await res.json();
+        return { road: j?.address?.road || "", suburb: j?.address?.suburb || j?.address?.city || "", display: j?.display_name || "" };
       } catch { return null; }
     }
 
@@ -1018,12 +1075,9 @@
     }
 
     function renderFachadaSomente(cepOuEndereco, titulo, options = {}) {
-      const frame = document.getElementById("fachada-frame");
-      const label = document.getElementById("fachada-label");
-      const acoes = document.getElementById("fachada-acoes");
+      const frame = document.getElementById("fachada-frame"), label = document.getElementById("fachada-label"), acoes = document.getElementById("fachada-acoes");
       const limpo = String(cepOuEndereco || "").trim();
       label.textContent = titulo || "Embarque";
-
       if (typeof options.stopIndex === "number") routeAnimState.selectedStopIdx = options.stopIndex;
       if (options.openExternalOnClick && limpo) abrirStreetViewExterno(limpo);
 
@@ -1037,17 +1091,13 @@
               <span class="route-hud-pill" id="hud-stop">Parada: ${esc(limpo || "—")}</span>
             </div>
             <div class="route-hud-bottom">
-              <div style="display:flex;justify-content:space-between;gap:8px;">
-                <span id="hud-status">Preparando trajeto...</span>
-                <span id="hud-pct">0%</span>
-              </div>
+              <div style="display:flex;justify-content:space-between;gap:8px;"><span id="hud-status">Preparando trajeto...</span><span id="hud-pct">0%</span></div>
               <div class="route-progress-track"><div class="route-progress-fill" id="hud-bar"></div></div>
             </div>
           </div>`;
         startRouteCanvasLoop();
       } else {
-        const el = document.getElementById("hud-stop");
-        if (el) el.textContent = `Parada: ${limpo || "—"}`;
+        const el = document.getElementById("hud-stop"); if (el) el.textContent = `Parada: ${limpo || "—"}`;
       }
 
       const safeJs = jsSingleQuote(limpo);
@@ -1058,19 +1108,12 @@
         <button class="btn" type="button" id="btn-speed-anim" style="background:#e2e8f0;color:#0f172a;">Velocidade: ${routeAnimState.speed}x</button>
         <button class="btn" type="button" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;" onclick="navigator.clipboard?.writeText('${safeJs}')">Copiar CEP</button>
       `;
-      document.getElementById("btn-toggle-anim").onclick = (e) => {
-        routeAnimState.playing = !routeAnimState.playing;
-        e.target.textContent = routeAnimState.playing ? "Pausar 3D" : "Retomar 3D";
-      };
-      document.getElementById("btn-speed-anim").onclick = (e) => {
-        routeAnimState.speed = routeAnimState.speed === 1 ? 2 : (routeAnimState.speed === 2 ? 4 : 1);
-        e.target.textContent = `Velocidade: ${routeAnimState.speed}x`;
-      };
+      document.getElementById("btn-toggle-anim").onclick = (e) => { routeAnimState.playing = !routeAnimState.playing; e.target.textContent = routeAnimState.playing ? "Pausar 3D" : "Retomar 3D"; };
+      document.getElementById("btn-speed-anim").onclick = (e) => { routeAnimState.speed = routeAnimState.speed === 1 ? 2 : (routeAnimState.speed === 2 ? 4 : 1); e.target.textContent = `Velocidade: ${routeAnimState.speed}x`; };
     }
 
     function renderEtaTimeline(stops, rota) {
-      const wrap = document.getElementById("eta-timeline");
-      if (!wrap) return;
+      const wrap = document.getElementById("eta-timeline"); if (!wrap) return;
       wrap.innerHTML = stops.map((s, idx) => `
         <div class="eta-item ${idx === routeAnimState.selectedStopIdx ? "active" : ""}" data-stop-idx="${idx}">
           <div class="eta-time">${idx === 0 ? "SAÍDA • +0 min" : `ETA +${s.etaMin} min`}</div>
@@ -1078,11 +1121,9 @@
           <div class="eta-cep">CEP: ${esc(s.cep || "—")}</div>
         </div>
       `).join("");
-
       wrap.querySelectorAll(".eta-item").forEach(el => {
         el.addEventListener("click", () => {
-          const idx = Number(el.dataset.stopIdx);
-          const stop = stops[idx];
+          const idx = Number(el.dataset.stopIdx), stop = stops[idx];
           wrap.querySelectorAll(".eta-item").forEach(x => x.classList.toggle("active", Number(x.dataset.stopIdx) === idx));
           if (routeAnimState.pathSamples.length) routeAnimState.dist = (idx / Math.max(1, stops.length - 1)) * routeAnimState.totalLen;
           renderFachadaSomente(stop?.cep || rota?.origem_cep, stop?.label || routeAnimState.routeCode, { stopIndex: idx, openExternalOnClick: Boolean(stop?.cep) });
@@ -1098,72 +1139,70 @@
       if (fillEl) { fillEl.style.width = `${targetScore}%`; fillEl.style.background = `linear-gradient(90deg, #22c55e, ${color})`; }
       const step = (now) => {
         const p = Math.min(1, (now - start) / duration), cur = Math.round((1 - Math.pow(1 - p, 3)) * targetScore);
-        if (numEl) numEl.textContent = String(cur);
-        if (ringEl) ringEl.style.setProperty("--pct", String(cur));
+        if (numEl) numEl.textContent = String(cur); if (ringEl) ringEl.style.setProperty("--pct", String(cur));
         if (p < 1) aiScoreRaf = requestAnimationFrame(step);
       };
       aiScoreRaf = requestAnimationFrame(step);
     }
 
-    async function avaliarRiscoIA(codigo, rota, listaAlunos, vanRef, totalMinutes, validCoordsCount, ctxMetrics) {
+    async function avaliarRiscoIAWeb(codigo, rota, listaAlunos, vanRef, totalMinutes, validStops, ctxMetrics, roadCtx) {
       const panel = document.getElementById("ai-risk-panel");
       if (panel) { panel.classList.remove("scanning"); void panel.offsetWidth; panel.classList.add("scanning"); }
 
       const totalPax = listaAlunos.length;
       const km = Number(rota?.km_ida_volta || 0);
-      const cap = ctxMetrics.cap;
-      const ocupacaoPct = ctxMetrics.ocupPct;
+      const ocupPct = ctxMetrics.ocupPct;
       const uniqueCeps = ctxMetrics.uniqueCeps;
       const dispersaoRatio = totalPax > 0 ? uniqueCeps / totalPax : 0;
 
-      let score = 14;
+      // Regra solicitada: quanto MAIOR a ocupação, MENOR o risco (até 100%; >100% alerta de excesso físico)
+      let score = 48;
       const alertas = [], recomendacoes = [];
 
       if (totalPax === 0) {
-        score += 24;
-        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Rota ${codigo} sem passageiros vinculados em mko_alunos (risco de ociosidade).` });
-        recomendacoes.push("Avaliar suspensão temporária, remanejamento de veículo ou captação comercial.");
-      } else if (ocupacaoPct > 95) {
         score += 34;
-        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Lotação crítica (${ocupacaoPct}% de ${cap} lugares).` });
-        recomendacoes.push("Alocar veículo de maior capacidade ou dividir embarque em janela dupla.");
-      } else if (ocupacaoPct >= 75) {
-        score += 16;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Ocupação elevada (${ocupacaoPct}%), margem apertada.` });
-        recomendacoes.push("Confirmar presença dos alunos 2h antes da saída.");
+        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Rota ${codigo} sem alunos vinculados (ociosidade crítica).` });
+        recomendacoes.push("Remanejar veículo para corredor ativo ou revisar matrícula/vínculo em mko_alunos.");
+      } else if (ocupPct > 100) {
+        score += 26;
+        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Excesso físico de capacidade (${ocupPct}% — acima de ${ctxMetrics.cap} lugares).` });
+        recomendacoes.push("Dividir embarque em veículo de apoio para cumprir limite de assentos.");
+      } else if (ocupPct >= 80) {
+        score -= 26;
+        alertas.push({ sev: "OK", chip: "chip-ok", accent: "#22c55e", txt: `Alta ocupação (${ocupPct}%) reduz risco de ociosidade e melhora rateio.` });
+      } else if (ocupPct >= 50) {
+        score -= 12;
+        alertas.push({ sev: "OK", chip: "chip-ok", accent: "#22c55e", txt: `Ocupação moderada (${ocupPct}%) com redução parcial do risco financeiro.` });
       } else {
-        alertas.push({ sev: "OK", chip: "chip-ok", accent: "#22c55e", txt: `Ocupação saudável (${ocupacaoPct}% — ${totalPax}/${cap} lugares).` });
-      }
-
-      if (km >= 110) {
-        score += 22;
-        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Trecho longo (${km} km) • Diesel est.: ${ctxMetrics.litros.toFixed(1)} L.` });
-        recomendacoes.push("Revisar escala do motorista, abastecimento prévio e margem de parada.");
-      } else if (km >= 60) {
-        score += 10;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Distância moderada (${km} km) • Custo diesel: R$ ${ctxMetrics.custoDiesel.toFixed(2)}.` });
-      }
-
-      if (dispersaoRatio > 0.75 && totalPax >= 4) {
         score += 14;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Alta dispersão (${uniqueCeps} CEPs para ${totalPax} alunos).` });
-        recomendacoes.push("Consolidar pontos de embarque em esquinas estratégicas.");
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Ocupação baixa (${ocupPct}%) eleva risco de margem negativa por passageiro.` });
+        recomendacoes.push("Captar novos embarques no corredor ou consolidar com rota vizinha.");
       }
 
-      if (totalMinutes >= 75) {
-        score += 12;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `ETA elevado (~${totalMinutes} min).` });
-        recomendacoes.push("Antecipar saída em 10–15 min nos horários de pico.");
+      if (km >= 110) { score += 16; alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Trecho longo (${km} km) amplia exposição viária e consumo.` }); }
+      if (dispersaoRatio > 0.75 && totalPax >= 4) {
+        score += 10;
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Dispersão alta (${uniqueCeps} CEPs) eleva tempo ocioso entre embarques.` });
+        recomendacoes.push("Agrupar embarques em pontos de encontro para reduzir tempo ocioso.");
       }
+      if (totalMinutes >= 75) { score += 10; alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `ETA web elevado (~${totalMinutes} min) indica possível retenção de tráfego.` }); }
 
-      if (validCoordsCount < 2) {
+      const states = new Set(validStops.map(s => s.state).filter(Boolean));
+      if (states.size > 1) {
         score += 8;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: "Geocodificação parcial de CEPs; conferir fachada no Street View." });
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Travessia entre UFs detectada na web (${[...states].join(" → ")}).` });
+      }
+      if (roadCtx?.road) {
+        alertas.push({ sev: "OK", chip: "chip-ok", accent: "#38bdf8", txt: `Corredor web identificado: ${roadCtx.road}${roadCtx.suburb ? ` (${roadCtx.suburb})` : ""}.` });
+      }
+      if (validStops.length < 2) {
+        score += 6;
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: "Consulta web de CEP incompleta; validar CEPs na matriz." });
       }
 
-      if (!recomendacoes.length) recomendacoes.push("Rota equilibrada: manter monitoramento 3D e checklist padrão.");
+      if (!recomendacoes.length) recomendacoes.push("Operação aderente ao SLA: manter monitoramento 3D e janela atual.");
 
-      score = Math.min(98, Math.max(6, score));
+      score = Math.min(98, Math.max(5, score));
       const nivel = score >= 65 ? "ALTO" : (score >= 38 ? "MODERADO" : "BAIXO");
       const cor = score >= 65 ? "#ef4444" : (score >= 38 ? "#f59e0b" : "#22c55e");
 
@@ -1171,8 +1210,8 @@
       document.getElementById("kpi-risco-nivel").textContent = `Risco ${nivel}`;
       document.getElementById("ai-level-label").textContent = `RISCO ${nivel}`;
       document.getElementById("ai-level-label").style.color = cor;
-      document.getElementById("ai-meta-line").textContent = `${score}/100 • ETA ~${totalMinutes} min • ${uniqueCeps} CEP(s)`;
-      document.getElementById("ai-subtitle").textContent = `Rota ${codigo} • ${alertas.length} alerta(s) • ${recomendacoes.length} recomendação(ões)`;
+      document.getElementById("ai-meta-line").textContent = `${score}/100 • Ocup. ${ocupPct}% • REI ${ctxMetrics.rei}/100`;
+      document.getElementById("ai-subtitle").textContent = `Rota ${codigo} • Varredura web automática (${validStops.length} CEP(s) validados)`;
       document.getElementById("ai-pulse-dot").style.background = cor;
 
       document.getElementById("ai-alerts-list").innerHTML = alertas.map((a, i) => `
@@ -1186,10 +1225,11 @@
       animateRiskScore(score, cor);
 
       lastRouteSnapshot = {
-        codigo, nome: rota?.nome_rota || "Rota", pax: totalPax, ocupPct: ocupacaoPct, cap,
-        veicCount: ctxMetrics.veicCount, km, litros: ctxMetrics.litros, custoDiesel: ctxMetrics.custoDiesel,
-        custoPax: ctxMetrics.custoPax, etaMin: totalMinutes, score, nivel,
-        alertas: alertas.map(a => a.txt), recs: recomendacoes
+        codigo, nome: rota?.nome_rota || "Rota", status: rota?.status || "—",
+        pax: totalPax, veicCount: ctxMetrics.veicCount, cap: ctxMetrics.cap,
+        ocupPct, kmPerPax: ctxMetrics.kmPerPax, idleMin: ctxMetrics.idleMin,
+        custoPax: ctxMetrics.custoPax, custoKm: ctxMetrics.custoKm, rei: ctxMetrics.rei,
+        score, nivel, alertas: alertas.map(a => a.txt), recs: recomendacoes
       };
       document.getElementById("btn-copiar-resumo").disabled = false;
     }
@@ -1202,8 +1242,10 @@
         { label: `Destino (${rota?.destino_cep || "Chegada"})`, cep: rota?.destino_cep || "", kind: "destino" }
       ];
 
-      const coordsList = await Promise.all(stopsRaw.map(async s => ({ ...s, coord: await fetchCepCoords(s.cep) })));
-      const validStops = coordsList.filter(s => s.coord);
+      const infoList = await Promise.all(stopsRaw.map(async s => ({ ...s, info: await fetchCepInfo(s.cep) })));
+      const validStops = infoList.filter(s => s.info?.coord).map(s => ({ ...s, coord: s.info.coord, state: s.info.state }));
+      const roadCtx = validStops[0]?.coord ? await fetchWebRoadContext(validStops[0].coord) : null;
+
       let osrm = null;
       if (validStops.length >= 2) {
         osrm = await fetchOsrmRoute(validStops.map(s => s.coord));
@@ -1216,6 +1258,20 @@
       const totalMinutes = osrm?.durationSec ? Math.max(8, Math.round(osrm.durationSec / 60)) : Math.max(12, Math.round((km / 42) * 60));
       routeAnimState.totalMinutes = totalMinutes;
       document.getElementById("kpi-eta").textContent = `${totalMinutes} min`;
+
+      // SLA 3: Tempo Ocioso estimado entre embarques (paradas + folga viária)
+      const stopsCount = Math.max(1, listaAlunos.length);
+      const idleMin = listaAlunos.length ? Math.max(2, Math.round(stopsCount * 1.6 + (totalMinutes * 0.12))) : 0;
+      document.getElementById("sla-ocioso").textContent = `${idleMin} min`;
+      ctxMetrics.idleMin = idleMin;
+
+      // SLA 6: Route Efficiency Index (REI 0-100)
+      const ocupScore = Math.min(100, ctxMetrics.ocupPct);
+      const kmScore = ctxMetrics.kmPerPax > 0 ? Math.max(0, Math.min(100, 100 - (ctxMetrics.kmPerPax - 4) * 3)) : 50;
+      const idlePenalty = Math.min(35, idleMin * 1.2);
+      const rei = Math.max(5, Math.min(100, Math.round(ocupScore * 0.45 + kmScore * 0.35 + (100 - idlePenalty) * 0.2)));
+      document.getElementById("sla-rei").textContent = `${rei}/100`;
+      ctxMetrics.rei = rei;
 
       const stopsWithEta = stopsRaw.map((s, i) => ({
         ...s, etaMin: i === 0 ? 0 : Math.max(1, Math.round((i / Math.max(1, stopsRaw.length - 1)) * totalMinutes))
@@ -1258,7 +1314,7 @@
       routeAnimState.pathSamples = samples; routeAnimState.totalLen = Math.max(1, totalLen); routeAnimState.dist = 0;
       document.getElementById("hud-mode").textContent = `${routeAnimState.sourceType} • ~${totalMinutes} min`;
 
-      await avaliarRiscoIA(codigo, rota, listaAlunos, vanRef, totalMinutes, validStops.length, ctxMetrics);
+      await avaliarRiscoIAWeb(codigo, rota, listaAlunos, vanRef, totalMinutes, validStops, ctxMetrics, roadCtx);
     }
 
     function sampleAtDist(dist) {
@@ -1340,7 +1396,7 @@
     async function carregarRotaCompleta() {
       const codigo = document.getElementById("rota-codigo-input").value.trim();
       if (!codigo) return setRotaStatus("err", "Digite um código de rota (ex.: RT-004).");
-      setRotaStatus("info", `Buscando dados da rota ${codigo}...`);
+      setRotaStatus("info", `Buscando dados e varrendo riscos web para ${codigo}...`);
 
       try {
         const [{ data: rota, error: errRota }, { data: alunos, error: errAlunos }, { data: veiculos, error: errVeic }, { data: combustivel }] =
@@ -1352,21 +1408,19 @@
           ]);
         if (errRota || errAlunos || errVeic) throw new Error((errRota || errAlunos || errVeic).message);
 
-        const listaAlunos = alunos || [];
-        const totalPassageiros = listaAlunos.length;
-        const km = Number(rota?.km_ida_volta || 0);
+        const listaAlunos = alunos || [], totalPassageiros = listaAlunos.length, km = Number(rota?.km_ida_volta || 0);
         const veicList = veiculos || [];
         const vanRef = veicList.find(v => Number(v.consumo_km_l) > 0) || { capacidade: 15, consumo_km_l: 8.8, modelo: "Padrão" };
-        const cap = Number(vanRef.capacidade || 15);
-        const consumo = Number(vanRef.consumo_km_l || 8.8);
+        const cap = Number(vanRef.capacidade || 15), consumo = Number(vanRef.consumo_km_l || 8.8);
         const litros = km > 0 ? km / consumo : 0;
         const ocupPct = Math.round((totalPassageiros / Math.max(1, cap)) * 100);
         const precoDiesel = Number((combustivel || []).find(c => Number(c.valor_litro) > 0)?.valor_litro || DEFAULT_DIESEL_PRICE);
         const custoDiesel = litros * precoDiesel;
-        const pedagioEst = km > 0 ? km * 0.28 : 0;
-        const comissaoEst = custoDiesel * 0.35;
-        const refeicaoEst = km > 50 ? 35 : 0;
-        const custoPax = totalPassageiros > 0 ? (custoDiesel + pedagioEst + comissaoEst + refeicaoEst) / totalPassageiros : 0;
+        const pedagioEst = km > 0 ? km * 0.28 : 0, comissaoEst = custoDiesel * 0.35, refeicaoEst = km > 50 ? 35 : 0;
+        const custoTotal = custoDiesel + pedagioEst + comissaoEst + refeicaoEst;
+        const custoPax = totalPassageiros > 0 ? custoTotal / totalPassageiros : 0;
+        const custoKm = km > 0 ? custoTotal / km : 0;
+        const kmPerPax = totalPassageiros > 0 ? km / totalPassageiros : km;
         const uniqueCeps = new Set(listaAlunos.map(a => String(a.cep || "").replace(/\D/g, "")).filter(Boolean)).size;
 
         // Big Numbers
@@ -1380,8 +1434,13 @@
         document.getElementById("kpi-pax-custo").textContent = `R$/pax: ${custoPax ? custoPax.toFixed(0) : "—"}`;
         document.getElementById("kpi-ceps").textContent = `CEPs únicos: ${uniqueCeps}`;
 
+        // SLAs
+        document.getElementById("sla-ocup").textContent = `${ocupPct}%`;
+        document.getElementById("sla-km-pax").textContent = totalPassageiros ? `${kmPerPax.toFixed(1)} km` : "—";
+        document.getElementById("sla-custo-pax").textContent = totalPassageiros ? `R$ ${custoPax.toFixed(2)}` : "—";
+        document.getElementById("sla-custo-km").textContent = km ? `R$ ${custoKm.toFixed(2)}` : "—";
+
         drawCepsChart(listaAlunos);
-        drawCustosChart(custoDiesel, pedagioEst, comissaoEst, refeicaoEst);
 
         document.getElementById("rota-detalhes").innerHTML = `
           <h3>Rota ${esc(codigo)}${rota?.nome_rota ? ` — ${esc(rota.nome_rota)}` : ""}</h3>
@@ -1402,8 +1461,7 @@
 
         document.querySelectorAll("#lista-embarque button[data-idx]").forEach(btn => {
           btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.idx);
-            const aluno = listaAlunos[idx];
+            const idx = Number(btn.dataset.idx), aluno = listaAlunos[idx];
             renderFachadaSomente(aluno?.cep || rota?.origem_cep, aluno?.nome || codigo, { stopIndex: idx + 1, openExternalOnClick: true });
           });
         });
@@ -1412,7 +1470,7 @@
         renderFachadaSomente(primeiro?.cep || rota?.origem_cep || rota?.destino_cep, primeiro?.nome || codigo, { stopIndex: 1, openExternalOnClick: false });
         setRotaStatus("ok", `Rota ${codigo} carregada (${totalPassageiros} passageiro(s)).`);
 
-        const ctxMetrics = { cap, ocupPct, litros, custoDiesel, custoPax, uniqueCeps, veicCount: veicList.length };
+        const ctxMetrics = { cap, ocupPct, litros, custoDiesel, custoPax, custoKm, kmPerPax, uniqueCeps, veicCount: veicList.length, idleMin: 0, rei: 50 };
         prepararAnimacao3D(codigo, rota, listaAlunos, vanRef, ctxMetrics).catch(err => console.warn("Falha 3D/IA:", err));
       } catch (err) {
         setRotaStatus("err", "Erro ao consultar rota: " + err.message);
