@@ -330,7 +330,6 @@
     .btn-download { background: var(--navy); color: #fff; }
     .btn-upload { background: var(--blue); color: #fff; }
     .btn-import { background: var(--green); color: #fff; }
-    .btn-waze { background: #0ea5e9; color: #fff; }
     .btn-strategic {
       background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
       color: #fff;
@@ -450,38 +449,6 @@
     .kpi-val { font-size: 24px; font-weight: 900; color: var(--text); margin-top: 4px; }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* SLA Highlight Strip */
-    .sla-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #f8fafc;
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 18px;
-      border: 1px solid rgba(148,163,184,0.22);
-    }
-    .sla-title {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #93c5fd;
-      margin: 0 0 12px;
-    }
-    .sla-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
-    }
-    .sla-card {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .sla-k { font-size: 11px; color: #94a3b8; font-weight: 700; }
-    .sla-v { font-size: 20px; font-weight: 900; color: #fff; margin-top: 4px; }
-    .sla-note { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-
     /* Charts Grid */
     .charts-grid {
       display: grid;
@@ -491,148 +458,76 @@
     }
     .chart-canvas { width: 100%; height: 220px; display: block; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
 
-    /* Animação 3D MKO & Waze Switch */
-    .mode-switch { display: inline-flex; gap: 6px; }
-    .mode-btn {
-      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer;
-    }
-    .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .route-anim-wrap { position: relative; width: 100%; height: 100%; background: #070d19; }
-    .route-anim-wrap canvas { width: 100%; height: 100%; display: block; }
-    .route-hud-top {
-      position: absolute; top: 10px; left: 10px; right: 10px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none;
-    }
-    .route-hud-pill {
-      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #f8fafc; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(6px);
-    }
-    .route-hud-bottom {
-      position: absolute; left: 10px; right: 10px; bottom: 10px;
-      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 10px; padding: 8px 10px; color: #e2e8f0; font-size: 11px;
-    }
-    .route-progress-track { width: 100%; height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.25); overflow: hidden; margin-top: 6px; }
-    .route-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #3b82f6, #38bdf8); transition: width 0.12s linear; }
-    .waze-ext-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      margin-top: 10px; padding: 9px 11px; border-radius: 10px;
-      background: #f0f9ff; border: 1px solid #bae6fd; font-size: 12px; color: #0c4a6e;
-    }
-
-    /* Alternativas OSRM */
-    .alt-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .alt-card {
-      background: rgba(2, 6, 23, 0.62);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 12px;
-      padding: 11px 12px;
-      cursor: pointer;
-      transition: border-color 0.15s, transform 0.15s;
-    }
-    .alt-card:hover { transform: translateY(-1px); border-color: #38bdf8; }
-    .alt-card.active { border-color: #22c55e; background: rgba(34, 197, 94, 0.12); }
-    .alt-title { font-size: 12px; font-weight: 800; color: #fff; }
-    .alt-meta { font-size: 11px; color: #93c5fd; margin-top: 4px; }
-
-    /* ETA & AI Risk Panel Animado */
-    .eta-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
-    .eta-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #f8fafc; cursor: pointer; transition: transform 0.12s, border-color 0.12s; }
-    .eta-item:hover { transform: translateY(-1px); border-color: var(--blue); }
-    .eta-item.active { border-color: var(--blue); background: #eff6ff; }
-    .eta-time { font-size: 11px; font-weight: 700; color: #1d4ed8; }
-    .eta-name { font-size: 13px; font-weight: 700; margin-top: 2px; }
-    .eta-cep { font-size: 11px; color: var(--muted); }
-
-    .ai-panel {
-      position: relative; overflow: hidden; margin-top: 18px; border-radius: 18px; padding: 20px;
-      background: linear-gradient(135deg, #070d19 0%, #0f172a 48%, #172554 100%);
-      color: #f8fafc; border: 1px solid rgba(96, 165, 250, 0.35); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
-    }
-    .ai-panel::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(105deg, transparent 35%, rgba(56, 189, 248, 0.12) 50%, transparent 65%);
-      transform: translateX(-120%); pointer-events: none;
-    }
-    .ai-panel.scanning::before { animation: aiSweep 1.35s ease-out; }
-    @keyframes aiSweep { 0% { transform: translateX(-120%); } 100% { transform: translateX(130%); } }
-    .ai-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .ai-score-card {
-      display: flex; align-items: center; gap: 14px;
-      background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 14px; padding: 10px 16px;
-    }
-    .ai-ring {
-      --pct: 0; --ring-color: #22c55e;
-      width: 64px; height: 64px; border-radius: 999px; display: grid; place-items: center;
-      background: conic-gradient(var(--ring-color) calc(var(--pct) * 1%), rgba(148, 163, 184, 0.2) 0);
-      transition: background 0.35s ease;
-    }
-    .ai-ring-inner {
-      width: 50px; height: 50px; border-radius: 999px; background: #0b1220;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05;
-    }
-    .ai-score-num { font-size: 17px; font-weight: 900; color: #fff; }
-    .ai-score-sub { font-size: 9px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
-    .ai-meter { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; margin: 14px 0 16px; }
-    .ai-meter-fill { height: 100%; width: 0%; transition: width 0.65s cubic-bezier(.22,1,.36,1); }
-    .ai-pulse {
-      width: 10px; height: 10px; border-radius: 999px; background: #22c55e;
-      box-shadow: 0 0 0 0 rgba(34,197,94,0.7); animation: aiPulse 1.8s infinite; flex-shrink: 0;
-    }
-    @keyframes aiPulse {
-      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); }
-      70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); }
-      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-    }
-
-    .intel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .intel-card {
-      background: rgba(2, 6, 23, 0.58); border: 1px solid rgba(148, 163, 184, 0.24);
-      border-top: 3px solid var(--ic, #38bdf8); border-radius: 12px; padding: 11px 12px;
-      opacity: 0; transform: translateY(8px); animation: aiItemIn 0.42s cubic-bezier(.22,1,.36,1) forwards; animation-delay: var(--d, 0ms);
-    }
-    .intel-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
-    .intel-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #cbd5e1; }
-    .intel-status { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
-    .intel-val { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .intel-detail { font-size: 11px; color: #94a3b8; line-height: 1.4; }
-    .intel-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .intel-link-btn {
-      font-size: 11px; font-weight: 700; color: #bae6fd;
-      background: rgba(37, 99, 235, 0.24); border: 1px solid rgba(125, 211, 252, 0.35);
-      padding: 5px 10px; border-radius: 8px; text-decoration: none;
-    }
-    .intel-link-btn:hover { background: rgba(37, 99, 235, 0.42); }
-
-    .ai-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .ai-section { background: rgba(15, 23, 42, 0.62); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 14px; padding: 14px; }
-    .ai-section-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #93c5fd; margin: 0 0 10px; }
-    .ai-list { display: flex; flex-direction: column; gap: 8px; }
-    .ai-item {
-      opacity: 0; transform: translateY(8px); animation: aiItemIn 0.4s cubic-bezier(.22,1,.36,1) forwards;
-      animation-delay: var(--d, 0ms); background: rgba(2, 6, 23, 0.55); border-left: 3px solid var(--accent, #38bdf8);
-      border-radius: 8px; padding: 9px 11px; font-size: 12px; line-height: 1.45;
-    }
-    @keyframes aiItemIn { to { opacity: 1; transform: translateY(0); } }
-    .ai-chip { display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; margin-right: 6px; text-transform: uppercase; }
-    .chip-alto { background: rgba(239,68,68,0.22); color: #fca5a5; }
-    .chip-mod  { background: rgba(245,158,11,0.22); color: #fcd34d; }
-    .chip-ok   { background: rgba(34,197,94,0.22); color: #86efac; }
-    .chip-rec  { background: rgba(56,189,248,0.22); color: #7dd3fc; }
-
     .filter-row {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;
     }
     .filter-input, .filter-select {
       padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13px; background: #fff;
     }
+
+    /* MKO Turismo — Orçamentos e Alertas */
+    .turismo-hero {
+      background: linear-gradient(135deg, #070d19 0%, #0f172a 52%, #0369a1 145%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
+    }
+    .turismo-hero h2 { margin: 0 0 6px; font-size: 22px; }
+    .turismo-hero p { margin: 0; font-size: 13px; color: #cbd5e1; max-width: 660px; }
+    .turismo-toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 18px;
+    }
+    .turismo-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start;
+    }
+    @media (max-width: 1040px) { .turismo-grid { grid-template-columns: 1fr; } }
+    .event-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .event-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; cursor: pointer; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      position: relative; overflow: hidden;
+    }
+    .event-card:hover { transform: translateY(-2px); border-color: #38bdf8; box-shadow: 0 12px 24px rgba(15,23,42,0.08); }
+    .event-card.active { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.22); background: #f8fbff; }
+    .event-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .event-date { font-size: 11px; font-weight: 800; color: #0369a1; background: #e0f2fe; padding: 3px 9px; border-radius: 999px; }
+    .event-alert { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; }
+    .alert-hot { background: #fef3c7; color: #92400e; }
+    .alert-vip { background: #dcfce7; color: #166534; }
+    .event-title { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--text); }
+    .event-venue { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .event-price-row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--border); padding-top: 10px; }
+    .event-pax-price { font-size: 20px; font-weight: 900; color: var(--navy); }
+    .event-pax-sub { font-size: 11px; color: var(--muted); }
+    .quote-box {
+      background: linear-gradient(160deg, #070d19 0%, #0f172a 100%);
+      color: #f8fafc; border-radius: 20px; padding: 20px; border: 1px solid rgba(125,211,252,0.28);
+      box-shadow: 0 16px 34px rgba(15,23,42,0.2); position: sticky; top: 18px;
+    }
+    .quote-price-hero {
+      background: rgba(37, 99, 235, 0.22); border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 16px; padding: 16px; margin: 14px 0;
+    }
+    .quote-price-big { font-size: 34px; font-weight: 900; color: #fff; line-height: 1.05; }
+    .quote-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .quote-kpi { background: rgba(2,6,23,0.55); border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 10px 12px; }
+    .quote-kpi-l { font-size: 10px; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
+    .quote-kpi-v { font-size: 16px; font-weight: 800; color: #fff; margin-top: 3px; }
+    .critique-banner {
+      margin-top: 12px; padding: 11px 13px; border-radius: 12px; font-size: 12px; line-height: 1.45;
+      border-left: 4px solid #22c55e; background: rgba(22,163,74,0.16); color: #dcfce7;
+    }
+    .critique-banner.warn { border-left-color: #f59e0b; background: rgba(245,158,11,0.18); color: #fef3c7; }
+    .critique-banner.bad  { border-left-color: #ef4444; background: rgba(239,68,68,0.2); color: #fecaca; }
 
     /* Modal Relatório Estratégico */
     .modal-backdrop {
@@ -726,7 +621,7 @@
   <div class="modal-backdrop" id="strategic-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <h3 id="modal-title">Enviar Relatório Estratégico</h3>
-      <p>Compartilhe o diagnóstico da rota, SLAs, rotas alternativas, risco web e recomendações.</p>
+      <p>Compartilhe o diagnóstico da rota, custos, cotações de eventos e recomendações.</p>
       <div class="modal-field">
         <label for="modal-email">E-mail de destino</label>
         <input id="modal-email" type="email" value="juliomello_comex@yahoo.com.br" />
@@ -751,12 +646,11 @@
     // ===== CONFIGURAÇÕES =====
     const SUPABASE_URL = "https://fswtjkuxyyfvoiduvbwi.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZzd3Rqa3V4eXlmdm9pZHV2YndpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODM1MDIsImV4cCI6MjExMzI1OTUwMn0.NW4_AdBgBt1LbGvGe1BO2aA2PFu_4_tYaIxv2nYiPz8";
-    const GOOGLE_MAPS_BROWSER_KEY = "SUA_CHAVE_GOOGLE_MAPS_RESTRITA";
     const DEFAULT_DIESEL_PRICE = 6.19;
     const MKO_SHARE_URL = "https://sistema-mko.vercel.app/dashboard.html";
     const MKO_SHARE_MSG = "Grupo MKO — Painel Operacional\nClique aqui e acesse o Grupo MKO:\n" + MKO_SHARE_URL;
 
-    window.MKO_AI_CONFIG = window.MKO_AI_CONFIG || { enabled: false, endpoint: "" };
+    window.MKO_EVENTS_CONFIG = window.MKO_EVENTS_CONFIG || { endpoint: "" };
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // ===== PARTILHA RÁPIDA (SIDEBAR) =====
@@ -815,7 +709,7 @@
         items: {
           visao: { title: "Visão Geral — MKO Transporte", desc: "Big numbers da operação, eficiência de frota, custos unitários e contratos no Supabase." },
           matrizes: { title: "Matrizes de Dados — MKO Transporte", desc: "Fluxo seguro em Excel, modelo de custos por passageiro e gestão manual." },
-          consulta_rota: { title: "Consulta de Rota e Análise Crítica — MKO Transporte", desc: "Big numbers, SLAs, rotas alternativas 1º→Último, 3D MKO, Waze e risco web." },
+          consulta_rota: { title: "Consulta de Rota e Análise Crítica — MKO Transporte", desc: "Big numbers, resumo de rotas e cruzamento operacional." },
           custos: { title: "Custos e Lucro Presumido — MKO Transporte", desc: "Custo modelo vs. real por passageiro, gross-up tributário e margem operacional." },
           crm: { title: "CRM e Contratos — MKO Transporte", desc: "Gestão comercial, MRR, renovações e vigência integrada a mko_contratos." },
           licencas: {
@@ -836,49 +730,37 @@
           eventos: { title: "Eventos em SP — MKO Turismo", desc: "Demanda de fretamento eventual e shows na região de São Paulo." },
           roteiros: { title: "Roteiros e Excursões — MKO Turismo", desc: "Planejamento de saídas executivas e turísticas." },
           frota: { title: "Frota Executiva — MKO Turismo", desc: "Disponibilidade de vans e ônibus para turismo." },
-          orcamentos: { title: "Orçamentos e Alertas — MKO Turismo", desc: "Acompanhamento de cotações enviadas." }
+          orcamentos: { title: "Orçamentos e Alertas — MKO Turismo", desc: "Radar de eventos em SP, análise crítica por veículo e preço por passageiro para lucro." }
         }
       }
     };
 
+    const SP_EVENTS_RADAR = [
+      { id: "ev-abimad", nome: "ABIMAD'43 — Feira de Decoração", data: "26–29 jan/2027", local: "São Paulo Expo (SP)", tipo: "Feira", km: 148, pedagio: 95, mult: 1.0, alerta: "Alta demanda corp.", cls: "alert-vip" },
+      { id: "ev-foo", nome: "Foo Fighters — Turnê SP", data: "20 fev/2027", local: "Estádio MorumBIS (SP)", tipo: "Show", km: 136, pedagio: 82, mult: 1.15, alerta: "Pico noturno", cls: "alert-hot" },
+      { id: "ev-revestir", nome: "Expo Revestir 2027", data: "22–26 fev/2027", local: "São Paulo Expo (SP)", tipo: "Feira", km: 148, pedagio: 95, mult: 1.05, alerta: "Grupo fechado", cls: "alert-vip" },
+      { id: "ev-u2", nome: "U2 — Shows em São Paulo", data: "10–14 mar/2027", local: "Estádio MorumBIS (SP)", tipo: "Show", km: 136, pedagio: 82, mult: 1.2, alerta: "Lotação máxima", cls: "alert-hot" },
+      { id: "ev-nomade", nome: "Nômade Festival 2027", data: "24–25 abr/2027", local: "Parque / Zona Sul (SP)", tipo: "Festival", km: 142, pedagio: 88, mult: 1.1, alerta: "Fim de semana", cls: "alert-vip" },
+      { id: "ev-f1", nome: "GP de São Paulo — Fórmula 1", data: "05–07 nov/2027", local: "Autódromo de Interlagos (SP)", tipo: "Esporte", km: 164, pedagio: 110, mult: 1.35, alerta: "Ticket premium", cls: "alert-hot" }
+    ];
+
     let activeMatrixKey = "rotas";
     let pendingRows = [];
-    let aiScoreRaf = null;
     let lastRouteSnapshot = null;
-
-    let routeAnimState = {
-      rafId: null, playing: true, speed: 1, points: [], pathSamples: [],
-      totalLen: 0, dist: 0, lastTs: 0, wheelPhase: 0, routeCode: "",
-      sourceType: "3D Simulado", selectedStopIdx: 0, totalMinutes: 45,
-      viewMode: "3d",
-      alternatives: [], selectedAltIdx: 0,
-      wazeEndpoints: { firstCep: "", firstLabel: "", firstCoord: null, lastCep: "", lastLabel: "", lastCoord: null, url: "", embedUrl: "" }
+    let turismoState = {
+      events: [...SP_EVENTS_RADAR],
+      vehicles: [],
+      selectedEventId: SP_EVENTS_RADAR[0].id,
+      selectedVehicleKey: "",
+      ocupPct: 85,
+      margemPct: 28,
+      dieselPrice: DEFAULT_DIESEL_PRICE
     };
 
     function esc(v) {
       return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-    function jsSingleQuote(v) { return String(v ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
     function fmtBRL(n) { return `R$ ${(Number(n) || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
-    function buildGoogleMapsUrl(cep) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}`; }
-    function buildWazeNavigateUrl(coord, cep) {
-      if (coord && Number.isFinite(coord.lat) && Number.isFinite(coord.lng)) {
-        return `https://www.waze.com/ul?ll=${coord.lat}%2C${coord.lng}&navigate=yes`;
-      }
-      return `https://www.waze.com/ul?q=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}&navigate=yes`;
-    }
-    function buildWazeEmbedUrl(coord) {
-      if (!coord || !Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) return "";
-      return `https://embed.waze.com/iframe?zoom=14&lat=${coord.lat}&lon=${coord.lng}&ct=livemap`;
-    }
-    function abrirStreetViewExterno(cep) {
-      const limpo = String(cep || "").trim();
-      if (limpo) window.open(buildGoogleMapsUrl(limpo), "_blank", "noopener,noreferrer");
-    }
-    function stopRouteAnimation() {
-      if (routeAnimState.rafId) { cancelAnimationFrame(routeAnimState.rafId); routeAnimState.rafId = null; }
-      if (aiScoreRaf) { cancelAnimationFrame(aiScoreRaf); aiScoreRaf = null; }
-    }
 
     function normalizeVal(val, col, meta) {
       if (val === undefined || val === null || String(val).trim() === "") return null;
@@ -916,17 +798,53 @@
         ? Number(row.custo_total_pax_mes)
         : Number((baseUnitaria + tributosEstPax).toFixed(2));
 
+      return { custoBasePax: baseUnitaria, tributosEstPax, custoComTributo, precoSugeridoPax, receitaContratoModelo: precoSugeridoPax * paxBase };
+    }
+
+    function calcularOrcamentoEvento(ev, veic, ocupPct, margemPct, dieselPrice) {
+      const cap = Math.max(1, Number(veic.capacidade) || 15);
+      const kml = Math.max(1.5, Number(veic.consumo_km_l) || 8.8);
+      const paxPagantes = Math.max(1, Math.floor(cap * (ocupPct / 100)));
+      const km = Math.max(10, Number(ev.km) || 140);
+      const mult = Number(ev.mult) || 1.0;
+
+      const litros = km / kml;
+      const custoDiesel = litros * dieselPrice;
+      const pedagio = (Number(ev.pedagio) || 85) * mult;
+      const comissao = (cap >= 40 ? 125 : (cap >= 25 ? 92 : 68)) * mult;
+      const refeicao = 55 * mult;
+      const diaria = (cap >= 40 ? 980 : (cap >= 25 ? 650 : 420)) * mult;
+
+      const custoOperacional = custoDiesel + pedagio + comissao + refeicao + diaria;
+      const impostosPct = 11.33;
+      const divisor = Math.max(0.25, 1 - (impostosPct / 100) - (margemPct / 100));
+
+      const receitaAlvo = custoOperacional / divisor;
+      const tributosEst = receitaAlvo * (impostosPct / 100);
+      const custoTotalComTributos = custoOperacional + tributosEst;
+      const lucroLiquido = receitaAlvo - custoTotalComTributos;
+
+      const precoMinPax = custoTotalComTributos / paxPagantes;
+      const precoLucroPax = receitaAlvo / paxPagantes;
+
+      let diagnostico = "Margem saudável para operação turística em SP.";
+      let nivel = "ok";
+      if (ocupPct < 70) {
+        diagnostico = "Alerta crítico: ocupação abaixo de 70% exige ticket alto; avalie migrar para veículo menor ou fechar fretamento corporativo.";
+        nivel = "bad";
+      } else if (cap < 25 && (ev.tipo === "Show" || ev.tipo === "Festival")) {
+        diagnostico = "Atenção: van executiva em evento de massa costuma ter custo/PAX superior ao ônibus; compare com veículo de maior capacidade.";
+        nivel = "warn";
+      }
+
       return {
-        custoBasePax: baseUnitaria,
-        tributosEstPax,
-        custoComTributo,
-        precoSugeridoPax,
-        receitaContratoModelo: precoSugeridoPax * paxBase
+        cap, kml, paxPagantes, litros, custoDiesel, pedagio, comissao, refeicao, diaria,
+        custoOperacional, tributosEst, custoTotalComTributos, receitaAlvo, lucroLiquido,
+        precoMinPax, precoLucroPax, diagnostico, nivel
       };
     }
 
     function renderSection(unit, sectionKey) {
-      stopRouteAnimation();
       const unitObj = SECTIONS[unit];
       const sec = unitObj?.items[sectionKey];
       if (!sec) return;
@@ -941,6 +859,7 @@
       if (unit === "transporte" && sectionKey === "consulta_rota") return renderConsultaRotaView();
       if (unit === "transporte" && sectionKey === "custos") return renderCustosLucroPresumidoView();
       if (unit === "transporte" && sectionKey === "crm") return renderCrmContratosView();
+      if (unit === "turismo" && sectionKey === "orcamentos") return renderTurismoOrcamentosView();
 
       const area = document.getElementById("content-area");
       area.innerHTML = sec.cards
@@ -1143,19 +1062,193 @@
       paint();
     }
 
+    // ===== MKO TURISMO — ORÇAMENTOS E ALERTAS =====
+    async function renderTurismoOrcamentosView() {
+      const area = document.getElementById("content-area");
+      area.innerHTML = `
+        <div class="turismo-hero">
+          <div>
+            <h2>Radar de Eventos SP &amp; Precificação por PAX</h2>
+            <p>Cruza eventos no Estado de São Paulo com a sua frota em <code>mko_veiculos</code>, impostos do Lucro Presumido e margem alvo para definir o valor exato por passageiro.</p>
+          </div>
+          <div class="hero-pill" id="tur-fleet-pill">Carregando frota...</div>
+        </div>
+
+        <div class="turismo-toolbar">
+          <select id="tur-tipo" class="filter-select">
+            <option value="todos">Todos os eventos</option>
+            <option value="Feira">Feiras</option>
+            <option value="Show">Shows</option>
+            <option value="Festival">Festivais</option>
+            <option value="Esporte">Esportes</option>
+          </select>
+          <select id="tur-veiculo" class="filter-select" style="min-width:220px;"></select>
+          <label style="font-size:12px;font-weight:700;color:#334155;">Ocupação: <span id="tur-ocup-lbl">${turismoState.ocupPct}%</span>
+            <input id="tur-ocup" type="range" min="40" max="100" step="5" value="${turismoState.ocupPct}" />
+          </label>
+          <label style="font-size:12px;font-weight:700;color:#334155;">Margem: <span id="tur-marg-lbl">${turismoState.margemPct}%</span>
+            <input id="tur-marg" type="range" min="10" max="45" step="1" value="${turismoState.margemPct}" />
+          </label>
+          <button type="button" class="btn btn-download" id="btn-tur-refresh">Buscar / Atualizar Radar SP</button>
+        </div>
+
+        <div class="turismo-grid">
+          <div>
+            <div class="event-cards" id="tur-events-grid"></div>
+            <div class="card" style="margin-top:16px;">
+              <h3>Comparativo Crítico da Frota (Evento Selecionado)</h3>
+              <div id="tur-fleet-table" class="table-wrap"></div>
+            </div>
+          </div>
+
+          <aside class="quote-box" id="tur-quote-box"></aside>
+        </div>
+      `;
+
+      const { data: veiculos } = await sb.from("mko_veiculos").select("*");
+      const fallbackFleet = [
+        { placa: "VAN-15L", modelo: "Sprinter / Executiva", tipo: "Van", capacidade: 15, consumo_km_l: 9.2 },
+        { placa: "MIC-28L", modelo: "Micro-ônibus Turismo", tipo: "Micro", capacidade: 28, consumo_km_l: 6.4 },
+        { placa: "BUS-46L", modelo: "Ônibus Rodoviário", tipo: "Ônibus", capacidade: 46, consumo_km_l: 4.2 }
+      ];
+      turismoState.vehicles = (veiculos && veiculos.length) ? veiculos : fallbackFleet;
+      if (!turismoState.selectedVehicleKey) turismoState.selectedVehicleKey = turismoState.vehicles[turismoState.vehicles.length - 1].placa;
+
+      document.getElementById("tur-fleet-pill").textContent = veiculos?.length
+        ? `${veiculos.length} veículo(s) reais em mko_veiculos`
+        : "Usando perfis de frota (cadastre em mko_veiculos)";
+
+      const selVeic = document.getElementById("tur-veiculo");
+      selVeic.innerHTML = turismoState.vehicles.map(v => `<option value="${esc(v.placa)}">${esc(v.placa)} — ${esc(v.modelo || v.tipo || "Veículo")} (${v.capacidade || 15} lug.)</option>`).join("");
+      selVeic.value = turismoState.selectedVehicleKey;
+
+      selVeic.addEventListener("change", (e) => { turismoState.selectedVehicleKey = e.target.value; paintTurismo(); });
+      document.getElementById("tur-tipo").addEventListener("change", paintTurismo);
+      document.getElementById("tur-ocup").addEventListener("input", (e) => {
+        turismoState.ocupPct = Number(e.target.value);
+        document.getElementById("tur-ocup-lbl").textContent = `${turismoState.ocupPct}%`;
+        paintTurismo();
+      });
+      document.getElementById("tur-marg").addEventListener("input", (e) => {
+        turismoState.margemPct = Number(e.target.value);
+        document.getElementById("tur-marg-lbl").textContent = `${turismoState.margemPct}%`;
+        paintTurismo();
+      });
+      document.getElementById("btn-tur-refresh").addEventListener("click", async () => {
+        if (window.MKO_EVENTS_CONFIG.endpoint) {
+          try {
+            const res = await fetch(window.MKO_EVENTS_CONFIG.endpoint);
+            const json = await res.json();
+            if (Array.isArray(json?.events) && json.events.length) turismoState.events = json.events;
+          } catch (_) {}
+        }
+        paintTurismo();
+      });
+
+      paintTurismo();
+    }
+
+    function paintTurismo() {
+      const tipo = document.getElementById("tur-tipo")?.value || "todos";
+      const filtered = turismoState.events.filter(ev => tipo === "todos" || ev.tipo === tipo);
+      const veic = turismoState.vehicles.find(v => v.placa === turismoState.selectedVehicleKey) || turismoState.vehicles[0];
+      const evAtivo = filtered.find(e => e.id === turismoState.selectedEventId) || filtered[0] || turismoState.events[0];
+      if (evAtivo) turismoState.selectedEventId = evAtivo.id;
+
+      const grid = document.getElementById("tur-events-grid");
+      grid.innerHTML = filtered.map(ev => {
+        const calc = calcularOrcamentoEvento(ev, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
+        return `
+          <div class="event-card ${ev.id === evAtivo?.id ? "active" : ""}" data-ev="${esc(ev.id)}">
+            <div class="event-top">
+              <span class="event-date">${esc(ev.data)}</span>
+              <span class="event-alert ${esc(ev.cls || "alert-vip")}">${esc(ev.alerta || ev.tipo)}</span>
+            </div>
+            <h4 class="event-title">${esc(ev.nome)}</h4>
+            <div class="event-venue">${esc(ev.local)} • ${ev.km} km ida/volta</div>
+            <div class="event-price-row">
+              <span class="event-pax-price">${fmtBRL(calc.precoLucroPax)}<span style="font-size:11px;font-weight:600;">/pax</span></span>
+              <span class="event-pax-sub">Lucro: ${fmtBRL(calc.lucroLiquido)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-ev]").forEach(card => {
+        card.addEventListener("click", () => { turismoState.selectedEventId = card.dataset.ev; paintTurismo(); });
+      });
+
+      const calcAtivo = calcularOrcamentoEvento(evAtivo, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
+      document.getElementById("tur-quote-box").innerHTML = `
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#7dd3fc;">Orçamento Recomendado • ${esc(veic.placa)}</div>
+        <h3 style="margin:6px 0 2px;font-size:19px;">${esc(evAtivo.nome)}</h3>
+        <div style="font-size:12px;color:#94a3b8;">${esc(evAtivo.local)} • ${calcAtivo.paxPagantes} pagantes (${turismoState.ocupPct}% de ${calcAtivo.cap} lug.)</div>
+
+        <div class="quote-price-hero">
+          <div style="font-size:11px;text-transform:uppercase;color:#bae6fd;font-weight:700;">Cobrar por Passageiro para Lucro</div>
+          <div class="quote-price-big">${fmtBRL(calcAtivo.precoLucroPax)}</div>
+          <div style="font-size:12px;color:#e0f2fe;margin-top:6px;">Ponto de equilíbrio (sem lucro): <strong>${fmtBRL(calcAtivo.precoMinPax)}/pax</strong></div>
+        </div>
+
+        <div class="quote-kpis">
+          <div class="quote-kpi"><div class="quote-kpi-l">Lucro Líquido Est.</div><div class="quote-kpi-v" style="color:#86efac;">${fmtBRL(calcAtivo.lucroLiquido)}</div></div>
+          <div class="quote-kpi"><div class="quote-kpi-l">Receita Total</div><div class="quote-kpi-v">${fmtBRL(calcAtivo.receitaAlvo)}</div></div>
+          <div class="quote-kpi"><div class="quote-kpi-l">Custo + Tributos</div><div class="quote-kpi-v">${fmtBRL(calcAtivo.custoTotalComTributos)}</div></div>
+          <div class="quote-kpi"><div class="quote-kpi-l">Diesel (${calcAtivo.litros.toFixed(1)} L)</div><div class="quote-kpi-v">${fmtBRL(calcAtivo.custoDiesel)}</div></div>
+        </div>
+
+        <div class="critique-banner ${calcAtivo.nivel}">
+          <strong>Análise Crítica:</strong> ${esc(calcAtivo.diagnostico)}
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-import" id="btn-tur-wa" style="flex:1;justify-content:center;">Enviar Cotação WhatsApp</button>
+          <button type="button" class="btn btn-download" id="btn-tur-copy">Copiar</button>
+        </div>
+      `;
+
+      const resumoCotacao = [
+        "MKO Turismo — Cotação por PAX",
+        `Evento: ${evAtivo.nome} (${evAtivo.data})`,
+        `Veículo: ${veic.placa} (${calcAtivo.cap} lug. | ${calcAtivo.paxPagantes} pagantes)`,
+        `Valor por passageiro (com lucro): ${fmtBRL(calcAtivo.precoLucroPax)}`,
+        `Break-even (sem lucro): ${fmtBRL(calcAtivo.precoMinPax)}/pax`,
+        `Lucro líquido estimado: ${fmtBRL(calcAtivo.lucroLiquido)}`
+      ].join("\n");
+
+      document.getElementById("btn-tur-wa").addEventListener("click", () => {
+        window.open(`https://wa.me/?text=${encodeURIComponent(resumoCotacao)}`, "_blank", "noopener,noreferrer");
+      });
+      document.getElementById("btn-tur-copy").addEventListener("click", () => navigator.clipboard?.writeText(resumoCotacao));
+
+      document.getElementById("tur-fleet-table").innerHTML = `
+        <table>
+          <thead><tr><th>Veículo</th><th>Lugares</th><th>Pagantes</th><th>Preço/Pax (Lucro)</th><th>Lucro Líquido</th></tr></thead>
+          <tbody>${turismoState.vehicles.map(v => {
+            const c = calcularOrcamentoEvento(evAtivo, v, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
+            return `<tr class="row-clickable" data-v="${esc(v.placa)}"><td><strong>${esc(v.placa)}</strong></td><td>${c.cap}</td><td>${c.paxPagantes}</td><td><strong>${fmtBRL(c.precoLucroPax)}</strong></td><td>${fmtBRL(c.lucroLiquido)}</td></tr>`;
+          }).join("")}</tbody>
+        </table>
+      `;
+      document.querySelectorAll("#tur-fleet-table tr[data-v]").forEach(tr => {
+        tr.addEventListener("click", () => {
+          turismoState.selectedVehicleKey = tr.dataset.v;
+          document.getElementById("tur-veiculo").value = tr.dataset.v;
+          paintTurismo();
+        });
+      });
+    }
+
     // ===== MODAL RELATÓRIO ESTRATÉGICO =====
     function montarTextoRelatorio() {
       const s = lastRouteSnapshot;
-      if (!s) return `Grupo MKO — Relatório Estratégico\nPágina: ${document.getElementById("page-title").textContent}\nNenhuma rota específica selecionada ainda.`;
-      const ep = routeAnimState.wazeEndpoints;
-      const altTxt = (routeAnimState.alternatives || []).map((a, i) => `Alt ${i + 1}: ${a.durationMin} min / ${a.distanceKm.toFixed(1)} km`).join(" | ");
+      if (!s) return `Grupo MKO — Relatório Estratégico\nPágina: ${document.getElementById("page-title").textContent}`;
       return [
-        `GRUPO MKO — RELATÓRIO ESTRATÉGICO (${s.codigo})`, `Rota: ${s.nome} | Status: ${s.status}`,
-        `1º Embarque: ${ep.firstLabel || "—"} (${ep.firstCep || "—"})`, `Último Embarque: ${ep.lastLabel || "—"} (${ep.lastCep || "—"})`,
-        ep.url ? `Link Waze (1º→Último): ${ep.url}` : "", altTxt ? `Alternativas OSRM: ${altTxt}` : "",
-        `Passageiros: ${s.pax} | Veículos frota: ${s.veicCount}`, `Risco IA (Web): ${s.score}/100 (${s.nivel})`,
-        `Alertas: ${s.alertas.join(" | ")}`, `Recomendações: ${s.recs.join(" | ")}`
-      ].filter(Boolean).join("\n");
+        `GRUPO MKO — RELATÓRIO ESTRATÉGICO (${s.codigo})`,
+        `Rota: ${s.nome} | Status: ${s.status}`,
+        `Passageiros: ${s.pax} | Veículos frota: ${s.veicCount}`,
+        `Risco IA: ${s.score}/100 (${s.nivel})`
+      ].join("\n");
     }
     function openStrategicModal() { document.getElementById("modal-resumo").value = montarTextoRelatorio(); document.getElementById("strategic-modal").classList.add("open"); }
     function closeStrategicModal() { document.getElementById("strategic-modal").classList.remove("open"); }
@@ -1164,7 +1257,7 @@
     document.getElementById("strategic-modal").addEventListener("click", (e) => { if (e.target.id === "strategic-modal") closeStrategicModal(); });
     document.getElementById("btn-send-email").addEventListener("click", () => {
       const to = document.getElementById("modal-email").value.trim() || "juliomello_comex@yahoo.com.br";
-      window.open(`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(`Grupo MKO — Relatório Estratégico ${lastRouteSnapshot?.codigo || ""}`.trim())}&body=${encodeURIComponent(document.getElementById("modal-resumo").value)}`, "_blank", "noopener,noreferrer");
+      window.open(`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent("Grupo MKO — Relatório Estratégico")}&body=${encodeURIComponent(document.getElementById("modal-resumo").value)}`, "_blank", "noopener,noreferrer");
     });
     document.getElementById("btn-send-whatsapp").addEventListener("click", () => {
       const phone = document.getElementById("modal-whatsapp").value.replace(/\D/g, "");
@@ -1247,7 +1340,7 @@
       wrap.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => { if (!confirm(`Excluir ${b.dataset.del}?`)) return; const { error: e2 } = await sb.from(meta.table).delete().eq(meta.pk, b.dataset.del); if (e2) return setCrudStatus("err", e2.message); carregarTabelaManual(matrixKey); }));
     }
 
-    // ===== CONSULTA DE ROTA (COMPACTA) =====
+    // ===== CONSULTA DE ROTA =====
     function renderConsultaRotaView() {
       const area = document.getElementById("content-area");
       area.innerHTML = `<div class="matrix-panel"><div class="rt-header"><h2>Consulta de Rota &amp; Análise Crítica</h2><small>Cruza <code>mko_rotas</code>, <code>mko_alunos</code>, <code>mko_veiculos</code> e <code>mko_combustivel</code>.</small></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center;"><input id="rota-codigo-input" type="text" placeholder="Ex.: RT-001" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;min-width:220px;font-size:14px;" /><button class="btn btn-download" id="btn-buscar-rota" type="button">Buscar Rota</button><button class="btn btn-upload" id="btn-copiar-resumo" type="button" disabled>Copiar Resumo Crítico</button></div><div id="rota-status" class="rt-status"></div><div class="kpi-grid"><div class="kpi-card" style="--kpi-color:#2563eb;"><div class="kpi-label">Passageiros</div><div class="kpi-val" id="kpi-pax">—</div><div class="kpi-sub" id="kpi-ocup">Ocupação: —</div></div><div class="kpi-card" style="--kpi-color:#0f172a;"><div class="kpi-label">Veículos Frota</div><div class="kpi-val" id="kpi-veic">—</div><div class="kpi-sub" id="kpi-van-ref">Ref.: —</div></div><div class="kpi-card" style="--kpi-color:#0284c7;"><div class="kpi-label">Diesel Est.</div><div class="kpi-val" id="kpi-diesel">—</div><div class="kpi-sub" id="kpi-km">KM: —</div></div><div class="kpi-card" style="--kpi-color:#16a34a;"><div class="kpi-label">Custo Diesel</div><div class="kpi-val" id="kpi-custo-diesel">—</div><div class="kpi-sub" id="kpi-preco-l">R$/L: —</div></div><div class="kpi-card" style="--kpi-color:#d97706;"><div class="kpi-label">ETA Total</div><div class="kpi-val" id="kpi-eta">—</div><div class="kpi-sub" id="kpi-ceps">CEPs únicos: —</div></div><div class="kpi-card" style="--kpi-color:#dc2626;"><div class="kpi-label">Risco IA</div><div class="kpi-val" id="kpi-risco">—</div><div class="kpi-sub" id="kpi-risco-nivel">Aguardando</div></div></div><div id="rota-detalhes" class="card"><h3>Dados da Rota</h3><p>Informe um código de rota para carregar passageiros e estimativas.</p></div><div class="card" style="margin-top:18px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">Resumo Geral por Rota</h3><button class="btn btn-download" id="btn-atualizar-resumo" type="button">Atualizar Resumo</button></div><div id="resumo-rotas-table" class="table-wrap">Carregando...</div></div></div>`;
