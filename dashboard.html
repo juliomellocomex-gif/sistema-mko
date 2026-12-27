@@ -671,6 +671,45 @@
     .critique-banner.warn { border-left-color: #f59e0b; background: rgba(245,158,11,0.18); color: #fef3c7; }
     .critique-banner.bad  { border-left-color: #ef4444; background: rgba(239,68,68,0.2); color: #fecaca; }
 
+    /* Eventos em SP — Análise Detalhada + Arte Promocional */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+      margin-top: 16px;
+    }
+    @media (max-width: 1040px) { .promo-grid { grid-template-columns: 1fr; } }
+    .promo-canvas-wrap {
+      background: #070d19;
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.22);
+    }
+    .promo-canvas-wrap canvas {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+      border-radius: 12px;
+    }
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
     /* Modal Relatório Estratégico */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65);
@@ -716,7 +755,6 @@
     <div class="nav-group-label">MKO Turismo</div>
     <button class="nav-item" data-unit="turismo" data-section="eventos" type="button">Eventos em SP</button>
     <button class="nav-item" data-unit="turismo" data-section="roteiros" type="button">Roteiros e Excursões</button>
-    <button class="nav-item" data-unit="turismo" data-section="frota" type="button">Frota Executiva</button>
     <button class="nav-item" data-unit="turismo" data-section="orcamentos" type="button">Orçamentos e Alertas</button>
 
     <div class="sidebar-footer">
@@ -870,9 +908,8 @@
       turismo: {
         badge: "MKO Turismo",
         items: {
-          eventos: { title: "Eventos em SP — MKO Turismo", desc: "Demanda de fretamento eventual e shows na região de São Paulo." },
+          eventos: { title: "Eventos em SP — MKO Turismo", desc: "Análise detalhada do evento, comparativo de frota e arte promocional MKO para WhatsApp." },
           roteiros: { title: "Roteiros e Excursões — MKO Turismo", desc: "Planejamento de saídas executivas e turísticas." },
-          frota: { title: "Frota Executiva — MKO Turismo", desc: "Disponibilidade de vans e ônibus para turismo." },
           orcamentos: { title: "Orçamentos e Alertas — MKO Turismo", desc: "Radar de eventos em SP, análise crítica por veículo e preço por passageiro para lucro." }
         }
       }
@@ -911,7 +948,8 @@
       selectedVehicleKey: "",
       ocupPct: 85,
       margemPct: 28,
-      dieselPrice: DEFAULT_DIESEL_PRICE
+      dieselPrice: DEFAULT_DIESEL_PRICE,
+      activeEventCampaign: null
     };
 
     function esc(v) {
@@ -928,10 +966,6 @@
     function buildWazeEmbedUrl(coord) {
       if (!coord || !Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) return "";
       return `https://embed.waze.com/iframe?zoom=14&lat=${coord.lat}&lon=${coord.lng}&ct=livemap`;
-    }
-    function abrirStreetViewExterno(cep) {
-      const limpo = String(cep || "").trim();
-      if (limpo) window.open(buildGoogleMapsUrl(limpo), "_blank", "noopener,noreferrer");
     }
 
     function stopRouteAnimation() {
@@ -1047,6 +1081,7 @@
       if (unit === "transporte" && sectionKey === "custos") return renderCustosLucroPresumidoView();
       if (unit === "transporte" && sectionKey === "crm") return renderCrmContratosView();
       if (unit === "turismo" && sectionKey === "orcamentos") return renderTurismoOrcamentosView();
+      if (unit === "turismo" && sectionKey === "eventos") return renderTurismoEventosDetalhadosView();
 
       const area = document.getElementById("content-area");
       area.innerHTML = sec.cards
@@ -1250,6 +1285,19 @@
     }
 
     // ===== MKO TURISMO — ORÇAMENTOS E ALERTAS =====
+    async function garantirFrotaTurismo() {
+      if (turismoState.vehicles.length) return turismoState.vehicles;
+      const { data: veiculos } = await sb.from("mko_veiculos").select("*");
+      const fallbackFleet = [
+        { placa: "VAN-15L", modelo: "Sprinter / Executiva", tipo: "Van", capacidade: 15, consumo_km_l: 9.2 },
+        { placa: "MIC-28L", modelo: "Micro-ônibus Turismo", tipo: "Micro", capacidade: 28, consumo_km_l: 6.4 },
+        { placa: "BUS-46L", modelo: "Ônibus Rodoviário", tipo: "Ônibus", capacidade: 46, consumo_km_l: 4.2 }
+      ];
+      turismoState.vehicles = (veiculos && veiculos.length) ? veiculos : fallbackFleet;
+      if (!turismoState.selectedVehicleKey) turismoState.selectedVehicleKey = turismoState.vehicles[turismoState.vehicles.length - 1].placa;
+      return turismoState.vehicles;
+    }
+
     async function renderTurismoOrcamentosView() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
@@ -1388,25 +1436,23 @@
           <strong>Análise Crítica:</strong> ${esc(calcAtivo.diagnostico)}
         </div>
 
-        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-import" id="btn-tur-wa" style="flex:1;justify-content:center;">Enviar Cotação WhatsApp</button>
-          <button type="button" class="btn btn-download" id="btn-tur-copy">Copiar</button>
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button type="button" class="btn btn-import" id="btn-iniciar-evento" style="flex:1;justify-content:center;padding:12px 16px;font-size:14px;">Iniciar Evento</button>
         </div>
       `;
 
-      const resumoCotacao = [
-        "MKO Turismo — Cotação por PAX",
-        `Evento: ${evAtivo.nome} (${evAtivo.data})`,
-        `Veículo: ${veic.placa} (${calcAtivo.cap} lug. | ${calcAtivo.paxPagantes} pagantes)`,
-        `Valor por passageiro (com lucro): ${fmtBRL(calcAtivo.precoLucroPax)}`,
-        `Break-even (sem lucro): ${fmtBRL(calcAtivo.precoMinPax)}/pax`,
-        `Lucro líquido estimado: ${fmtBRL(calcAtivo.lucroLiquido)}`
-      ].join("\n");
-
-      document.getElementById("btn-tur-wa").addEventListener("click", () => {
-        window.open(`https://wa.me/?text=${encodeURIComponent(resumoCotacao)}`, "_blank", "noopener,noreferrer");
+      document.getElementById("btn-iniciar-evento").addEventListener("click", () => {
+        turismoState.activeEventCampaign = {
+          event: evAtivo,
+          vehicle: veic,
+          ocupPct: turismoState.ocupPct,
+          margemPct: turismoState.margemPct,
+          dieselPrice: turismoState.dieselPrice,
+          calc: calcAtivo,
+          startedAt: new Date().toISOString()
+        };
+        renderSection("turismo", "eventos");
       });
-      document.getElementById("btn-tur-copy").addEventListener("click", () => navigator.clipboard?.writeText(resumoCotacao));
 
       document.getElementById("tur-fleet-table").innerHTML = `
         <table>
@@ -1424,6 +1470,166 @@
           paintTurismo();
         });
       });
+    }
+
+    // ===== MKO TURISMO — EVENTOS EM SP (ANÁLISE DETALHADA + ARTE PROMOCIONAL + WHATSAPP) =====
+    async function renderTurismoEventosDetalhadosView() {
+      const area = document.getElementById("content-area");
+      const fleet = await garantirFrotaTurismo();
+      const campaign = turismoState.activeEventCampaign;
+      const ev = campaign?.event || turismoState.events.find(e => e.id === turismoState.selectedEventId) || turismoState.events[0];
+      const veic = campaign?.vehicle || fleet.find(v => v.placa === turismoState.selectedVehicleKey) || fleet[0];
+      const ocupPct = campaign?.ocupPct ?? turismoState.ocupPct;
+      const margemPct = campaign?.margemPct ?? turismoState.margemPct;
+      const calc = calcularOrcamentoEvento(ev, veic, ocupPct, margemPct, turismoState.dieselPrice);
+
+      area.innerHTML = `
+        <div class="turismo-hero">
+          <div>
+            <h2>${esc(ev.nome)} — Análise Detalhada &amp; Campanha</h2>
+            <p>${esc(ev.local)} • ${esc(ev.data)} • Veículo alocado: <strong>${esc(veic.placa)}</strong> (${calc.cap} lugares, ${calc.paxPagantes} vagas).</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-download" id="btn-voltar-orcamentos">Trocar Evento / Frota</button>
+            <button type="button" class="btn btn-import" id="btn-enviar-evento-wa">Enviar WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="overview-big-grid">
+          <div class="big-stat" style="--accent:#2563eb;"><div class="big-stat-label">Ticket Promocional / PAX</div><div class="big-stat-num">${fmtBRL(calc.precoLucroPax)}</div><div class="big-stat-meta">Com gross-up + ${margemPct}% margem</div></div>
+          <div class="big-stat" style="--accent:#16a34a;"><div class="big-stat-label">Lucro Líquido Est.</div><div class="big-stat-num">${fmtBRL(calc.lucroLiquido)}</div><div class="big-stat-meta">Receita alvo: ${fmtBRL(calc.receitaAlvo)}</div></div>
+          <div class="big-stat" style="--accent:#0f172a;"><div class="big-stat-label">Break-even / PAX</div><div class="big-stat-num">${fmtBRL(calc.precoMinPax)}</div><div class="big-stat-meta">Custo + tributos / ${calc.paxPagantes} pax</div></div>
+          <div class="big-stat" style="--accent:#d97706;"><div class="big-stat-label">Distância &amp; Diesel</div><div class="big-stat-num">${ev.km} km</div><div class="big-stat-meta">${calc.litros.toFixed(1)} L (${fmtBRL(calc.custoDiesel)})</div></div>
+        </div>
+
+        <div class="promo-grid">
+          <div class="card">
+            <h3>Análise Crítica Detalhada do Evento</h3>
+            <div class="critique-banner ${calc.nivel}" style="margin-top:0;">
+              <strong>Parecer MKO:</strong> ${esc(calc.diagnostico)}
+            </div>
+            <div class="detail-list">
+              <div class="detail-row"><span>Local e Janela</span><strong>${esc(ev.local)} • ${esc(ev.data)}</strong></div>
+              <div class="detail-row"><span>Perfil / Alerta</span><strong>${esc(ev.tipo)} — ${esc(ev.alerta)}</strong></div>
+              <div class="detail-row"><span>Diesel estimado (${calc.litros.toFixed(1)} L)</span><strong>${fmtBRL(calc.custoDiesel)}</strong></div>
+              <div class="detail-row"><span>Pedágios projetados</span><strong>${fmtBRL(calc.pedagio)}</strong></div>
+              <div class="detail-row"><span>Comissão + Refeição + Diária</span><strong>${fmtBRL(calc.comissao + calc.refeicao + calc.diaria)}</strong></div>
+              <div class="detail-row"><span>Tributos estimados (Lucro Presumido)</span><strong>${fmtBRL(calc.tributosEst)}</strong></div>
+              <div class="detail-row"><span>Vagas disponíveis para venda</span><strong>${calc.paxPagantes} de ${calc.cap} lugares (${ocupPct}%)</strong></div>
+            </div>
+          </div>
+
+          <div class="promo-canvas-wrap">
+            <canvas id="mko-promo-canvas" width="1080" height="1080"></canvas>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-upload" id="btn-baixar-arte" style="flex:1;justify-content:center;">Baixar Arte (PNG)</button>
+              <button type="button" class="btn btn-import" id="btn-enviar-arte-wa" style="flex:1;justify-content:center;">Enviar no WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      drawMkoEventPromoArt(ev, veic, calc);
+
+      const textoPropaganda = [
+        `GRUPO MKO TURISMO • EXCURSÃO SP`,
+        `${ev.nome}`,
+        `Data: ${ev.data}`,
+        `Local: ${ev.local}`,
+        `Transporte: ${veic.placa} (${veic.modelo || veic.tipo || "Executivo"}) • ${calc.paxPagantes} vagas`,
+        `Valor por passageiro: ${fmtBRL(calc.precoLucroPax)}`,
+        `Alerta operacional: ${ev.alerta}`,
+        `Reservas e acesso: ${MKO_SHARE_URL}`
+      ].join("\n");
+
+      const abrirWa = () => window.open(`https://wa.me/?text=${encodeURIComponent(textoPropaganda)}`, "_blank", "noopener,noreferrer");
+
+      document.getElementById("btn-voltar-orcamentos").addEventListener("click", () => renderSection("turismo", "orcamentos"));
+      document.getElementById("btn-enviar-evento-wa").addEventListener("click", abrirWa);
+      document.getElementById("btn-enviar-arte-wa").addEventListener("click", abrirWa);
+      document.getElementById("btn-baixar-arte").addEventListener("click", () => {
+        const c = document.getElementById("mko-promo-canvas");
+        if (!c) return;
+        const a = document.createElement("a");
+        a.download = `MKO_Arte_${ev.id}.png`;
+        a.href = c.toDataURL("image/png");
+        a.click();
+      });
+    }
+
+    function drawMkoEventPromoArt(ev, veic, calc) {
+      const canvas = document.getElementById("mko-promo-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+
+      // Fundo institucional MKO
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "#070d19");
+      bg.addColorStop(0.55, "#0f172a");
+      bg.addColorStop(1, "#1d4ed8");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Faixa superior de marca
+      ctx.fillStyle = "rgba(37, 99, 235, 0.35)";
+      ctx.fillRect(0, 0, w, 130);
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "900 34px Inter, sans-serif";
+      ctx.fillText("GRUPO MKO • TURISMO SP", 64, 78);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "700 24px Inter, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(String(ev.tipo || "EVENTO").toUpperCase(), w - 64, 78);
+      ctx.textAlign = "left";
+
+      // Título do evento
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 58px Inter, sans-serif";
+      const words = String(ev.nome || "").split(" ");
+      let line = "", y = 240;
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > w - 128) {
+          ctx.fillText(line, 64, y);
+          line = word;
+          y += 70;
+        } else {
+          line = test;
+        }
+      }
+      if (line) { ctx.fillText(line, 64, y); y += 84; }
+
+      // Informações críticas em cartões
+      const cards = [
+        { label: "DATA DO EVENTO", val: ev.data },
+        { label: "LOCAL / DESTINO", val: ev.local },
+        { label: "FROTA & VAGAS", val: `${veic.placa} • ${calc.paxPagantes} lugares` },
+        { label: "ALERTA OPERACIONAL", val: ev.alerta }
+      ];
+      cards.forEach((c, idx) => {
+        const col = idx % 2, row = Math.floor(idx / 2);
+        const x = 64 + col * 488, cy = Math.max(430, y) + row * 155;
+        ctx.fillStyle = "rgba(2, 6, 23, 0.65)";
+        ctx.beginPath(); ctx.roundRect(x, cy, 464, 132, 22); ctx.fill();
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.35)";
+        ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = "#7dd3fc"; ctx.font = "800 20px Inter, sans-serif"; ctx.fillText(c.label, x + 26, cy + 44);
+        ctx.fillStyle = "#ffffff"; ctx.font = "800 28px Inter, sans-serif"; ctx.fillText(String(c.val).slice(0, 28), x + 26, cy + 92);
+      });
+
+      // Box de preço promocional
+      const boxY = 780;
+      ctx.fillStyle = "#16a34a";
+      ctx.beginPath(); ctx.roundRect(64, boxY, w - 128, 175, 28); ctx.fill();
+      ctx.fillStyle = "#dcfce7"; ctx.font = "800 24px Inter, sans-serif"; ctx.fillText("VALOR POR PASSAGEIRO (IDA E VOLTA)", 100, boxY + 54);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 72px Inter, sans-serif"; ctx.fillText(fmtBRL(calc.precoLucroPax), 100, boxY + 138);
+
+      // Rodapé
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 24px Inter, sans-serif";
+      ctx.fillText("Reservas e informações via WhatsApp • Grupo MKO", 64, h - 42);
     }
 
     // ===== MODAL RELATÓRIO ESTRATÉGICO =====
@@ -1812,7 +2018,6 @@
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, w, h);
 
-        // Fundo 3D grade
         const grad = ctx.createLinearGradient(0, 0, 0, h);
         grad.addColorStop(0, "#070d19"); grad.addColorStop(1, "#0f172a");
         ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
@@ -1826,12 +2031,10 @@
           return { x, y };
         };
 
-        // Traçado 3D
         ctx.beginPath();
         samples.forEach((s, i) => { const q = proj(s); if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); });
         ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4; ctx.stroke();
 
-        // Paradas
         pts.forEach((p, i) => {
           const q = proj(p);
           ctx.beginPath(); ctx.arc(q.x, q.y, 6, 0, Math.PI * 2);
@@ -1839,7 +2042,6 @@
           ctx.fill();
         });
 
-        // Posição do veículo
         const cur = samples.find(s => s.dist >= routeAnimState.dist) || samples[samples.length - 1];
         const pos = proj(cur);
         ctx.beginPath(); ctx.arc(pos.x, pos.y, 10 + Math.sin(routeAnimState.wheelPhase) * 1.5, 0, Math.PI * 2);
@@ -1958,7 +2160,6 @@
       document.getElementById("kpi-preco-l").textContent = `R$/L: ${preco.toFixed(2)}`;
       document.getElementById("kpi-ceps").textContent = `CEPs únicos: ${cepsUnicos.length}`;
 
-      // Geocodifica CEPs únicos (limitado a 6 para não sobrecarregar Nominatim)
       const coords = [];
       for (const cep of cepsUnicos.slice(0, 6)) {
         const g = await geocodeCep(cep);
@@ -1998,7 +2199,6 @@
         ${wazeUrl ? `<a class="btn btn-waze" style="padding:5px 10px;font-size:11px;" href="${esc(wazeUrl)}" target="_blank" rel="noopener noreferrer">Abrir Waze</a>` : ""}
       `;
 
-      // Desenha no Leaflet
       if (mapInstance && mapLayers) {
         mapLayers.clearLayers();
         const lineCoords = altPrincipal?.coords?.length ? altPrincipal.coords : coords;
@@ -2014,13 +2214,11 @@
         document.getElementById("mapa-status-tag").textContent = altPrincipal ? "OSRM Ativo" : "Aproximado";
       }
 
-      // Faixa ETA
       document.getElementById("eta-strip").innerHTML = coords.map((c, i) => {
         const min = Math.round((totalMin / Math.max(1, coords.length - 1)) * i);
         return `<div class="eta-item ${i === 0 ? "active" : ""}"><div class="eta-time">+${min} min</div><div class="eta-name">${i === 0 ? "1º Embarque" : (i === coords.length - 1 ? "Destino" : `Parada ${i + 1}`)}</div><div class="eta-cep">${esc(c.cep || "")}</div></div>`;
       }).join("");
 
-      // Alternativas OSRM
       document.getElementById("osrm-alternatives-grid").innerHTML = (alts.length ? alts : [{ label: "Trajeto Base", distanceKm: km || 60, durationMin: totalMin }]).map((a, i) => `
         <div class="alt-card ${i === 0 ? "active" : ""}">
           <div class="alt-title">${esc(a.label)}</div>
@@ -2028,7 +2226,6 @@
         </div>
       `).join("");
 
-      // Score e Análise Crítica IA
       let score = 20;
       const alertas = [];
       const recs = [];
