@@ -47,17 +47,8 @@
       border-bottom: 1px solid rgba(255,255,255,0.08);
       margin-bottom: 16px;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      color: #fff;
-    }
-    .brand p {
-      margin: 4px 0 0;
-      font-size: 12px;
-      color: #94a3b8;
-    }
+    .brand h1 { margin: 0; font-size: 20px; font-weight: 700; color: #fff; }
+    .brand p { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
     .nav-group-label {
       font-size: 10px;
       font-weight: 700;
@@ -79,25 +70,15 @@
       margin-bottom: 3px;
       transition: background 0.15s, color 0.15s;
     }
-    .nav-item:hover {
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-    }
-    .nav-item.active {
-      background: var(--blue);
-      color: #fff;
-      font-weight: 600;
-    }
+    .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-item.active { background: var(--blue); color: #fff; font-weight: 600; }
 
     .sidebar-footer {
       margin-top: auto;
       padding-top: 16px;
       border-top: 1px solid rgba(255,255,255,0.08);
     }
-    .user-box {
-      padding: 0 6px 12px;
-      font-size: 13px;
-    }
+    .user-box { padding: 0 6px 12px; font-size: 13px; }
     .user-name { font-weight: 600; color: #fff; }
     .user-email { font-size: 12px; color: #94a3b8; word-break: break-all; margin-top: 2px; }
     .user-status {
@@ -123,11 +104,7 @@
     .btn-logout:hover { opacity: 0.92; }
 
     /* Main */
-    .main {
-      flex: 1;
-      padding: 28px 32px;
-      overflow-x: hidden;
-    }
+    .main { flex: 1; padding: 28px 32px; overflow-x: hidden; }
     .unit-badge {
       display: inline-block;
       background: #dbeafe;
@@ -138,19 +115,10 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    .page-title {
-      margin: 0;
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .page-desc {
-      margin: 6px 0 22px;
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .page-title { margin: 0; font-size: 28px; font-weight: 800; color: var(--text); }
+    .page-desc { margin: 6px 0 22px; font-size: 14px; color: var(--muted); }
 
-    /* Cards Grid */
+    /* Cards */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -163,16 +131,8 @@
       padding: 18px;
       box-shadow: 0 2px 6px rgba(15,23,42,0.04);
     }
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 16px;
-    }
-    .card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
     .tag {
       display: inline-block;
       margin-top: 12px;
@@ -210,27 +170,10 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-    .rt-header h2 {
-      margin: 0;
-      font-size: 20px;
-    }
-    .rt-header small {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-    .rt-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 16px 0;
-    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .rt-header h2 { margin: 0; font-size: 20px; }
+    .rt-header small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .rt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
     .btn {
       border: none;
       padding: 10px 16px;
@@ -278,28 +221,14 @@
     .rt-status.ok   { display: block; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
     .rt-status.err  { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
-    .summary-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
+    .summary-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
     .pill-new { background: #dbeafe; color: #1e40af; }
     .pill-upd { background: #fef3c7; color: #92400e; }
     .pill-same { background: #e2e8f0; color: #334155; }
     .pill-err { background: #fee2e2; color: #991b1b; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td {
       text-align: left;
       padding: 8px 10px;
@@ -321,68 +250,204 @@
     .badge-upd { background: #fef3c7; color: #92400e; }
     .badge-same { background: #e2e8f0; color: #475569; }
     .badge-err { background: #fee2e2; color: #991b1b; }
-
     .table-wrap { overflow-x: auto; margin-top: 8px; }
 
-    /* Animação realista da rota no quadro da fachada */
+    /* Animação 3D MKO */
     .route-anim-wrap {
       position: relative;
       width: 100%;
       height: 100%;
-      background: #0b1220;
+      background: #070d19;
     }
-    .route-anim-wrap canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .route-anim-wrap canvas { width: 100%; height: 100%; display: block; }
     .route-hud-top {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
       pointer-events: none;
     }
     .route-hud-pill {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(96, 165, 250, 0.35);
       color: #f8fafc;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      backdrop-filter: blur(4px);
+      font-size: 11px; font-weight: 600;
+      padding: 5px 10px; border-radius: 999px;
+      backdrop-filter: blur(6px);
     }
     .route-hud-bottom {
       position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(15, 23, 42, 0.84);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      left: 10px; right: 10px; bottom: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 10px;
       padding: 8px 10px;
-      color: #e2e8f0;
-      font-size: 11px;
+      color: #e2e8f0; font-size: 11px;
     }
     .route-progress-track {
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.25);
-      overflow: hidden;
-      margin-top: 6px;
+      width: 100%; height: 5px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25); overflow: hidden; margin-top: 6px;
     }
     .route-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #22c55e, #3b82f6);
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #22c55e, #3b82f6, #38bdf8);
       transition: width 0.12s linear;
     }
+
+    /* ETA & AI Risk Panel Animado */
+    .eta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .eta-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .eta-item:hover { transform: translateY(-1px); border-color: var(--blue); }
+    .eta-item.active { border-color: var(--blue); background: #eff6ff; }
+    .eta-time { font-size: 11px; font-weight: 700; color: #1d4ed8; }
+    .eta-name { font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .eta-cep { font-size: 11px; color: var(--muted); }
+
+    .ai-panel {
+      position: relative;
+      overflow: hidden;
+      margin-top: 18px;
+      border-radius: 18px;
+      padding: 20px;
+      background: linear-gradient(135deg, #070d19 0%, #0f172a 48%, #172554 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+    }
+    .ai-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(56, 189, 248, 0.12) 50%, transparent 65%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+    .ai-panel.scanning::before {
+      animation: aiSweep 1.35s ease-out;
+    }
+    @keyframes aiSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
+    }
+    .ai-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .ai-score-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 14px;
+      padding: 10px 16px;
+    }
+    .ai-ring {
+      --pct: 0;
+      --ring-color: #22c55e;
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--ring-color) calc(var(--pct) * 1%), rgba(148, 163, 184, 0.2) 0);
+      transition: background 0.35s ease;
+    }
+    .ai-ring-inner {
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      background: #0b1220;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+    }
+    .ai-score-num { font-size: 17px; font-weight: 900; color: #fff; }
+    .ai-score-sub { font-size: 9px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ai-meter {
+      height: 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); overflow: hidden; margin: 14px 0 16px;
+    }
+    .ai-meter-fill {
+      height: 100%; width: 0%;
+      transition: width 0.65s cubic-bezier(.22,1,.36,1);
+    }
+    .ai-pulse {
+      width: 10px; height: 10px; border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34,197,94,0.7);
+      animation: aiPulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes aiPulse {
+      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
+    .ai-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .ai-section {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .ai-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+      margin: 0 0 10px;
+    }
+    .ai-list { display: flex; flex-direction: column; gap: 8px; }
+    .ai-item {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: aiItemIn 0.4s cubic-bezier(.22,1,.36,1) forwards;
+      animation-delay: var(--d, 0ms);
+      background: rgba(2, 6, 23, 0.55);
+      border-left: 3px solid var(--accent, #38bdf8);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    @keyframes aiItemIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ai-chip {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+      text-transform: uppercase;
+    }
+    .chip-alto { background: rgba(239,68,68,0.22); color: #fca5a5; }
+    .chip-mod  { background: rgba(245,158,11,0.22); color: #fcd34d; }
+    .chip-ok   { background: rgba(34,197,94,0.22); color: #86efac; }
+    .chip-rec  { background: rgba(56,189,248,0.22); color: #7dd3fc; }
 
     @media (max-width: 860px) {
       body { flex-direction: column; }
@@ -432,72 +497,20 @@
     // ===== CONFIGURAÇÕES =====
     const SUPABASE_URL = "https://fswtjkuxyyfvoiduvbwi.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZzd3Rqa3V4eXlmdm9pZHV2YndpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODM1MDIsImV4cCI6MjExMzI1OTUwMn0.NW4_AdBgBt1LbGvGe1BO2aA2PFu_4_tYaIxv2nYiPz8";
-    const GOOGLE_MAPS_BROWSER_KEY = "SUA_CHAVE_GOOGLE_MAPS_RESTRITA"; // <-- opcional para Street View
+    const GOOGLE_MAPS_BROWSER_KEY = "SUA_CHAVE_GOOGLE_MAPS_RESTRITA"; // opcional para Street View
+
+    window.MKO_AI_CONFIG = window.MKO_AI_CONFIG || { enabled: false, endpoint: "" };
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // ===== MATRIZES (6 TABELAS) =====
     const MATRIZES = {
-      rotas: {
-        label: "Rotas",
-        sheet: "Rotas",
-        file: "MKO_Rotas_base.xlsx",
-        table: "mko_rotas",
-        pk: "codigo_rota",
-        columns: ["codigo_rota", "nome_rota", "origem_cep", "destino_cep", "km_ida_volta", "status"],
-        numeric: ["km_ida_volta"],
-        dates: []
-      },
-      veiculos: {
-        label: "Veículos",
-        sheet: "Veículos",
-        file: "MKO_Veículos_base.xlsx",
-        table: "mko_veiculos",
-        pk: "placa",
-        columns: ["placa", "modelo", "tipo", "capacidade", "consumo_km_l", "status"],
-        numeric: ["capacidade", "consumo_km_l"],
-        dates: []
-      },
-      alunos: {
-        label: "Alunos",
-        sheet: "Alunos",
-        file: "MKO_Alunos_base.xlsx",
-        table: "mko_alunos",
-        pk: "matricula",
-        columns: ["matricula", "nome", "cep", "instituicao", "codigo_rota", "status"],
-        numeric: [],
-        dates: []
-      },
-      motoristas: {
-        label: "Motoristas",
-        sheet: "Motoristas",
-        file: "MKO_Motoristas_base.xlsx",
-        table: "mko_motoristas",
-        pk: "codigo_motorista",
-        columns: ["codigo_motorista", "nome", "cnh_categoria", "telefone", "comissao_pct", "status"],
-        numeric: ["comissao_pct"],
-        dates: []
-      },
-      contratos: {
-        label: "Contratos",
-        sheet: "Contratos",
-        file: "MKO_Contratos_base.xlsx",
-        table: "mko_contratos",
-        pk: "numero_contrato",
-        columns: ["numero_contrato", "cliente", "valor_mensal", "inicio", "fim", "status"],
-        numeric: ["valor_mensal"],
-        dates: ["inicio", "fim"]
-      },
-      combustivel: {
-        label: "Combustível",
-        sheet: "Combustível",
-        file: "MKO_Combustível_base.xlsx",
-        table: "mko_combustivel",
-        pk: "id_lancamento",
-        columns: ["id_lancamento", "data", "placa", "litros", "valor_litro", "valor_total", "posto"],
-        numeric: ["litros", "valor_litro", "valor_total"],
-        dates: ["data"]
-      }
+      rotas: { label: "Rotas", sheet: "Rotas", file: "MKO_Rotas_base.xlsx", table: "mko_rotas", pk: "codigo_rota", columns: ["codigo_rota", "nome_rota", "origem_cep", "destino_cep", "km_ida_volta", "status"], numeric: ["km_ida_volta"], dates: [] },
+      veiculos: { label: "Veículos", sheet: "Veículos", file: "MKO_Veículos_base.xlsx", table: "mko_veiculos", pk: "placa", columns: ["placa", "modelo", "tipo", "capacidade", "consumo_km_l", "status"], numeric: ["capacidade", "consumo_km_l"], dates: [] },
+      alunos: { label: "Alunos", sheet: "Alunos", file: "MKO_Alunos_base.xlsx", table: "mko_alunos", pk: "matricula", columns: ["matricula", "nome", "cep", "instituicao", "codigo_rota", "status"], numeric: [], dates: [] },
+      motoristas: { label: "Motoristas", sheet: "Motoristas", file: "MKO_Motoristas_base.xlsx", table: "mko_motoristas", pk: "codigo_motorista", columns: ["codigo_motorista", "nome", "cnh_categoria", "telefone", "comissao_pct", "status"], numeric: ["comissao_pct"], dates: [] },
+      contratos: { label: "Contratos", sheet: "Contratos", file: "MKO_Contratos_base.xlsx", table: "mko_contratos", pk: "numero_contrato", columns: ["numero_contrato", "cliente", "valor_mensal", "inicio", "fim", "status"], numeric: ["valor_mensal"], dates: ["inicio", "fim"] },
+      combustivel: { label: "Combustível", sheet: "Combustível", file: "MKO_Combustível_base.xlsx", table: "mko_combustivel", pk: "id_lancamento", columns: ["id_lancamento", "data", "placa", "litros", "valor_litro", "valor_total", "posto"], numeric: ["litros", "valor_litro", "valor_total"], dates: ["data"] }
     };
 
     const SECTIONS = {
@@ -509,27 +522,15 @@
             desc: "Fretamento contínuo, corredores universitários e unit economics no Supabase.",
             cards: [
               { title: "Matrizes de Dados", text: "Baixe, edite no Excel, valide, importe em massa e inclua ou exclua linhas direto no painel.", tag: "Round-Trip + CRUD" },
-              { title: "Consulta de Rota", text: "Busque por código de rota, veja passageiros, ocupação e fachada de embarque via Street View.", tag: "Operação" },
+              { title: "Consulta de Rota", text: "Animação 3D MKO, ETA por embarque, Street View gratuito e IA de risco em tempo real.", tag: "Operação AI" },
               { title: "Custos e Lucro Presumido", text: "Diesel, pedágios, comissão de motoristas, refeições e margem operacional.", tag: "Unit Economics" },
               { title: "CRM e Contratos", text: "Acompanhamento de clientes corporativos e contratos ativos de 2026.", tag: "Comercial" }
             ]
           },
-          matrizes: {
-            title: "Matrizes de Dados — MKO Transporte",
-            desc: "Fluxo seguro em Excel (Baixar → Editar → Upload e Conferir → Importar) e gestão manual de linhas."
-          },
-          consulta_rota: {
-            title: "Consulta de Rota e Fachadas — MKO Transporte",
-            desc: "Digite o código da rota para ver passageiros, indicadores, Street View gratuito e animação da rota."
-          },
-          custos: {
-            title: "Custos e Lucro Presumido — MKO Transporte",
-            desc: "Espaço preparado para indicadores financeiros a partir de combustível, contratos e rotas."
-          },
-          crm: {
-            title: "CRM e Contratos — MKO Transporte",
-            desc: "Gestão comercial integrada às matrizes de contratos e clientes."
-          }
+          matrizes: { title: "Matrizes de Dados — MKO Transporte", desc: "Fluxo seguro em Excel e gestão manual de linhas." },
+          consulta_rota: { title: "Consulta de Rota e Fachadas — MKO Transporte", desc: "Animação 3D MKO, previsão de chegada por parada e painel animado de risco por IA." },
+          custos: { title: "Custos e Lucro Presumido — MKO Transporte", desc: "Indicadores financeiros a partir de combustível, contratos e rotas." },
+          crm: { title: "CRM e Contratos — MKO Transporte", desc: "Gestão comercial integrada às matrizes de contratos e clientes." }
         }
       },
       turismo: {
@@ -545,51 +546,36 @@
 
     let activeMatrixKey = "rotas";
     let pendingRows = [];
+    let aiScoreRaf = null;
 
-    // Estado da animação realista da rota
     let routeAnimState = {
       rafId: null,
       playing: true,
       speed: 1,
-      points: [],          // [{ x, y, label, cep, kind }]
-      pathSamples: [],     // [{ x, y, angle, stopIndex }]
+      points: [],
+      pathSamples: [],
       totalLen: 0,
       dist: 0,
       lastTs: 0,
       wheelPhase: 0,
       routeCode: "",
-      sourceType: "simulado",
-      selectedStopIdx: 0
+      sourceType: "3D Simulado",
+      selectedStopIdx: 0,
+      totalMinutes: 45
     };
 
     function esc(v) {
-      return String(v ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-
-    function jsSingleQuote(v) {
-      return String(v ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    function jsSingleQuote(v) { return String(v ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+    function buildGoogleMapsUrl(cep) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}`; }
+    function abrirStreetViewExterno(cep) {
+      const limpo = String(cep || "").trim();
+      if (limpo) window.open(buildGoogleMapsUrl(limpo), "_blank", "noopener,noreferrer");
     }
-
-    function buildGoogleMapsUrl(cepOuEndereco) {
-      const limpo = String(cepOuEndereco || "").trim();
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${limpo}, Brasil`)}`;
-    }
-
-    function abrirStreetViewExterno(cepOuEndereco) {
-      const limpo = String(cepOuEndereco || "").trim();
-      if (!limpo) return;
-      window.open(buildGoogleMapsUrl(limpo), "_blank", "noopener,noreferrer");
-    }
-
     function stopRouteAnimation() {
-      if (routeAnimState.rafId) {
-        cancelAnimationFrame(routeAnimState.rafId);
-        routeAnimState.rafId = null;
-      }
+      if (routeAnimState.rafId) { cancelAnimationFrame(routeAnimState.rafId); routeAnimState.rafId = null; }
+      if (aiScoreRaf) { cancelAnimationFrame(aiScoreRaf); aiScoreRaf = null; }
     }
 
     function normalizeVal(val, col, meta) {
@@ -600,11 +586,7 @@
       }
       if (meta.dates.includes(col) && typeof val === "number") {
         const d = XLSX.SSF.parse_date_code(val);
-        if (d) {
-          const mm = String(d.m).padStart(2, "0");
-          const dd = String(d.d).padStart(2, "0");
-          return `${d.y}-${mm}-${dd}`;
-        }
+        if (d) return `${d.y}-${String(d.m).padStart(2, "0")}-${String(d.d).padStart(2, "0")}`;
       }
       return String(val).trim();
     }
@@ -614,364 +596,143 @@
       const unitObj = SECTIONS[unit];
       const sec = unitObj?.items[sectionKey];
       if (!sec) return;
-
       document.getElementById("unit-badge").textContent = unitObj.badge;
       document.getElementById("page-title").textContent = sec.title;
       document.getElementById("page-desc").textContent = sec.desc;
-
       document.querySelectorAll(".nav-item").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.unit === unit && btn.dataset.section === sectionKey);
       });
-
-      if (unit === "transporte" && sectionKey === "matrizes") {
-        renderMatrizesView(activeMatrixKey);
-        return;
-      }
-
-      if (unit === "transporte" && sectionKey === "consulta_rota") {
-        renderConsultaRotaView();
-        return;
-      }
-
+      if (unit === "transporte" && sectionKey === "matrizes") return renderMatrizesView(activeMatrixKey);
+      if (unit === "transporte" && sectionKey === "consulta_rota") return renderConsultaRotaView();
       const area = document.getElementById("content-area");
-      if (sec.cards) {
-        area.innerHTML = `<div class="cards-grid">` + sec.cards.map(c => `
-          <div class="card">
-            <h3>${esc(c.title)}</h3>
-            <p>${esc(c.text)}</p>
-            <span class="tag">${esc(c.tag)}</span>
-          </div>
-        `).join("") + `</div>`;
-      } else {
-        area.innerHTML = `<div class="card"><h3>${esc(sec.title)}</h3><p>${esc(sec.desc)}</p></div>`;
-      }
+      area.innerHTML = sec.cards
+        ? `<div class="cards-grid">${sec.cards.map(c => `<div class="card"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="tag">${esc(c.tag)}</span></div>`).join("")}</div>`
+        : `<div class="card"><h3>${esc(sec.title)}</h3><p>${esc(sec.desc)}</p></div>`;
     }
 
-    // ===== VIEW: MATRIZES (ROUND-TRIP + CRUD MANUAL) =====
+    // ===== MATRIZES + CRUD =====
     function renderMatrizesView(key) {
-      activeMatrixKey = key;
-      pendingRows = [];
+      activeMatrixKey = key; pendingRows = [];
       const meta = MATRIZES[key];
       const area = document.getElementById("content-area");
-
-      const tabsHtml = Object.entries(MATRIZES).map(([k, m]) => `
-        <button type="button" class="tab-btn ${k === key ? "active" : ""}" data-matrix="${k}">${esc(m.label)}</button>
-      `).join("");
-
       area.innerHTML = `
         <div class="matrix-panel">
-          <div class="tabs">${tabsHtml}</div>
-
-          <div class="rt-header">
-            <h2>Matriz: ${esc(meta.label)}</h2>
-            <small>Tabela no Supabase: <code>${esc(meta.table)}</code> • Chave única: <code>${esc(meta.pk)}</code></small>
-          </div>
-
+          <div class="tabs">${Object.entries(MATRIZES).map(([k,m]) => `<button type="button" class="tab-btn ${k===key?"active":""}" data-matrix="${k}">${esc(m.label)}</button>`).join("")}</div>
+          <div class="rt-header"><h2>Matriz: ${esc(meta.label)}</h2><small>Tabela: <code>${esc(meta.table)}</code> • Chave: <code>${esc(meta.pk)}</code></small></div>
           <div class="rt-actions">
             <button type="button" class="btn btn-download" id="btn-download-base">↓ Baixar Base Atual (.xlsx)</button>
             <button type="button" class="btn btn-upload" id="btn-upload-trigger">↑ Upload e Conferir (.xlsx)</button>
             <button type="button" class="btn btn-import" id="btn-confirm-import" disabled>✓ Confirmar Importação</button>
             <input type="file" id="input-xlsx" accept=".xlsx,.xls" style="display:none;" />
           </div>
-
-          <div class="cols-hint">
-            <strong>Colunas esperadas:</strong> <code>${meta.columns.join(", ")}</code>.
-            Não altere nem apague a coluna chave <code>${meta.pk}</code> nas linhas que deseja apenas atualizar.
-          </div>
-
+          <div class="cols-hint"><strong>Colunas esperadas:</strong> <code>${meta.columns.join(", ")}</code>.</div>
           <div id="rt-status" class="rt-status"></div>
           <div id="rt-preview"></div>
-
           <div id="crud-manual-area"></div>
-        </div>
-      `;
-
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => renderMatrizesView(btn.dataset.matrix));
-      });
-
+        </div>`;
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => renderMatrizesView(btn.dataset.matrix)));
       document.getElementById("btn-download-base").addEventListener("click", () => baixarBaseXlsx(key));
-      document.getElementById("btn-upload-trigger").addEventListener("click", () => {
-        document.getElementById("input-xlsx").click();
-      });
-      document.getElementById("input-xlsx").addEventListener("change", (e) => {
-        if (e.target.files?.[0]) conferirUploadXlsx(key, e.target.files[0]);
-        e.target.value = "";
-      });
+      document.getElementById("btn-upload-trigger").addEventListener("click", () => document.getElementById("input-xlsx").click());
+      document.getElementById("input-xlsx").addEventListener("change", (e) => { if (e.target.files?.[0]) conferirUploadXlsx(key, e.target.files[0]); e.target.value = ""; });
       document.getElementById("btn-confirm-import").addEventListener("click", () => confirmarImportacao(key));
-
       renderCrudManual(key, "crud-manual-area");
     }
 
-    function setRtStatus(type, msg) {
-      const el = document.getElementById("rt-status");
-      if (!el) return;
-      el.className = "rt-status " + type;
-      el.textContent = msg;
-    }
+    function setRtStatus(type, msg) { const el = document.getElementById("rt-status"); if (el) { el.className = "rt-status " + type; el.textContent = msg; } }
+    function setCrudStatus(type, msg) { const el = document.getElementById("crud-manual-status"); if (el) { el.className = "rt-status " + type; el.textContent = msg; } }
 
     async function baixarBaseXlsx(key) {
       const meta = MATRIZES[key];
-      setRtStatus("info", `Exportando dados de "${meta.table}"...`);
       const { data, error } = await sb.from(meta.table).select("*").order(meta.pk, { ascending: true });
-      if (error) {
-        setRtStatus("err", "Erro ao baixar base: " + error.message);
-        return;
-      }
-
-      const rows = (data && data.length)
-        ? data.map(r => {
-            const obj = {};
-            meta.columns.forEach(c => { obj[c] = r[c] ?? ""; });
-            return obj;
-          })
-        : [Object.fromEntries(meta.columns.map(c => [c, ""]))];
-
-      const ws = XLSX.utils.json_to_sheet(rows, { header: meta.columns });
+      if (error) return setRtStatus("err", error.message);
+      const rows = (data?.length ? data : [Object.fromEntries(meta.columns.map(c => [c,""]))]).map(r => Object.fromEntries(meta.columns.map(c => [c, r[c] ?? ""])));
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, meta.sheet);
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows, { header: meta.columns }), meta.sheet);
       XLSX.writeFile(wb, meta.file);
-      setRtStatus("ok", `Arquivo "${meta.file}" baixado (${data?.length || 0} registro(s)).`);
+      setRtStatus("ok", `Baixado ${meta.file}.`);
     }
 
     async function conferirUploadXlsx(key, file) {
-      const meta = MATRIZES[key];
-      pendingRows = [];
-      document.getElementById("btn-confirm-import").disabled = true;
-      setRtStatus("info", `Lendo e conferindo "${file.name}"...`);
-
-      try {
-        const buf = await file.arrayBuffer();
-        const wb = XLSX.read(buf, { type: "array" });
-        const sheetName = wb.SheetNames.includes(meta.sheet) ? meta.sheet : wb.SheetNames[0];
-        const raw = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: "" });
-
-        if (!raw.length) {
-          setRtStatus("err", "A planilha está vazia.");
-          return;
-        }
-
-        const { data: existentes } = await sb.from(meta.table).select("*");
-        const mapExist = new Map((existentes || []).map(r => [String(r[meta.pk]), r]));
-
-        let countNew = 0, countUpd = 0, countSame = 0, countErr = 0;
-        const previewRows = [];
-
-        raw.forEach((row, idx) => {
-          const parsed = {};
-          meta.columns.forEach(c => { parsed[c] = normalizeVal(row[c], c, meta); });
-          const pkVal = parsed[meta.pk];
-
-          if (!pkVal) {
-            countErr++;
-            previewRows.push({ linha: idx + 2, status: "ERRO", cls: "badge-err", detalhe: `Falta chave "${meta.pk}"`, parsed });
-            return;
-          }
-
-          const old = mapExist.get(String(pkVal));
-          if (!old) {
-            countNew++;
-            pendingRows.push(parsed);
-            previewRows.push({ linha: idx + 2, status: "NOVO", cls: "badge-new", detalhe: "Novo registro", parsed });
-          } else {
-            const changed = meta.columns.some(c => String(old[c] ?? "") !== String(parsed[c] ?? ""));
-            if (changed) {
-              countUpd++;
-              pendingRows.push(parsed);
-              previewRows.push({ linha: idx + 2, status: "ALTERADO", cls: "badge-upd", detalhe: "Será atualizado", parsed });
-            } else {
-              countSame++;
-              previewRows.push({ linha: idx + 2, status: "IGUAL", cls: "badge-same", detalhe: "Sem alteração", parsed });
-            }
-          }
-        });
-
-        const btnImp = document.getElementById("btn-confirm-import");
-        btnImp.disabled = countErr > 0 || pendingRows.length === 0;
-
-        const pills = `
-          <div class="summary-pills">
-            <span class="pill pill-new">Novos: ${countNew}</span>
-            <span class="pill pill-upd">Alterados: ${countUpd}</span>
-            <span class="pill pill-same">Sem alteração: ${countSame}</span>
-            <span class="pill pill-err">Erros: ${countErr}</span>
-          </div>
-        `;
-
-        const head = `<tr><th>Linha</th><th>Status</th><th>Detalhe</th>${meta.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr>`;
-        const body = previewRows.slice(0, 50).map(pr => `
-          <tr>
-            <td>${pr.linha}</td>
-            <td><span class="badge ${pr.cls}">${pr.status}</span></td>
-            <td>${esc(pr.detalhe)}</td>
-            ${meta.columns.map(c => `<td>${esc(pr.parsed[c] ?? "")}</td>`).join("")}
-          </tr>
-        `).join("");
-
-        document.getElementById("rt-preview").innerHTML = `${pills}<div class="table-wrap"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
-
-        if (countErr > 0) {
-          setRtStatus("err", `Encontrados ${countErr} erro(s). Corrija a planilha antes de importar.`);
-        } else {
-          setRtStatus("ok", `Check OK! ${pendingRows.length} registro(s) pronto(s) para importar em "${meta.table}".`);
-        }
-      } catch (err) {
-        setRtStatus("err", "Erro ao ler planilha: " + err.message);
-      }
+      const meta = MATRIZES[key]; pendingRows = [];
+      const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+      const raw = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames.includes(meta.sheet) ? meta.sheet : wb.SheetNames[0]], { defval: "" });
+      const { data: existentes } = await sb.from(meta.table).select("*");
+      const mapExist = new Map((existentes || []).map(r => [String(r[meta.pk]), r]));
+      let cNew = 0, cUpd = 0, cSame = 0, cErr = 0;
+      const preview = raw.map((row, idx) => {
+        const parsed = Object.fromEntries(meta.columns.map(c => [c, normalizeVal(row[c], c, meta)]));
+        const pk = parsed[meta.pk];
+        if (!pk) { cErr++; return { linha: idx + 2, status: "ERRO", cls: "badge-err", parsed }; }
+        const old = mapExist.get(String(pk));
+        if (!old) { cNew++; pendingRows.push(parsed); return { linha: idx + 2, status: "NOVO", cls: "badge-new", parsed }; }
+        if (meta.columns.some(c => String(old[c] ?? "") !== String(parsed[c] ?? ""))) { cUpd++; pendingRows.push(parsed); return { linha: idx + 2, status: "ALTERADO", cls: "badge-upd", parsed }; }
+        cSame++; return { linha: idx + 2, status: "IGUAL", cls: "badge-same", parsed };
+      });
+      document.getElementById("btn-confirm-import").disabled = cErr > 0 || !pendingRows.length;
+      document.getElementById("rt-preview").innerHTML = `
+        <div class="summary-pills"><span class="pill pill-new">Novos: ${cNew}</span><span class="pill pill-upd">Alterados: ${cUpd}</span><span class="pill pill-same">Iguais: ${cSame}</span><span class="pill pill-err">Erros: ${cErr}</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Linha</th><th>Status</th>${meta.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${preview.slice(0,50).map(p=>`<tr><td>${p.linha}</td><td><span class="badge ${p.cls}">${p.status}</span></td>${meta.columns.map(c=>`<td>${esc(p.parsed[c]??"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      setRtStatus(cErr ? "err" : "ok", cErr ? `${cErr} erro(s).` : `${pendingRows.length} linha(s) prontas.`);
     }
 
     async function confirmarImportacao(key) {
       const meta = MATRIZES[key];
       if (!pendingRows.length) return;
-      const btnImp = document.getElementById("btn-confirm-import");
-      btnImp.disabled = true;
-      setRtStatus("info", `Importando ${pendingRows.length} registro(s) em "${meta.table}"...`);
-
       const { error } = await sb.from(meta.table).upsert(pendingRows, { onConflict: meta.pk });
-      if (error) {
-        setRtStatus("err", `Falha ao importar em "${meta.table}": ${error.message}`);
-        btnImp.disabled = false;
-        return;
-      }
-
-      setRtStatus("ok", `Importação concluída! ${pendingRows.length} registro(s) gravados em "${meta.table}".`);
-      pendingRows = [];
-      document.getElementById("rt-preview").innerHTML = "";
-      carregarTabelaManual(key);
+      if (error) return setRtStatus("err", error.message);
+      pendingRows = []; document.getElementById("btn-confirm-import").disabled = true; document.getElementById("rt-preview").innerHTML = "";
+      setRtStatus("ok", "Importação concluída."); carregarTabelaManual(key);
     }
 
-    // ===== CRUD MANUAL (INCLUIR + ATUALIZAR + EXCLUIR) =====
     async function renderCrudManual(matrixKey, containerId = "crud-manual-area") {
-      const meta = MATRIZES[matrixKey];
-      const container = document.getElementById(containerId);
-      if (!meta || !container) return;
-
-      const inputsHtml = meta.columns.map(col => {
-        const isDate = meta.dates.includes(col);
-        const isNum = meta.numeric.includes(col);
-        const type = isDate ? "date" : (isNum ? "number" : "text");
-        const step = isNum ? 'step="any"' : "";
-        const req = col === meta.pk ? "required" : "";
-        return `
-          <div style="display:flex;flex-direction:column;gap:4px;">
-            <label style="font-size:12px;color:#475569;font-weight:600;">${esc(col)}${col === meta.pk ? " *" : ""}</label>
-            <input name="${esc(col)}" type="${type}" ${step} ${req} placeholder="${esc(col)}"
-              style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
-          </div>
-        `;
-      }).join("");
-
+      const meta = MATRIZES[matrixKey]; const container = document.getElementById(containerId);
       container.innerHTML = `
         <div style="margin-top:24px;border-top:1px solid #e2e8f0;padding-top:20px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h3 style="margin:0;">Gerenciamento Manual — ${esc(meta.label)}</h3>
             <button class="btn btn-download" id="btn-recarregar-manual" type="button">Atualizar Lista</button>
           </div>
-
           <form id="form-manual-insert" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:16px;">
-            ${inputsHtml}
-            <div style="display:flex;align-items:end;">
-              <button class="btn btn-import" type="submit" style="width:100%;justify-content:center;">+ Salvar Linha</button>
-            </div>
+            ${meta.columns.map(col => `<div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:12px;color:#475569;font-weight:600;">${esc(col)}${col===meta.pk?" *":""}</label><input name="${esc(col)}" type="${meta.dates.includes(col)?"date":(meta.numeric.includes(col)?"number":"text")}" ${meta.numeric.includes(col)?'step="any"':""} ${col===meta.pk?"required":""} style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></div>`).join("")}
+            <div style="display:flex;align-items:end;"><button class="btn btn-import" type="submit" style="width:100%;justify-content:center;">+ Salvar Linha</button></div>
           </form>
-
           <div id="crud-manual-status" class="rt-status"></div>
-          <div id="crud-manual-table" class="table-wrap">Carregando registros...</div>
-        </div>
-      `;
-
+          <div id="crud-manual-table" class="table-wrap">Carregando...</div>
+        </div>`;
       document.getElementById("btn-recarregar-manual").addEventListener("click", () => carregarTabelaManual(matrixKey));
-
       document.getElementById("form-manual-insert").addEventListener("submit", async (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        const payload = {};
-        meta.columns.forEach(c => { payload[c] = normalizeVal(fd.get(c), c, meta); });
-
-        if (!payload[meta.pk]) {
-          setCrudStatus("err", `O campo chave "${meta.pk}" é obrigatório.`);
-          return;
-        }
-
-        setCrudStatus("info", `Salvando "${payload[meta.pk]}"...`);
+        const payload = Object.fromEntries(meta.columns.map(c => [c, normalizeVal(fd.get(c), c, meta)]));
         const { error } = await sb.from(meta.table).upsert(payload, { onConflict: meta.pk });
-        if (error) {
-          setCrudStatus("err", "Erro ao salvar: " + error.message);
-          return;
-        }
-
-        setCrudStatus("ok", `Registro "${payload[meta.pk]}" salvo com sucesso!`);
-        e.target.reset();
-        carregarTabelaManual(matrixKey);
+        if (error) return setCrudStatus("err", error.message);
+        setCrudStatus("ok", "Linha salva."); e.target.reset(); carregarTabelaManual(matrixKey);
       });
-
       carregarTabelaManual(matrixKey);
     }
 
-    function setCrudStatus(type, msg) {
-      const el = document.getElementById("crud-manual-status");
-      if (!el) return;
-      el.className = "rt-status " + type;
-      el.textContent = msg;
-    }
-
     async function carregarTabelaManual(matrixKey) {
-      const meta = MATRIZES[matrixKey];
-      const wrap = document.getElementById("crud-manual-table");
-      if (!meta || !wrap) return;
-
+      const meta = MATRIZES[matrixKey]; const wrap = document.getElementById("crud-manual-table");
       const { data, error } = await sb.from(meta.table).select("*").order(meta.pk, { ascending: true });
-      if (error) {
-        wrap.innerHTML = `<p style="color:#dc2626;">Erro ao carregar tabela: ${esc(error.message)}</p>`;
-        return;
-      }
-      if (!data || !data.length) {
-        wrap.innerHTML = `<p style="color:#64748b;">Nenhum registro encontrado em <code>${esc(meta.table)}</code>.</p>`;
-        return;
-      }
-
-      const head = meta.columns.map(c => `<th>${esc(c)}</th>`).join("") + `<th style="text-align:center;">Ação</th>`;
-      const rows = data.map(row => {
-        const pkVal = String(row[meta.pk] ?? "");
-        const tds = meta.columns.map(c => `<td>${esc(row[c] ?? "")}</td>`).join("");
-        return `
-          <tr>
-            ${tds}
-            <td style="text-align:center;">
-              <button type="button" class="btn-danger" data-del="${esc(pkVal)}">Excluir</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      wrap.innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
-
-      wrap.querySelectorAll("button[data-del]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const pkVal = btn.getAttribute("data-del");
-          if (!confirm(`Tem certeza que deseja excluir "${pkVal}" de ${meta.table}?`)) return;
-
-          setCrudStatus("info", `Excluindo "${pkVal}"...`);
-          const { error: delError } = await sb.from(meta.table).delete().eq(meta.pk, pkVal);
-          if (delError) {
-            setCrudStatus("err", "Erro ao excluir: " + delError.message);
-            return;
-          }
-
-          setCrudStatus("ok", `Registro "${pkVal}" excluído.`);
-          carregarTabelaManual(matrixKey);
-        });
-      });
+      if (error) return (wrap.innerHTML = `<p style="color:#dc2626">${esc(error.message)}</p>`);
+      if (!data?.length) return (wrap.innerHTML = "<p>Sem registros.</p>");
+      wrap.innerHTML = `<table><thead><tr>${meta.columns.map(c=>`<th>${esc(c)}</th>`).join("")}<th>Ação</th></tr></thead><tbody>${data.map(r=>`<tr>${meta.columns.map(c=>`<td>${esc(r[c]??"")}</td>`).join("")}<td><button class="btn-danger" data-del="${esc(r[meta.pk])}" type="button">Excluir</button></td></tr>`).join("")}</tbody></table>`;
+      wrap.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => {
+        if (!confirm(`Excluir ${b.dataset.del}?`)) return;
+        const { error: e2 } = await sb.from(meta.table).delete().eq(meta.pk, b.dataset.del);
+        if (e2) return setCrudStatus("err", e2.message);
+        carregarTabelaManual(matrixKey);
+      }));
     }
 
-    // ===== VIEW: CONSULTA DE ROTA + STREET VIEW GRATUITO + ANIMAÇÃO REALISTA =====
+    // ===== CONSULTA DE ROTA + 3D MKO + ETA + PAINEL ANIMADO DE RISCO IA =====
     function renderConsultaRotaView() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
         <div class="matrix-panel">
           <div class="rt-header">
             <h2>Consulta por Código de Rota</h2>
-            <small>Cruza <code>mko_rotas</code>, <code>mko_alunos</code> e <code>mko_veiculos</code> com Street View gratuito e animação contínua da rota.</small>
+            <small>Animação 3D MKO, indicadores de embarque com ETA, Street View gratuito e painel animado de risco por IA.</small>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;">
@@ -990,30 +751,74 @@
 
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-                <h3 style="margin:0;">Animação da Rota &amp; Embarque</h3>
+                <h3 style="margin:0;">Simulação 3D MKO &amp; Embarque</h3>
                 <span id="fachada-label" class="tag" style="margin:0;">Aguardando</span>
               </div>
-              <div id="fachada-frame" style="width:100%;height:340px;border-radius:10px;overflow:hidden;background:#0b1220;display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:13px;padding:16px;text-align:center;">
-                Pesquise uma rota para iniciar a animação contínua do trajeto.
+              <div id="fachada-frame" style="width:100%;height:350px;border-radius:10px;overflow:hidden;background:#070d19;display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:13px;padding:16px;text-align:center;">
+                Pesquise uma rota para iniciar a simulação 3D do ônibus MKO.
               </div>
               <div id="fachada-acoes" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <h3 style="margin:0;">Indicadores de Embarque &amp; Tempo Estimado (ETA)</h3>
+              <small style="color:#64748b;">Clique em um ponto para focar na 3D e abrir Street View</small>
+            </div>
+            <div id="eta-timeline" class="eta-strip">
+              <p style="color:#64748b;font-size:13px;">Aguardando consulta de rota.</p>
+            </div>
+          </div>
+
+          <div id="ai-risk-panel" class="ai-panel">
+            <div class="ai-top">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="ai-pulse" id="ai-pulse-dot"></span>
+                <div>
+                  <div style="font-size:15px;font-weight:800;">MKO Risk AI — Telemetria e Risco em Tempo Real</div>
+                  <div id="ai-subtitle" style="font-size:12px;color:#93c5fd;">Aguardando rota para calcular score, alertas e recomendações...</div>
+                </div>
+              </div>
+              <div class="ai-score-card">
+                <div class="ai-ring" id="ai-ring">
+                  <div class="ai-ring-inner">
+                    <span class="ai-score-num" id="ai-score-num">—</span>
+                    <span class="ai-score-sub">Risco</span>
+                  </div>
+                </div>
+                <div>
+                  <div id="ai-level-label" style="font-size:13px;font-weight:800;letter-spacing:0.04em;">AGUARDANDO</div>
+                  <div id="ai-meta-line" style="font-size:11px;color:#94a3b8;margin-top:2px;">Score de 0 a 100</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ai-meter"><div class="ai-meter-fill" id="ai-meter-fill"></div></div>
+
+            <div class="ai-columns">
+              <div class="ai-section">
+                <h4 class="ai-section-title">Alertas Operacionais</h4>
+                <div class="ai-list" id="ai-alerts-list">
+                  <div class="ai-item" style="--accent:#64748b;--d:0ms;">Pesquise uma rota (ex.: RT-004) para gerar alertas.</div>
+                </div>
+              </div>
+              <div class="ai-section">
+                <h4 class="ai-section-title">Recomendações da IA</h4>
+                <div class="ai-list" id="ai-recs-list">
+                  <div class="ai-item" style="--accent:#38bdf8;--d:80ms;">Recomendações de frota, janela e embarque aparecerão aqui.</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       `;
 
       document.getElementById("btn-buscar-rota").addEventListener("click", carregarRotaCompleta);
-      document.getElementById("rota-codigo-input").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") carregarRotaCompleta();
-      });
+      document.getElementById("rota-codigo-input").addEventListener("keydown", (e) => { if (e.key === "Enter") carregarRotaCompleta(); });
     }
 
-    function setRotaStatus(type, msg) {
-      const el = document.getElementById("rota-status");
-      if (!el) return;
-      el.className = "rt-status " + type;
-      el.textContent = msg;
-    }
+    function setRotaStatus(type, msg) { const el = document.getElementById("rota-status"); if (el) { el.className = "rt-status " + type; el.textContent = msg; } }
 
     async function fetchCepCoords(cep) {
       const digits = String(cep || "").replace(/\D/g, "");
@@ -1021,58 +826,37 @@
       try {
         const res = await fetch(`https://brasilapi.com.br/api/cep/v2/${digits}`);
         if (!res.ok) return null;
-        const json = await res.json();
-        const lat = Number(json?.location?.coordinates?.latitude);
-        const lng = Number(json?.location?.coordinates?.longitude);
-        if (Number.isFinite(lat) && Number.isFinite(lng)) return { lat, lng };
-        return null;
-      } catch {
-        return null;
-      }
+        const j = await res.json();
+        const lat = Number(j?.location?.coordinates?.latitude), lng = Number(j?.location?.coordinates?.longitude);
+        return (Number.isFinite(lat) && Number.isFinite(lng)) ? { lat, lng } : null;
+      } catch { return null; }
     }
 
-    async function fetchOsrmGeometry(coords) {
+    async function fetchOsrmRoute(coords) {
       if (!coords || coords.length < 2) return null;
-      const str = coords.map(c => `${c.lng},${c.lat}`).join(";");
       try {
+        const str = coords.map(c => `${c.lng},${c.lat}`).join(";");
         const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${str}?overview=full&geometries=geojson`);
         if (!res.ok) return null;
-        const json = await res.json();
-        const line = json?.routes?.[0]?.geometry?.coordinates;
-        if (Array.isArray(line) && line.length >= 2) {
-          return line.map(([lng, lat]) => ({ lat, lng }));
-        }
-        return null;
-      } catch {
-        return null;
-      }
+        const j = await res.json();
+        const r = j?.routes?.[0];
+        const line = r?.geometry?.coordinates;
+        if (!Array.isArray(line) || line.length < 2) return null;
+        return { coords: line.map(([lng, lat]) => ({ lat, lng })), durationSec: Number(r.duration || 0) };
+      } catch { return null; }
     }
 
-    function buildSmoothPolyline(pts, stepsPerSeg = 26) {
+    function buildSmoothPolyline(pts, steps = 28) {
       if (pts.length < 2) return pts.slice();
       const out = [];
       for (let i = 0; i < pts.length - 1; i++) {
-        const p0 = pts[Math.max(0, i - 1)];
-        const p1 = pts[i];
-        const p2 = pts[i + 1];
-        const p3 = pts[Math.min(pts.length - 1, i + 2)];
-        for (let s = 0; s < stepsPerSeg; s++) {
-          const t = s / stepsPerSeg;
-          const t2 = t * t;
-          const t3 = t2 * t;
-          const x = 0.5 * (
-            (2 * p1.x) +
-            (-p0.x + p2.x) * t +
-            (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 +
-            (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3
-          );
-          const y = 0.5 * (
-            (2 * p1.y) +
-            (-p0.y + p2.y) * t +
-            (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 +
-            (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3
-          );
-          out.push({ x, y });
+        const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+        for (let s = 0; s < steps; s++) {
+          const t = s / steps, t2 = t * t, t3 = t2 * t;
+          out.push({
+            x: 0.5 * ((2*p1.x) + (-p0.x+p2.x)*t + (2*p0.x-5*p1.x+4*p2.x-p3.x)*t2 + (-p0.x+3*p1.x-3*p2.x+p3.x)*t3),
+            y: 0.5 * ((2*p1.y) + (-p0.y+p2.y)*t + (2*p0.y-5*p1.y+4*p2.y-p3.y)*t2 + (-p0.y+3*p1.y-3*p2.y+p3.y)*t3)
+          });
         }
       }
       out.push({ ...pts[pts.length - 1] });
@@ -1086,364 +870,401 @@
       const limpo = String(cepOuEndereco || "").trim();
       label.textContent = titulo || "Embarque";
 
-      if (typeof options.stopIndex === "number") {
-        routeAnimState.selectedStopIdx = options.stopIndex;
-      }
+      if (typeof options.stopIndex === "number") routeAnimState.selectedStopIdx = options.stopIndex;
+      if (options.openExternalOnClick && limpo) abrirStreetViewExterno(limpo);
 
-      if (!limpo) {
-        frame.innerHTML = "CEP/endereço não cadastrado para este passageiro.";
-        acoes.innerHTML = "";
-        return;
-      }
-
-      const safeAttr = esc(limpo);
-      const safeJs = jsSingleQuote(limpo);
-
-      if (options.openExternalOnClick) {
-        abrirStreetViewExterno(limpo);
-      }
-
-      // Garante o container da animação realista no quadro da fachada
       if (!document.getElementById("rota-canvas")) {
         frame.style.padding = "0";
         frame.innerHTML = `
           <div class="route-anim-wrap">
             <canvas id="rota-canvas"></canvas>
             <div class="route-hud-top">
-              <span class="route-hud-pill" id="hud-mode">Rota animada • Gratuito</span>
-              <span class="route-hud-pill" id="hud-stop">Parada: ${safeAttr}</span>
+              <span class="route-hud-pill" id="hud-mode">3D MKO • Inicializando</span>
+              <span class="route-hud-pill" id="hud-stop">Parada: ${esc(limpo || "—")}</span>
             </div>
             <div class="route-hud-bottom">
               <div style="display:flex;justify-content:space-between;gap:8px;">
                 <span id="hud-status">Preparando trajeto...</span>
                 <span id="hud-pct">0%</span>
               </div>
-              <div class="route-progress-track">
-                <div class="route-progress-fill" id="hud-bar"></div>
-              </div>
+              <div class="route-progress-track"><div class="route-progress-fill" id="hud-bar"></div></div>
             </div>
-          </div>
-        `;
+          </div>`;
         startRouteCanvasLoop();
       } else {
-        const stopEl = document.getElementById("hud-stop");
-        if (stopEl) stopEl.textContent = `Parada: ${limpo}`;
+        const el = document.getElementById("hud-stop");
+        if (el) el.textContent = `Parada: ${limpo || "—"}`;
       }
 
+      const safeJs = jsSingleQuote(limpo);
       const hasPaidKey = GOOGLE_MAPS_BROWSER_KEY && GOOGLE_MAPS_BROWSER_KEY !== "SUA_CHAVE_GOOGLE_MAPS_RESTRITA";
-      const svLabel = hasPaidKey ? "Abrir no Google Maps" : "Abrir no Street View (Grátis)";
-
       acoes.innerHTML = `
-        <button class="btn btn-upload" type="button" onclick="abrirStreetViewExterno('${safeJs}')">${svLabel}</button>
-        <button class="btn btn-download" type="button" id="btn-toggle-anim">${routeAnimState.playing ? "Pausar Rota" : "Retomar Rota"}</button>
+        <button class="btn btn-upload" type="button" onclick="abrirStreetViewExterno('${safeJs}')">${hasPaidKey ? "Abrir no Google Maps" : "Abrir no Street View (Grátis)"}</button>
+        <button class="btn btn-download" type="button" id="btn-toggle-anim">${routeAnimState.playing ? "Pausar 3D" : "Retomar 3D"}</button>
         <button class="btn" type="button" id="btn-speed-anim" style="background:#e2e8f0;color:#0f172a;">Velocidade: ${routeAnimState.speed}x</button>
         <button class="btn" type="button" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;" onclick="navigator.clipboard?.writeText('${safeJs}')">Copiar CEP</button>
       `;
-
-      const toggleBtn = document.getElementById("btn-toggle-anim");
-      if (toggleBtn) {
-        toggleBtn.onclick = () => {
-          routeAnimState.playing = !routeAnimState.playing;
-          toggleBtn.textContent = routeAnimState.playing ? "Pausar Rota" : "Retomar Rota";
-        };
-      }
-
-      const speedBtn = document.getElementById("btn-speed-anim");
-      if (speedBtn) {
-        speedBtn.onclick = () => {
-          routeAnimState.speed = routeAnimState.speed === 1 ? 2 : (routeAnimState.speed === 2 ? 4 : 1);
-          speedBtn.textContent = `Velocidade: ${routeAnimState.speed}x`;
-        };
-      }
+      document.getElementById("btn-toggle-anim").onclick = (e) => {
+        routeAnimState.playing = !routeAnimState.playing;
+        e.target.textContent = routeAnimState.playing ? "Pausar 3D" : "Retomar 3D";
+      };
+      document.getElementById("btn-speed-anim").onclick = (e) => {
+        routeAnimState.speed = routeAnimState.speed === 1 ? 2 : (routeAnimState.speed === 2 ? 4 : 1);
+        e.target.textContent = `Velocidade: ${routeAnimState.speed}x`;
+      };
     }
 
-    async function prepararAnimacaoRealista(codigo, rota, listaAlunos) {
-      routeAnimState.routeCode = codigo;
+    function renderEtaTimeline(stops, rota, listaAlunos) {
+      const wrap = document.getElementById("eta-timeline");
+      if (!wrap) return;
+      wrap.innerHTML = stops.map((s, idx) => `
+        <div class="eta-item ${idx === routeAnimState.selectedStopIdx ? "active" : ""}" data-stop-idx="${idx}">
+          <div class="eta-time">${idx === 0 ? "SAÍDA • +0 min" : `ETA +${s.etaMin} min`}</div>
+          <div class="eta-name">${esc(s.label)}</div>
+          <div class="eta-cep">CEP: ${esc(s.cep || "—")}</div>
+        </div>
+      `).join("");
 
+      wrap.querySelectorAll(".eta-item").forEach(el => {
+        el.addEventListener("click", () => {
+          const idx = Number(el.dataset.stopIdx);
+          const stop = stops[idx];
+          wrap.querySelectorAll(".eta-item").forEach(x => x.classList.toggle("active", Number(x.dataset.stopIdx) === idx));
+          if (routeAnimState.pathSamples.length) {
+            routeAnimState.dist = (idx / Math.max(1, stops.length - 1)) * routeAnimState.totalLen;
+          }
+          renderFachadaSomente(stop?.cep || rota?.origem_cep, stop?.label || routeAnimState.routeCode, {
+            stopIndex: idx,
+            openExternalOnClick: Boolean(stop?.cep)
+          });
+        });
+      });
+    }
+
+    function animateRiskScore(targetScore, color) {
+      if (aiScoreRaf) cancelAnimationFrame(aiScoreRaf);
+      const numEl = document.getElementById("ai-score-num");
+      const ringEl = document.getElementById("ai-ring");
+      const fillEl = document.getElementById("ai-meter-fill");
+      const start = performance.now();
+      const duration = 700;
+
+      if (ringEl) ringEl.style.setProperty("--ring-color", color);
+      if (fillEl) {
+        fillEl.style.width = `${targetScore}%`;
+        fillEl.style.background = `linear-gradient(90deg, #22c55e, ${color})`;
+      }
+
+      const step = (now) => {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = Math.round(eased * targetScore);
+        if (numEl) numEl.textContent = String(cur);
+        if (ringEl) ringEl.style.setProperty("--pct", String(cur));
+        if (p < 1) aiScoreRaf = requestAnimationFrame(step);
+      };
+      aiScoreRaf = requestAnimationFrame(step);
+    }
+
+    async function avaliarRiscoIA(codigo, rota, listaAlunos, vanRef, totalMinutes, validCoordsCount) {
+      const panel = document.getElementById("ai-risk-panel");
+      if (panel) {
+        panel.classList.remove("scanning");
+        void panel.offsetWidth;
+        panel.classList.add("scanning");
+      }
+
+      const totalPax = listaAlunos.length;
+      const km = Number(rota?.km_ida_volta || 0);
+      const cap = vanRef?.capacidade ? Number(vanRef.capacidade) : 15;
+      const consumo = vanRef?.consumo_km_l ? Number(vanRef.consumo_km_l) : 8.8;
+      const litrosEst = km > 0 ? km / consumo : 0;
+      const ocupacaoPct = Math.round((totalPax / Math.max(1, cap)) * 100);
+      const uniqueCeps = new Set(listaAlunos.map(a => String(a.cep || "").replace(/\D/g, "")).filter(Boolean)).size;
+      const dispersaoRatio = totalPax > 0 ? uniqueCeps / totalPax : 0;
+
+      let score = 14;
+      const alertas = [];
+      const recomendacoes = [];
+
+      if (ocupacaoPct > 95) {
+        score += 34;
+        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Lotação crítica (${ocupacaoPct}% de ${cap} lugares) na rota ${codigo}.` });
+        recomendacoes.push("Alocar veículo de maior capacidade ou dividir embarque em janela dupla.");
+      } else if (ocupacaoPct >= 75) {
+        score += 16;
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Ocupação elevada (${ocupacaoPct}%), margem apertada para ausências/extras.` });
+        recomendacoes.push("Confirmar presença dos alunos 2 horas antes da saída para evitar atrasos.");
+      } else {
+        alertas.push({ sev: "OK", chip: "chip-ok", accent: "#22c55e", txt: `Ocupação confortável (${ocupacaoPct}% — ${totalPax}/${cap} lugares).` });
+      }
+
+      if (km >= 110) {
+        score += 22;
+        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Trecho longo (${km} km ida/volta) eleva fadiga e consumo estimado (${litrosEst.toFixed(1)} L).` });
+        recomendacoes.push("Revisar escala do motorista, abastecimento prévio e margem de parada.");
+      } else if (km >= 60) {
+        score += 10;
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Distância moderada (${km} km) • Diesel estimado: ${litrosEst ? litrosEst.toFixed(1) + " L" : "—"}.` });
+      }
+
+      if (dispersaoRatio > 0.75 && totalPax >= 4) {
+        score += 14;
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Alta dispersão de CEPs (${uniqueCeps} CEPs para ${totalPax} alunos) aumenta tempo de coleta.` });
+        recomendacoes.push("Consolidar pontos de embarque em esquinas estratégicas para reduzir ETA.");
+      }
+
+      if (totalMinutes >= 75) {
+        score += 12;
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `ETA total elevado (~${totalMinutes} min) com risco de atraso na chegada.` });
+        recomendacoes.push("Antecipar saída da origem em 10 a 15 minutos nos dias de pico.");
+      }
+
+      if (validCoordsCount < 2) {
+        score += 8;
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: "Geocodificação parcial de CEPs; conferência visual via Street View recomendada." });
+        recomendacoes.push("Validar CEPs ausentes na matriz Alunos/Rotas para precisão do OSRM.");
+      }
+
+      if (!recomendacoes.length) {
+        recomendacoes.push("Rota equilibrada: manter monitoramento 3D, checklist padrão e conferência do CEP inicial.");
+      }
+
+      score = Math.min(98, Math.max(6, score));
+      const nivel = score >= 65 ? "ALTO" : (score >= 38 ? "MODERADO" : "BAIXO");
+      const cor = score >= 65 ? "#ef4444" : (score >= 38 ? "#f59e0b" : "#22c55e");
+
+      const levelEl = document.getElementById("ai-level-label");
+      const metaEl = document.getElementById("ai-meta-line");
+      const subEl = document.getElementById("ai-subtitle");
+      const dotEl = document.getElementById("ai-pulse-dot");
+      const alertsEl = document.getElementById("ai-alerts-list");
+      const recsEl = document.getElementById("ai-recs-list");
+
+      if (levelEl) { levelEl.textContent = `RISCO ${nivel}`; levelEl.style.color = cor; }
+      if (metaEl) metaEl.textContent = `${score}/100 • ETA ~${totalMinutes} min • ${uniqueCeps} CEP(s)`;
+      if (subEl) subEl.textContent = `Rota ${codigo} analisada • ${alertas.length} alerta(s) • ${recomendacoes.length} recomendação(ões)`;
+      if (dotEl) dotEl.style.background = cor;
+
+      if (alertsEl) {
+        alertsEl.innerHTML = alertas.map((a, i) => `
+          <div class="ai-item" style="--accent:${a.accent};--d:${i * 90}ms;">
+            <span class="ai-chip ${a.chip}">${a.sev}</span>${esc(a.txt)}
+          </div>
+        `).join("");
+      }
+
+      if (recsEl) {
+        recsEl.innerHTML = recomendacoes.map((r, i) => `
+          <div class="ai-item" style="--accent:#38bdf8;--d:${(i + 1) * 90}ms;">
+            <span class="ai-chip chip-rec">Ação</span>${esc(r)}
+          </div>
+        `).join("");
+      }
+
+      animateRiskScore(score, cor);
+    }
+
+    async function prepararAnimacao3D(codigo, rota, listaAlunos, vanRef) {
+      routeAnimState.routeCode = codigo;
       const stopsRaw = [
         { label: `Origem (${rota?.origem_cep || "Partida"})`, cep: rota?.origem_cep || "", kind: "origem" },
-        ...listaAlunos.map((a, i) => ({
-          label: `${i + 1}. ${a.nome || a.matricula || "Aluno"}`,
-          cep: a.cep || "",
-          kind: "aluno"
-        })),
+        ...listaAlunos.map((a, i) => ({ label: `${i + 1}. ${a.nome || a.matricula || "Aluno"}`, cep: a.cep || "", kind: "aluno" })),
         { label: `Destino (${rota?.destino_cep || "Chegada"})`, cep: rota?.destino_cep || "", kind: "destino" }
       ];
 
-      // Busca coordenadas gratuitas via BrasilAPI (sem bloquear o painel)
-      const coordsList = await Promise.all(
-        stopsRaw.map(async (s) => ({ ...s, coord: await fetchCepCoords(s.cep) }))
-      );
-
+      const coordsList = await Promise.all(stopsRaw.map(async s => ({ ...s, coord: await fetchCepCoords(s.cep) })));
       const validStops = coordsList.filter(s => s.coord);
-      let geoLine = null;
+      let osrm = null;
       if (validStops.length >= 2) {
-        geoLine = await fetchOsrmGeometry(validStops.map(s => s.coord));
-        routeAnimState.sourceType = geoLine ? "OSRM Ruas" : "BrasilAPI";
+        osrm = await fetchOsrmRoute(validStops.map(s => s.coord));
+        routeAnimState.sourceType = osrm ? "3D OSRM Ruas" : "3D BrasilAPI";
       } else {
-        routeAnimState.sourceType = "Simulado";
+        routeAnimState.sourceType = "3D Simulado";
       }
+
+      const km = Number(rota?.km_ida_volta || 40);
+      const totalMinutes = osrm?.durationSec ? Math.max(8, Math.round(osrm.durationSec / 60)) : Math.max(12, Math.round((km / 42) * 60));
+      routeAnimState.totalMinutes = totalMinutes;
+
+      const stopsWithEta = stopsRaw.map((s, i) => ({
+        ...s,
+        etaMin: i === 0 ? 0 : Math.max(1, Math.round((i / Math.max(1, stopsRaw.length - 1)) * totalMinutes))
+      }));
+      renderEtaTimeline(stopsWithEta, rota, listaAlunos);
 
       const canvas = document.getElementById("rota-canvas");
       if (!canvas) return;
-      const w = canvas.clientWidth || 520;
-      const h = canvas.clientHeight || 340;
-      const padX = 48;
-      const padY = 58;
+      const w = canvas.clientWidth || 520, h = canvas.clientHeight || 350;
+      const padX = 52, padY = 66;
 
-      let projStops = [];
-      let rawPolyline = [];
-
-      if (geoLine && geoLine.length >= 2 && validStops.length >= 2) {
-        const allLat = geoLine.map(p => p.lat);
-        const allLng = geoLine.map(p => p.lng);
-        const minLat = Math.min(...allLat), maxLat = Math.max(...allLat);
-        const minLng = Math.min(...allLng), maxLng = Math.max(...allLng);
-        const spanLat = Math.max(0.004, maxLat - minLat);
-        const spanLng = Math.max(0.004, maxLng - minLng);
-
-        const toXY = (c) => ({
-          x: padX + ((c.lng - minLng) / spanLng) * (w - padX * 2),
-          y: padY + (1 - (c.lat - minLat) / spanLat) * (h - padY * 2)
-        });
-
-        rawPolyline = geoLine.map(toXY);
-        projStops = validStops.map(s => ({ ...toXY(s.coord), label: s.label, cep: s.cep, kind: s.kind }));
-      } else {
-        // Fallback realista com curvas rodoviárias entre paradas
-        const count = Math.max(3, stopsRaw.length);
-        projStops = stopsRaw.map((s, idx) => {
-          const frac = idx / Math.max(1, count - 1);
-          const wave = Math.sin(frac * Math.PI * 2.2) * (h * 0.22);
+      let projStops = [], rawLine = [];
+      if (osrm?.coords?.length >= 2 && validStops.length >= 2) {
+        const lats = osrm.coords.map(p => p.lat), lngs = osrm.coords.map(p => p.lng);
+        const minLat = Math.min(...lats), spanLat = Math.max(0.004, Math.max(...lats) - minLat);
+        const minLng = Math.min(...lngs), spanLng = Math.max(0.004, Math.max(...lngs) - minLng);
+        const toIso = (c) => {
+          const nx = (c.lng - minLng) / spanLng;
+          const ny = 1 - (c.lat - minLat) / spanLat;
           return {
-            x: padX + frac * (w - padX * 2),
-            y: h * 0.52 + wave,
-            label: s.label,
-            cep: s.cep,
-            kind: s.kind
+            x: padX + (nx * 0.8 + ny * 0.2) * (w - padX * 2),
+            y: padY + (ny * 0.72 + (1 - nx) * 0.14) * (h - padY * 2)
           };
+        };
+        rawLine = osrm.coords.map(toIso);
+        projStops = validStops.map(s => ({ ...toIso(s.coord), label: s.label, cep: s.cep, kind: s.kind }));
+      } else {
+        const n = Math.max(3, stopsRaw.length);
+        projStops = stopsRaw.map((s, i) => {
+          const f = i / Math.max(1, n - 1);
+          return { x: padX + f * (w - padX * 2), y: h * 0.56 + Math.sin(f * Math.PI * 2.4) * (h * 0.2), label: s.label, cep: s.cep, kind: s.kind };
         });
-        rawPolyline = buildSmoothPolyline(projStops, 28);
+        rawLine = buildSmoothPolyline(projStops, 30);
       }
 
-      // Amostra comprimento acumulado para velocidade constante do ônibus
       const samples = [];
       let totalLen = 0;
-      for (let i = 0; i < rawPolyline.length; i++) {
-        const p = rawPolyline[i];
-        if (i > 0) {
-          const prev = rawPolyline[i - 1];
-          totalLen += Math.hypot(p.x - prev.x, p.y - prev.y);
-        }
-        const prev = rawPolyline[Math.max(0, i - 1)];
-        const next = rawPolyline[Math.min(rawPolyline.length - 1, i + 1)];
-        const angle = Math.atan2(next.y - prev.y, next.x - prev.x);
-        samples.push({ x: p.x, y: p.y, len: totalLen, angle });
+      for (let i = 0; i < rawLine.length; i++) {
+        const p = rawLine[i];
+        if (i > 0) totalLen += Math.hypot(p.x - rawLine[i - 1].x, p.y - rawLine[i - 1].y);
+        const prev = rawLine[Math.max(0, i - 1)], next = rawLine[Math.min(rawLine.length - 1, i + 1)];
+        samples.push({ x: p.x, y: p.y, len: totalLen, angle: Math.atan2(next.y - prev.y, next.x - prev.x) });
       }
 
-      routeAnimState.points = projStops;
+      routeAnimState.points = projStops.map((pt, idx) => ({
+        ...pt,
+        etaMin: idx === 0 ? 0 : Math.max(1, Math.round((idx / Math.max(1, projStops.length - 1)) * totalMinutes))
+      }));
       routeAnimState.pathSamples = samples;
       routeAnimState.totalLen = Math.max(1, totalLen);
       routeAnimState.dist = 0;
 
       const modeEl = document.getElementById("hud-mode");
-      if (modeEl) modeEl.textContent = `Rota animada • ${routeAnimState.sourceType}`;
+      if (modeEl) modeEl.textContent = `${routeAnimState.sourceType} • ~${totalMinutes} min`;
+
+      await avaliarRiscoIA(codigo, rota, listaAlunos, vanRef, totalMinutes, validStops.length);
     }
 
     function sampleAtDist(dist) {
       const s = routeAnimState.pathSamples;
       if (!s.length) return { x: 60, y: 170, angle: 0 };
       let lo = 0, hi = s.length - 1;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if (s[mid].len < dist) lo = mid + 1;
-        else hi = mid;
-      }
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (s[mid].len < dist) lo = mid + 1; else hi = mid; }
       return s[lo];
     }
 
     function startRouteCanvasLoop() {
       stopRouteAnimation();
       routeAnimState.lastTs = performance.now();
+      const buildings = Array.from({ length: 14 }, (_, i) => ({
+        x: ((i * 73) % 520) + 18,
+        y: ((i * 59) % 280) + 28,
+        w: 20 + (i % 3) * 8,
+        h: 16 + (i % 4) * 7,
+        z: 10 + (i % 5) * 6
+      }));
 
       const draw = (ts) => {
         const dt = Math.min(0.05, (ts - routeAnimState.lastTs) / 1000);
         routeAnimState.lastTs = ts;
-
         const canvas = document.getElementById("rota-canvas");
         if (!canvas) return;
-
         const dpr = window.devicePixelRatio || 1;
-        const cssW = canvas.clientWidth || 520;
-        const cssH = canvas.clientHeight || 340;
+        const cssW = canvas.clientWidth || 520, cssH = canvas.clientHeight || 350;
         if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
-          canvas.width = Math.round(cssW * dpr);
-          canvas.height = Math.round(cssH * dpr);
+          canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
         }
-
         const ctx = canvas.getContext("2d");
-        ctx.save();
-        ctx.scale(dpr, dpr);
+        ctx.save(); ctx.scale(dpr, dpr);
 
-        // Fundo urbano/rodoviário sutil
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, cssH);
-        bgGrad.addColorStop(0, "#0f172a");
-        bgGrad.addColorStop(1, "#111827");
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, cssW, cssH);
+        const grad = ctx.createLinearGradient(0, 0, cssW, cssH);
+        grad.addColorStop(0, "#070d19"); grad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, cssW, cssH);
 
-        // Grade de quadras
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
-        ctx.lineWidth = 1;
-        for (let x = 0; x < cssW; x += 36) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke();
-        }
-        for (let y = 0; y < cssH; y += 36) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke();
-        }
+        const shift = (routeAnimState.wheelPhase * 0.15) % 40;
+        buildings.forEach(b => {
+          const bx = (b.x - shift + cssW) % cssW;
+          ctx.fillStyle = "rgba(30, 41, 59, 0.45)";
+          ctx.fillRect(bx, b.y, b.w, b.h);
+          ctx.fillStyle = "rgba(59, 130, 246, 0.16)";
+          ctx.fillRect(bx + 3, b.y - b.z * 0.45, b.w, b.h);
+        });
 
         const samples = routeAnimState.pathSamples;
         if (samples.length >= 2) {
-          // Avança distância do ônibus
           if (routeAnimState.playing) {
-            const speedPx = 58 * routeAnimState.speed;
-            routeAnimState.dist += speedPx * dt;
-            if (routeAnimState.dist > routeAnimState.totalLen) {
-              routeAnimState.dist = 0;
-            }
-            routeAnimState.wheelPhase += dt * 14 * routeAnimState.speed;
+            routeAnimState.dist = (routeAnimState.dist + 56 * routeAnimState.speed * dt) % routeAnimState.totalLen;
+            routeAnimState.wheelPhase += dt * 15 * routeAnimState.speed;
           }
+          const trace = () => { ctx.beginPath(); ctx.moveTo(samples[0].x, samples[0].y); for (let i = 1; i < samples.length; i++) ctx.lineTo(samples[i].x, samples[i].y); };
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          trace(); ctx.strokeStyle = "rgba(2,6,23,0.95)"; ctx.lineWidth = 20; ctx.stroke();
+          trace(); ctx.strokeStyle = "#334155"; ctx.lineWidth = 14; ctx.stroke();
 
-          const tracePath = () => {
-            ctx.beginPath();
-            ctx.moveTo(samples[0].x, samples[0].y);
-            for (let i = 1; i < samples.length; i++) ctx.lineTo(samples[i].x, samples[i].y);
-          };
-
-          // Acostamento / sombra da rodovia
-          ctx.lineCap = "round";
-          ctx.lineJoin = "round";
-          tracePath();
-          ctx.strokeStyle = "rgba(2, 6, 23, 0.9)";
-          ctx.lineWidth = 18;
-          ctx.stroke();
-
-          // Asfalto
-          tracePath();
-          ctx.strokeStyle = "#334155";
-          ctx.lineWidth = 13;
-          ctx.stroke();
-
-          // Faixa percorrida (azul/verde)
           const cur = sampleAtDist(routeAnimState.dist);
-          ctx.beginPath();
-          ctx.moveTo(samples[0].x, samples[0].y);
-          for (let i = 1; i < samples.length; i++) {
-            if (samples[i].len > routeAnimState.dist) break;
-            ctx.lineTo(samples[i].x, samples[i].y);
-          }
+          ctx.beginPath(); ctx.moveTo(samples[0].x, samples[0].y);
+          for (let i = 1; i < samples.length; i++) { if (samples[i].len > routeAnimState.dist) break; ctx.lineTo(samples[i].x, samples[i].y); }
           ctx.lineTo(cur.x, cur.y);
-          ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = 4;
-          ctx.stroke();
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4.5; ctx.stroke();
 
-          // Faixa central tracejada
-          tracePath();
-          ctx.setLineDash([7, 9]);
-          ctx.lineDashOffset = -routeAnimState.wheelPhase * 1.4;
-          ctx.strokeStyle = "rgba(248, 250, 252, 0.55)";
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-          ctx.setLineDash([]);
+          trace(); ctx.setLineDash([7, 9]); ctx.lineDashOffset = -routeAnimState.wheelPhase * 1.4;
+          ctx.strokeStyle = "rgba(248,250,252,0.55)"; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
 
-          // Pontos de parada (Origem, Alunos, Destino)
           routeAnimState.points.forEach((pt, idx) => {
-            const isOrigin = pt.kind === "origem";
-            const isDest = pt.kind === "destino";
-            const color = isOrigin ? "#22c55e" : (isDest ? "#ef4444" : "#f59e0b");
+            const color = pt.kind === "origem" ? "#22c55e" : (pt.kind === "destino" ? "#ef4444" : "#f59e0b");
+            ctx.beginPath(); ctx.arc(pt.x, pt.y + 4, 6, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fill();
+            ctx.beginPath(); ctx.arc(pt.x, pt.y, 7.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = "#0f172a"; ctx.stroke();
 
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
-            ctx.fillStyle = color;
-            ctx.fill();
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = "#0f172a";
-            ctx.stroke();
-
-            if (isOrigin || isDest || idx === routeAnimState.selectedStopIdx) {
-              ctx.font = "600 10px Inter, sans-serif";
-              ctx.fillStyle = "#e2e8f0";
-              ctx.fillText(isOrigin ? "ORIGEM" : (isDest ? "DESTINO" : "EMBARQUE"), pt.x - 20, pt.y - 12);
-            }
+            const tagText = `${idx + 1} • +${pt.etaMin || 0}m`;
+            ctx.font = "700 10px Inter, sans-serif";
+            const tw = ctx.measureText(tagText).width + 10;
+            ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+            ctx.beginPath(); ctx.roundRect(pt.x - tw / 2, pt.y - 25, tw, 16, 5); ctx.fill();
+            ctx.fillStyle = "#f8fafc"; ctx.fillText(tagText, pt.x - tw / 2 + 5, pt.y - 14);
           });
 
-          // Ônibus realista orientado ao trajeto
           ctx.save();
           ctx.translate(cur.x, cur.y);
           ctx.rotate(cur.angle);
 
-          // Cone de farol dianteiro
-          const beam = ctx.createLinearGradient(14, 0, 52, 0);
-          beam.addColorStop(0, "rgba(254, 240, 138, 0.38)");
-          beam.addColorStop(1, "rgba(254, 240, 138, 0)");
+          ctx.fillStyle = "rgba(2, 6, 23, 0.55)";
+          ctx.beginPath(); ctx.roundRect(-20, -6, 42, 20, 5); ctx.fill();
+
+          const beam = ctx.createLinearGradient(16, 0, 56, 0);
+          beam.addColorStop(0, "rgba(186, 230, 253, 0.42)"); beam.addColorStop(1, "rgba(186, 230, 253, 0)");
           ctx.fillStyle = beam;
-          ctx.beginPath();
-          ctx.moveTo(14, -5);
-          ctx.lineTo(52, -16);
-          ctx.lineTo(52, 16);
-          ctx.lineTo(14, 5);
-          ctx.closePath();
-          ctx.fill();
+          ctx.beginPath(); ctx.moveTo(16, -6); ctx.lineTo(56, -18); ctx.lineTo(56, 18); ctx.lineTo(16, 6); ctx.closePath(); ctx.fill();
 
-          // Corpo do ônibus
-          ctx.fillStyle = "#f8fafc";
-          ctx.strokeStyle = "#0f172a";
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.roundRect(-18, -8.5, 36, 17, 4);
-          ctx.fill();
-          ctx.stroke();
+          ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(-21, -10.5, 42, 21, 5); ctx.fill(); ctx.stroke();
 
-          // Faixa institucional MKO
-          ctx.fillStyle = "#2563eb";
-          ctx.fillRect(-16, -2.5, 32, 5);
+          ctx.fillStyle = "#2563eb"; ctx.fillRect(-19, -4.5, 38, 9);
+          ctx.fillStyle = "#ffffff"; ctx.font = "900 8px Inter, sans-serif"; ctx.fillText("MKO", -11, 3);
 
-          // Janelas laterais
           ctx.fillStyle = "#1e293b";
-          for (let jx = -13; jx <= 6; jx += 6.5) {
-            ctx.fillRect(jx, -6.5, 4.5, 3);
-            ctx.fillRect(jx, 3.5, 4.5, 3);
+          for (let jx = -16; jx <= 9; jx += 8) {
+            ctx.fillRect(jx, -9, 5, 3);
+            ctx.fillRect(jx, 6, 5, 3);
           }
-
           ctx.restore();
 
-          // Atualiza HUD inferior
           const pct = Math.round((routeAnimState.dist / routeAnimState.totalLen) * 100);
-          const barEl = document.getElementById("hud-bar");
-          const pctEl = document.getElementById("hud-pct");
-          const stEl = document.getElementById("hud-status");
+          const barEl = document.getElementById("hud-bar"), pctEl = document.getElementById("hud-pct"), stEl = document.getElementById("hud-status");
           if (barEl) barEl.style.width = `${pct}%`;
           if (pctEl) pctEl.textContent = `${pct}%`;
-          if (stEl) {
-            const code = routeAnimState.routeCode ? `${routeAnimState.routeCode} • ` : "";
-            stEl.textContent = `${code}${routeAnimState.playing ? "Ônibus em deslocamento" : "Pausado"}`;
-          }
+          if (stEl) stEl.textContent = `${routeAnimState.routeCode || ""} • ${routeAnimState.playing ? "Ônibus MKO em rota" : "Pausado"}`;
         }
 
         ctx.restore();
         routeAnimState.rafId = requestAnimationFrame(draw);
       };
-
       routeAnimState.rafId = requestAnimationFrame(draw);
     }
 
     async function carregarRotaCompleta() {
       const codigo = document.getElementById("rota-codigo-input").value.trim();
-      if (!codigo) {
-        setRotaStatus("err", "Digite um código de rota (ex.: RT-004).");
-        return;
-      }
-
+      if (!codigo) return setRotaStatus("err", "Digite um código de rota (ex.: RT-004).");
       setRotaStatus("info", `Buscando dados da rota ${codigo}...`);
 
       try {
@@ -1453,10 +1274,7 @@
             sb.from("mko_alunos").select("*").eq("codigo_rota", codigo),
             sb.from("mko_veiculos").select("*")
           ]);
-
-        if (errRota || errAlunos || errVeic) {
-          throw new Error((errRota || errAlunos || errVeic).message);
-        }
+        if (errRota || errAlunos || errVeic) throw new Error((errRota || errAlunos || errVeic).message);
 
         const listaAlunos = alunos || [];
         const totalPassageiros = listaAlunos.length;
@@ -1466,112 +1284,67 @@
         const capRef = vanRef?.capacidade ? Number(vanRef.capacidade) : null;
         const ocupacaoPct = capRef ? Math.round((totalPassageiros / capRef) * 100) : null;
 
-        const passageirosHtml = listaAlunos.length
-          ? listaAlunos.map((a, i) => `
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e2e8f0;">
-                <div>
-                  <strong>${i + 1}. ${esc(a.nome || a.matricula)}</strong><br/>
-                  <small style="color:#64748b;">Matrícula: ${esc(a.matricula || "—")} • CEP: ${esc(a.cep || "—")}</small>
-                </div>
-                <button class="btn btn-upload" type="button" data-idx="${i}">Ver fachada</button>
-              </div>
-            `).join("")
-          : `<p style="margin-top:8px;">Nenhum aluno vinculado a <code>${esc(codigo)}</code> em <code>mko_alunos</code>.</p>`;
-
         document.getElementById("rota-detalhes").innerHTML = `
           <h3>Rota ${esc(codigo)}${rota?.nome_rota ? ` — ${esc(rota.nome_rota)}` : ""}</h3>
           <p>
-            <strong>Passageiros:</strong> ${totalPassageiros}
-            ${ocupacaoPct !== null ? `(${ocupacaoPct}% de ${capRef} lugares)` : ""}<br/>
+            <strong>Passageiros:</strong> ${totalPassageiros} ${ocupacaoPct !== null ? `(${ocupacaoPct}% de ${capRef} lugares)` : ""}<br/>
             <strong>Origem → Destino:</strong> ${esc(rota?.origem_cep || "—")} → ${esc(rota?.destino_cep || "—")}<br/>
             <strong>KM Ida/Volta:</strong> ${km || "—"} • <strong>Diesel est.:</strong> ${litrosEst === "—" ? "—" : `${litrosEst} L`}<br/>
             <strong>Status:</strong> ${esc(rota?.status || (rota ? "—" : "Não encontrada em mko_rotas"))}
           </p>
           <div style="margin-top:14px;">
             <strong>Pontos de Embarque</strong>
-            <div id="lista-embarque">${passageirosHtml}</div>
-          </div>
-        `;
+            <div id="lista-embarque">${listaAlunos.length ? listaAlunos.map((a, i) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e2e8f0;">
+                <div><strong>${i+1}. ${esc(a.nome||a.matricula)}</strong><br/><small style="color:#64748b;">Matrícula: ${esc(a.matricula||"—")} • CEP: ${esc(a.cep||"—")}</small></div>
+                <button class="btn btn-upload" type="button" data-idx="${i}">Ver fachada</button>
+              </div>`).join("") : `<p style="margin-top:8px;">Nenhum aluno vinculado a <code>${esc(codigo)}</code>.</p>`}</div>
+          </div>`;
 
         document.querySelectorAll("#lista-embarque button[data-idx]").forEach(btn => {
           btn.addEventListener("click", () => {
             const idx = Number(btn.dataset.idx);
             const aluno = listaAlunos[idx];
-            const cepAlvo = aluno?.cep || rota?.origem_cep;
-            renderFachadaSomente(cepAlvo, aluno?.nome || codigo, {
-              stopIndex: idx + 1,
-              openExternalOnClick: true
-            });
+            renderFachadaSomente(aluno?.cep || rota?.origem_cep, aluno?.nome || codigo, { stopIndex: idx + 1, openExternalOnClick: true });
           });
         });
 
         const primeiro = listaAlunos[0];
-        renderFachadaSomente(
-          primeiro?.cep || rota?.origem_cep || rota?.destino_cep,
-          primeiro?.nome || codigo,
-          { stopIndex: 1, openExternalOnClick: false }
-        );
+        renderFachadaSomente(primeiro?.cep || rota?.origem_cep || rota?.destino_cep, primeiro?.nome || codigo, { stopIndex: 1, openExternalOnClick: false });
         setRotaStatus("ok", `Rota ${codigo} carregada (${totalPassageiros} passageiro(s)).`);
-
-        prepararAnimacaoRealista(codigo, rota, listaAlunos).catch(err => {
-          console.warn("Animação em modo fallback:", err);
-        });
+        prepararAnimacao3D(codigo, rota, listaAlunos, vanRef).catch(err => console.warn("Falha 3D/IA:", err));
       } catch (err) {
         setRotaStatus("err", "Erro ao consultar rota: " + err.message);
       }
     }
 
-    // ===== NAVEGAÇÃO =====
-    document.querySelectorAll(".nav-item").forEach(btn => {
-      btn.addEventListener("click", () => {
-        renderSection(btn.dataset.unit, btn.dataset.section);
-      });
-    });
+    // ===== NAVEGAÇÃO & SESSÃO =====
+    document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => renderSection(btn.dataset.unit, btn.dataset.section)));
 
-    // ===== AUTENTICAÇÃO E INICIALIZAÇÃO =====
     async function init() {
       try {
         const { data: sessionData, error: sessionError } = await sb.auth.getSession();
         const session = sessionData?.session;
-
-        if (sessionError || !session) {
-          window.location.href = "index.html";
-          return;
-        }
-
-        const { data: perfil, error } = await sb
-          .from("perfis_usuarios")
-          .select("nome, email, status")
-          .eq("user_id", session.user.id)
-          .maybeSingle();
-
+        if (sessionError || !session) return (window.location.href = "index.html");
+        const { data: perfil, error } = await sb.from("perfis_usuarios").select("nome, email, status").eq("user_id", session.user.id).maybeSingle();
         if (error || !perfil) {
           document.getElementById("user-name").textContent = "Erro de perfil";
           document.getElementById("user-email").textContent = session.user.email || "";
           document.getElementById("user-status").textContent = error ? error.message : "Perfil não encontrado";
           return;
         }
-
-        if (perfil.status !== "aprovado") {
-          window.location.href = "index.html";
-          return;
-        }
-
+        if (perfil.status !== "aprovado") return (window.location.href = "index.html");
         document.getElementById("user-name").textContent = perfil.nome || "Usuário";
         document.getElementById("user-email").textContent = perfil.email || session.user.email;
         document.getElementById("user-status").textContent = "Status: " + perfil.status;
         renderSection("transporte", "visao");
       } catch (err) {
-        console.error("Falha inesperada no init():", err);
+        console.error("Falha no init():", err);
         document.getElementById("user-status").textContent = "Erro na sessão";
       }
     }
 
-    document.getElementById("btn-logout").addEventListener("click", async () => {
-      await sb.auth.signOut();
-      window.location.href = "index.html";
-    });
-
+    document.getElementById("btn-logout").addEventListener("click", async () => { await sb.auth.signOut(); window.location.href = "index.html"; });
     init();
   </script>
 </body>
