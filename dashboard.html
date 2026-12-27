@@ -333,6 +333,7 @@
     .btn-upload { background: var(--blue); color: #fff; }
     .btn-import { background: var(--green); color: #fff; }
     .btn-waze { background: #0ea5e9; color: #fff; }
+    .btn-del-solid { background: var(--red); color: #fff; }
     .btn-strategic {
       background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
       color: #fff;
@@ -607,7 +608,7 @@
       padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13px; background: #fff;
     }
 
-    /* MKO Turismo — Orçamentos e Alertas */
+    /* MKO Turismo — Orçamentos e Alertas / Roteiros */
     .turismo-hero {
       background: linear-gradient(135deg, #070d19 0%, #0f172a 52%, #0369a1 145%);
       color: #fff;
@@ -852,7 +853,7 @@
       }
     });
 
-    // ===== MATRIZES =====
+    // ===== MATRIZES (MKO TRANSPORTE - INTOCADO) =====
     const MATRIZES = {
       rotas: { label: "Rotas", sheet: "Rotas", file: "MKO_Rotas_base.xlsx", table: "mko_rotas", pk: "codigo_rota", columns: ["codigo_rota", "nome_rota", "origem_cep", "destino_cep", "km_ida_volta", "status"], numeric: ["km_ida_volta"], dates: [] },
       veiculos: { label: "Veículos", sheet: "Veículos", file: "MKO_Veículos_base.xlsx", table: "mko_veiculos", pk: "placa", columns: ["placa", "modelo", "tipo", "capacidade", "consumo_km_l", "status"], numeric: ["capacidade", "consumo_km_l"], dates: [] },
@@ -908,8 +909,8 @@
       turismo: {
         badge: "MKO Turismo",
         items: {
-          eventos: { title: "Eventos em SP — MKO Turismo", desc: "Análise detalhada do evento, comparativo de frota e arte promocional MKO para WhatsApp." },
-          roteiros: { title: "Roteiros e Excursões — MKO Turismo", desc: "Planejamento de saídas executivas e turísticas." },
+          eventos: { title: "Eventos em SP — MKO Turismo", desc: "Análise detalhada, lista de passageiros (padrão Matriz), botão excluir e arte promocional dinâmica." },
+          roteiros: { title: "Roteiros e Excursões — MKO Turismo", desc: "Parques, zoológicos e passeios em SP com precificação por passageiro e análise crítica." },
           orcamentos: { title: "Orçamentos e Alertas — MKO Turismo", desc: "Radar de eventos em SP, análise crítica por veículo e preço por passageiro para lucro." }
         }
       }
@@ -922,6 +923,17 @@
       { id: "ev-u2", nome: "U2 — Shows em São Paulo", data: "10–14 mar/2027", local: "Estádio MorumBIS (SP)", tipo: "Show", km: 136, pedagio: 82, mult: 1.2, alerta: "Lotação máxima", cls: "alert-hot" },
       { id: "ev-nomade", nome: "Nômade Festival 2027", data: "24–25 abr/2027", local: "Parque / Zona Sul (SP)", tipo: "Festival", km: 142, pedagio: 88, mult: 1.1, alerta: "Fim de semana", cls: "alert-vip" },
       { id: "ev-f1", nome: "GP de São Paulo — Fórmula 1", data: "05–07 nov/2027", local: "Autódromo de Interlagos (SP)", tipo: "Esporte", km: 164, pedagio: 110, mult: 1.35, alerta: "Ticket premium", cls: "alert-hot" }
+    ];
+
+    const SP_ROTEIROS_PARQUES = [
+      { id: "parq-hopi", nome: "Hopi Hari — Parque Temático", data: "Saídas Sáb/Dom", local: "Vinhedo (SP)", tipo: "Parque", km: 215, pedagio: 118, mult: 1.05, alerta: "Alta procura", cls: "alert-vip" },
+      { id: "parq-wet", nome: "Wet'n Wild — Parque Aquático", data: "Temporada Verão", local: "Itupeva (SP)", tipo: "Aquático", km: 198, pedagio: 108, mult: 1.1, alerta: "Famílias / Grupos", cls: "alert-hot" },
+      { id: "parq-zoo", nome: "Zoológico de São Paulo & Zoo Safári", data: "Fins de semana", local: "Água Funda (SP)", tipo: "Zoológico", km: 142, pedagio: 84, mult: 1.0, alerta: "Escolar / Família", cls: "alert-vip" },
+      { id: "parq-monica", nome: "Parque da Mônica", data: "Férias & Feriados", local: "Shopping SP Market (SP)", tipo: "Parque", km: 138, pedagio: 78, mult: 1.05, alerta: "Público infantil", cls: "alert-vip" },
+      { id: "parq-aquario", nome: "Aquário de São Paulo", data: "Saídas Diárias", local: "Ipiranga (SP)", tipo: "Aquário", km: 144, pedagio: 86, mult: 1.0, alerta: "Roteiro urbano", cls: "alert-vip" },
+      { id: "parq-abelhas", nome: "Cidade das Abelhas", data: "Sáb/Dom e Escolas", local: "Embu das Artes (SP)", tipo: "Ecoparque", km: 92, pedagio: 42, mult: 0.95, alerta: "Curta distância", cls: "alert-vip" },
+      { id: "parq-ski", nome: "Ski Mountain Park", data: "Fins de semana", local: "São Roque (SP)", tipo: "Ecoparque", km: 32, pedagio: 0, mult: 0.9, alerta: "Operação local", cls: "alert-hot" },
+      { id: "parq-catarina", nome: "Catarina Fashion Outlet + Passeio", data: "Saídas Mensais", local: "São Roque (SP)", tipo: "Compras", km: 48, pedagio: 24, mult: 0.95, alerta: "Ticket acessível", cls: "alert-vip" }
     ];
 
     let activeMatrixKey = "rotas";
@@ -943,13 +955,16 @@
 
     let turismoState = {
       events: [...SP_EVENTS_RADAR],
+      roteiros: [...SP_ROTEIROS_PARQUES],
       vehicles: [],
       selectedEventId: SP_EVENTS_RADAR[0].id,
+      selectedRoteiroId: SP_ROTEIROS_PARQUES[0].id,
       selectedVehicleKey: "",
       ocupPct: 85,
       margemPct: 28,
       dieselPrice: DEFAULT_DIESEL_PRICE,
-      activeEventCampaign: null
+      activeEventCampaign: null,
+      passageirosPorEvento: {}
     };
 
     function esc(v) {
@@ -1081,6 +1096,7 @@
       if (unit === "transporte" && sectionKey === "custos") return renderCustosLucroPresumidoView();
       if (unit === "transporte" && sectionKey === "crm") return renderCrmContratosView();
       if (unit === "turismo" && sectionKey === "orcamentos") return renderTurismoOrcamentosView();
+      if (unit === "turismo" && sectionKey === "roteiros") return renderTurismoRoteirosView();
       if (unit === "turismo" && sectionKey === "eventos") return renderTurismoEventosDetalhadosView();
 
       const area = document.getElementById("content-area");
@@ -1089,7 +1105,7 @@
         : `<div class="card"><h3>${esc(sec.title)}</h3><p>${esc(sec.desc)}</p></div>`;
     }
 
-    // ===== VISÃO GERAL MODERNA =====
+    // ===== VISÃO GERAL MODERNA (MKO TRANSPORTE - INTOCADO) =====
     async function renderVisaoGeralModerna() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
@@ -1183,7 +1199,7 @@
       });
     }
 
-    // ===== CUSTOS E LUCRO PRESUMIDO =====
+    // ===== CUSTOS E LUCRO PRESUMIDO (MKO TRANSPORTE - INTOCADO) =====
     async function renderCustosLucroPresumidoView() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
@@ -1235,7 +1251,7 @@
       }</tbody></table>`;
     }
 
-    // ===== CRM E CONTRATOS =====
+    // ===== CRM E CONTRATOS (MKO TRANSPORTE - INTOCADO) =====
     async function renderCrmContratosView() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
@@ -1284,7 +1300,7 @@
       paint();
     }
 
-    // ===== MKO TURISMO — ORÇAMENTOS E ALERTAS =====
+    // ===== MKO TURISMO — AUXILIAR DE FROTA =====
     async function garantirFrotaTurismo() {
       if (turismoState.vehicles.length) return turismoState.vehicles;
       const { data: veiculos } = await sb.from("mko_veiculos").select("*");
@@ -1298,6 +1314,7 @@
       return turismoState.vehicles;
     }
 
+    // ===== MKO TURISMO — ORÇAMENTOS E ALERTAS =====
     async function renderTurismoOrcamentosView() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
@@ -1340,18 +1357,8 @@
         </div>
       `;
 
-      const { data: veiculos } = await sb.from("mko_veiculos").select("*");
-      const fallbackFleet = [
-        { placa: "VAN-15L", modelo: "Sprinter / Executiva", tipo: "Van", capacidade: 15, consumo_km_l: 9.2 },
-        { placa: "MIC-28L", modelo: "Micro-ônibus Turismo", tipo: "Micro", capacidade: 28, consumo_km_l: 6.4 },
-        { placa: "BUS-46L", modelo: "Ônibus Rodoviário", tipo: "Ônibus", capacidade: 46, consumo_km_l: 4.2 }
-      ];
-      turismoState.vehicles = (veiculos && veiculos.length) ? veiculos : fallbackFleet;
-      if (!turismoState.selectedVehicleKey) turismoState.selectedVehicleKey = turismoState.vehicles[turismoState.vehicles.length - 1].placa;
-
-      document.getElementById("tur-fleet-pill").textContent = veiculos?.length
-        ? `${veiculos.length} veículo(s) reais em mko_veiculos`
-        : "Usando perfis de frota (cadastre em mko_veiculos)";
+      await garantirFrotaTurismo();
+      document.getElementById("tur-fleet-pill").textContent = `${turismoState.vehicles.length} veículo(s) disponíveis`;
 
       const selVeic = document.getElementById("tur-veiculo");
       selVeic.innerHTML = turismoState.vehicles.map(v => `<option value="${esc(v.placa)}">${esc(v.placa)} — ${esc(v.modelo || v.tipo || "Veículo")} (${v.capacidade || 15} lug.)</option>`).join("");
@@ -1472,7 +1479,163 @@
       });
     }
 
-    // ===== MKO TURISMO — EVENTOS EM SP (ANÁLISE DETALHADA + ARTE PROMOCIONAL + WHATSAPP) =====
+    // ===== MKO TURISMO — ROTEIROS E EXCURSÕES (PARQUES, ZOOLÓGICOS E ATRAÇÕES) =====
+    async function renderTurismoRoteirosView() {
+      const area = document.getElementById("content-area");
+      area.innerHTML = `
+        <div class="turismo-hero">
+          <div>
+            <h2>Roteiros &amp; Excursões — Parques, Zoológicos e Atrações SP</h2>
+            <p>Mesmo motor de precificação de <strong>Orçamentos e Alertas</strong> aplicado a parques temáticos, aquáticos, zoológicos, ecoparques e passeios de compras.</p>
+          </div>
+          <div class="hero-pill" id="rot-fleet-pill">Carregando frota...</div>
+        </div>
+
+        <div class="turismo-toolbar">
+          <select id="rot-tipo" class="filter-select">
+            <option value="todos">Todas as atrações</option>
+            <option value="Parque">Parques Temáticos</option>
+            <option value="Aquático">Parques Aquáticos</option>
+            <option value="Zoológico">Zoológicos</option>
+            <option value="Aquário">Aquários</option>
+            <option value="Ecoparque">Ecoparques</option>
+            <option value="Compras">Compras</option>
+          </select>
+          <select id="rot-veiculo" class="filter-select" style="min-width:220px;"></select>
+          <label style="font-size:12px;font-weight:700;color:#334155;">Ocupação: <span id="rot-ocup-lbl">${turismoState.ocupPct}%</span>
+            <input id="rot-ocup" type="range" min="40" max="100" step="5" value="${turismoState.ocupPct}" />
+          </label>
+          <label style="font-size:12px;font-weight:700;color:#334155;">Margem: <span id="rot-marg-lbl">${turismoState.margemPct}%</span>
+            <input id="rot-marg" type="range" min="10" max="45" step="1" value="${turismoState.margemPct}" />
+          </label>
+        </div>
+
+        <div class="turismo-grid">
+          <div>
+            <div class="event-cards" id="rot-events-grid"></div>
+            <div class="card" style="margin-top:16px;">
+              <h3>Comparativo Crítico da Frota (Excursão Selecionada)</h3>
+              <div id="rot-fleet-table" class="table-wrap"></div>
+            </div>
+          </div>
+
+          <aside class="quote-box" id="rot-quote-box"></aside>
+        </div>
+      `;
+
+      await garantirFrotaTurismo();
+      document.getElementById("rot-fleet-pill").textContent = `${turismoState.vehicles.length} veículo(s) disponíveis`;
+
+      const selVeic = document.getElementById("rot-veiculo");
+      selVeic.innerHTML = turismoState.vehicles.map(v => `<option value="${esc(v.placa)}">${esc(v.placa)} — ${esc(v.modelo || v.tipo || "Veículo")} (${v.capacidade || 15} lug.)</option>`).join("");
+      selVeic.value = turismoState.selectedVehicleKey;
+
+      selVeic.addEventListener("change", (e) => { turismoState.selectedVehicleKey = e.target.value; paintRoteiros(); });
+      document.getElementById("rot-tipo").addEventListener("change", paintRoteiros);
+      document.getElementById("rot-ocup").addEventListener("input", (e) => {
+        turismoState.ocupPct = Number(e.target.value);
+        document.getElementById("rot-ocup-lbl").textContent = `${turismoState.ocupPct}%`;
+        paintRoteiros();
+      });
+      document.getElementById("rot-marg").addEventListener("input", (e) => {
+        turismoState.margemPct = Number(e.target.value);
+        document.getElementById("rot-marg-lbl").textContent = `${turismoState.margemPct}%`;
+        paintRoteiros();
+      });
+
+      paintRoteiros();
+    }
+
+    function paintRoteiros() {
+      const tipo = document.getElementById("rot-tipo")?.value || "todos";
+      const filtered = turismoState.roteiros.filter(ev => tipo === "todos" || ev.tipo === tipo);
+      const veic = turismoState.vehicles.find(v => v.placa === turismoState.selectedVehicleKey) || turismoState.vehicles[0];
+      const evAtivo = filtered.find(e => e.id === turismoState.selectedRoteiroId) || filtered[0] || turismoState.roteiros[0];
+      if (evAtivo) turismoState.selectedRoteiroId = evAtivo.id;
+
+      const grid = document.getElementById("rot-events-grid");
+      grid.innerHTML = filtered.map(ev => {
+        const calc = calcularOrcamentoEvento(ev, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
+        return `
+          <div class="event-card ${ev.id === evAtivo?.id ? "active" : ""}" data-ev="${esc(ev.id)}">
+            <div class="event-top">
+              <span class="event-date">${esc(ev.data)}</span>
+              <span class="event-alert ${esc(ev.cls || "alert-vip")}">${esc(ev.alerta || ev.tipo)}</span>
+            </div>
+            <h4 class="event-title">${esc(ev.nome)}</h4>
+            <div class="event-venue">${esc(ev.local)} • ${ev.km} km ida/volta</div>
+            <div class="event-price-row">
+              <span class="event-pax-price">${fmtBRL(calc.precoLucroPax)}<span style="font-size:11px;font-weight:600;">/pax</span></span>
+              <span class="event-pax-sub">Lucro: ${fmtBRL(calc.lucroLiquido)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-ev]").forEach(card => {
+        card.addEventListener("click", () => { turismoState.selectedRoteiroId = card.dataset.ev; paintRoteiros(); });
+      });
+
+      const calcAtivo = calcularOrcamentoEvento(evAtivo, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
+      document.getElementById("rot-quote-box").innerHTML = `
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#7dd3fc;">Excursão Recomendada • ${esc(veic.placa)}</div>
+        <h3 style="margin:6px 0 2px;font-size:19px;">${esc(evAtivo.nome)}</h3>
+        <div style="font-size:12px;color:#94a3b8;">${esc(evAtivo.local)} • ${calcAtivo.paxPagantes} pagantes (${turismoState.ocupPct}% de ${calcAtivo.cap} lug.)</div>
+
+        <div class="quote-price-hero">
+          <div style="font-size:11px;text-transform:uppercase;color:#bae6fd;font-weight:700;">Cobrar por Passageiro para Lucro</div>
+          <div class="quote-price-big">${fmtBRL(calcAtivo.precoLucroPax)}</div>
+          <div style="font-size:12px;color:#e0f2fe;margin-top:6px;">Ponto de equilíbrio (sem lucro): <strong>${fmtBRL(calcAtivo.precoMinPax)}/pax</strong></div>
+        </div>
+
+        <div class="quote-kpis">
+          <div class="quote-kpi"><div class="quote-kpi-l">Lucro Líquido Est.</div><div class="quote-kpi-v" style="color:#86efac;">${fmtBRL(calcAtivo.lucroLiquido)}</div></div>
+          <div class="quote-kpi"><div class="quote-kpi-l">Receita Total</div><div class="quote-kpi-v">${fmtBRL(calcAtivo.receitaAlvo)}</div></div>
+          <div class="quote-kpi"><div class="quote-kpi-l">Custo + Tributos</div><div class="quote-kpi-v">${fmtBRL(calcAtivo.custoTotalComTributos)}</div></div>
+          <div class="quote-kpi"><div class="quote-kpi-l">Diesel (${calcAtivo.litros.toFixed(1)} L)</div><div class="quote-kpi-v">${fmtBRL(calcAtivo.custoDiesel)}</div></div>
+        </div>
+
+        <div class="critique-banner ${calcAtivo.nivel}">
+          <strong>Análise Crítica:</strong> ${esc(calcAtivo.diagnostico)}
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button type="button" class="btn btn-import" id="btn-iniciar-roteiro" style="flex:1;justify-content:center;padding:12px 16px;font-size:14px;">Iniciar Excursão</button>
+        </div>
+      `;
+
+      document.getElementById("btn-iniciar-roteiro").addEventListener("click", () => {
+        turismoState.activeEventCampaign = {
+          event: evAtivo,
+          vehicle: veic,
+          ocupPct: turismoState.ocupPct,
+          margemPct: turismoState.margemPct,
+          dieselPrice: turismoState.dieselPrice,
+          calc: calcAtivo,
+          startedAt: new Date().toISOString()
+        };
+        renderSection("turismo", "eventos");
+      });
+
+      document.getElementById("rot-fleet-table").innerHTML = `
+        <table>
+          <thead><tr><th>Veículo</th><th>Lugares</th><th>Pagantes</th><th>Preço/Pax (Lucro)</th><th>Lucro Líquido</th></tr></thead>
+          <tbody>${turismoState.vehicles.map(v => {
+            const c = calcularOrcamentoEvento(evAtivo, v, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
+            return `<tr class="row-clickable" data-v="${esc(v.placa)}"><td><strong>${esc(v.placa)}</strong></td><td>${c.cap}</td><td>${c.paxPagantes}</td><td><strong>${fmtBRL(c.precoLucroPax)}</strong></td><td>${fmtBRL(c.lucroLiquido)}</td></tr>`;
+          }).join("")}</tbody>
+        </table>
+      `;
+      document.querySelectorAll("#rot-fleet-table tr[data-v]").forEach(tr => {
+        tr.addEventListener("click", () => {
+          turismoState.selectedVehicleKey = tr.dataset.v;
+          document.getElementById("rot-veiculo").value = tr.dataset.v;
+          paintRoteiros();
+        });
+      });
+    }
+
+    // ===== MKO TURISMO — EVENTOS EM SP (BOTÃO EXCLUIR + LISTA PASSAGEIROS MATRIZ + ARTE DINÂMICA COM LOGO) =====
     async function renderTurismoEventosDetalhadosView() {
       const area = document.getElementById("content-area");
       const fleet = await garantirFrotaTurismo();
@@ -1483,6 +1646,10 @@
       const margemPct = campaign?.margemPct ?? turismoState.margemPct;
       const calc = calcularOrcamentoEvento(ev, veic, ocupPct, margemPct, turismoState.dieselPrice);
 
+      if (!turismoState.passageirosPorEvento[ev.id]) {
+        turismoState.passageirosPorEvento[ev.id] = [];
+      }
+
       area.innerHTML = `
         <div class="turismo-hero">
           <div>
@@ -1492,6 +1659,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-download" id="btn-voltar-orcamentos">Trocar Evento / Frota</button>
             <button type="button" class="btn btn-import" id="btn-enviar-evento-wa">Enviar WhatsApp</button>
+            <button type="button" class="btn btn-del-solid" id="btn-excluir-evento">Excluir</button>
           </div>
         </div>
 
@@ -1527,9 +1695,104 @@
             </div>
           </div>
         </div>
+
+        <!-- LISTA DE PASSAGEIROS DO EVENTO NO MODELO MATRIZES DE DADOS -->
+        <div class="matrix-panel" style="margin-top:20px;">
+          <div class="rt-header">
+            <h2>Lista de Passageiros — ${esc(ev.nome)}</h2>
+            <small>Modelo padrão de Matrizes de Dados (Excel .xlsx + cadastro manual + controle de pagamento).</small>
+          </div>
+          <div class="rt-actions">
+            <button type="button" class="btn btn-download" id="btn-ev-pax-download">↓ Baixar Lista (.xlsx)</button>
+            <button type="button" class="btn btn-upload" id="btn-ev-pax-upload-trigger">↑ Upload e Importar (.xlsx)</button>
+            <input type="file" id="input-ev-pax-xlsx" accept=".xlsx,.xls" style="display:none;" />
+          </div>
+          <div class="cols-hint"><strong>Colunas esperadas:</strong> <code>nome, cpf_rg, telefone, ponto_embarque, pago, status</code>.</div>
+          <div id="ev-pax-status" class="rt-status"></div>
+
+          <form id="form-ev-pax-insert" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:16px;">
+            <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:12px;color:#475569;font-weight:600;">nome *</label><input name="nome" type="text" required placeholder="Nome completo" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></div>
+            <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:12px;color:#475569;font-weight:600;">cpf_rg</label><input name="cpf_rg" type="text" placeholder="000.000.000-00" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></div>
+            <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:12px;color:#475569;font-weight:600;">telefone</label><input name="telefone" type="text" placeholder="(11) 99999-9999" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></div>
+            <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:12px;color:#475569;font-weight:600;">ponto_embarque</label><input name="ponto_embarque" type="text" placeholder="São Roque Centro" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></div>
+            <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:12px;color:#475569;font-weight:600;">pago</label><select name="pago" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;"><option value="Sim">Sim</option><option value="Não">Não</option></select></div>
+            <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:12px;color:#475569;font-weight:600;">status</label><input name="status" type="text" value="Confirmado" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></div>
+            <div style="display:flex;align-items:end;"><button class="btn btn-import" type="submit" style="width:100%;justify-content:center;">+ Salvar Passageiro</button></div>
+          </form>
+
+          <div id="ev-pax-table" class="table-wrap"></div>
+        </div>
       `;
 
       drawMkoEventPromoArt(ev, veic, calc);
+
+      const paintEvPax = () => {
+        const lista = turismoState.passageirosPorEvento[ev.id] || [];
+        const wrap = document.getElementById("ev-pax-table");
+        if (!wrap) return;
+        if (!lista.length) {
+          wrap.innerHTML = `<p style="color:#64748b;">Nenhum passageiro cadastrado neste evento ainda. Use o formulário acima ou importe uma planilha .xlsx.</p>`;
+          return;
+        }
+        wrap.innerHTML = `<table><thead><tr><th>Nome</th><th>CPF / RG</th><th>Telefone</th><th>Embarque</th><th>Pago</th><th>Status</th><th>Ação</th></tr></thead><tbody>${
+          lista.map((p, idx) => `<tr><td><strong>${esc(p.nome)}</strong></td><td>${esc(p.cpf_rg || "—")}</td><td>${esc(p.telefone || "—")}</td><td>${esc(p.ponto_embarque || "—")}</td><td><span class="badge ${p.pago === "Sim" ? "badge-new" : "badge-upd"}">${esc(p.pago || "Não")}</span></td><td>${esc(p.status || "Confirmado")}</td><td><button type="button" class="btn-danger" data-del-ev-pax="${idx}">Excluir</button></td></tr>`).join("")
+        }</tbody></table>`;
+        wrap.querySelectorAll("[data-del-ev-pax]").forEach(b => b.addEventListener("click", () => {
+          turismoState.passageirosPorEvento[ev.id].splice(Number(b.dataset.delEvPax), 1);
+          paintEvPax();
+        }));
+      };
+      paintEvPax();
+
+      document.getElementById("form-ev-pax-insert").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        turismoState.passageirosPorEvento[ev.id].push({
+          nome: String(fd.get("nome") || "").trim(),
+          cpf_rg: String(fd.get("cpf_rg") || "").trim(),
+          telefone: String(fd.get("telefone") || "").trim(),
+          ponto_embarque: String(fd.get("ponto_embarque") || "").trim(),
+          pago: String(fd.get("pago") || "Não"),
+          status: String(fd.get("status") || "Confirmado")
+        });
+        e.target.reset();
+        const st = document.getElementById("ev-pax-status");
+        if (st) { st.className = "rt-status ok"; st.textContent = "Passageiro adicionado à lista do evento."; }
+        paintEvPax();
+      });
+
+      document.getElementById("btn-ev-pax-download").addEventListener("click", () => {
+        const cols = ["nome", "cpf_rg", "telefone", "ponto_embarque", "pago", "status"];
+        const lista = turismoState.passageirosPorEvento[ev.id];
+        const rows = lista.length ? lista : [Object.fromEntries(cols.map(c => [c, ""]))];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows, { header: cols }), "Passageiros");
+        XLSX.writeFile(wb, `MKO_Passageiros_${ev.id}.xlsx`);
+      });
+
+      document.getElementById("btn-ev-pax-upload-trigger").addEventListener("click", () => document.getElementById("input-ev-pax-xlsx").click());
+      document.getElementById("input-ev-pax-xlsx").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+        const raw = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+        raw.forEach(r => {
+          if (String(r.nome || "").trim()) {
+            turismoState.passageirosPorEvento[ev.id].push({
+              nome: String(r.nome || "").trim(),
+              cpf_rg: String(r.cpf_rg || "").trim(),
+              telefone: String(r.telefone || "").trim(),
+              ponto_embarque: String(r.ponto_embarque || "").trim(),
+              pago: String(r.pago || "Não"),
+              status: String(r.status || "Confirmado")
+            });
+          }
+        });
+        const st = document.getElementById("ev-pax-status");
+        if (st) { st.className = "rt-status ok"; st.textContent = `${raw.length} linha(s) importadas do Excel.`; }
+        paintEvPax();
+        e.target.value = "";
+      });
 
       const textoPropaganda = [
         `GRUPO MKO TURISMO • EXCURSÃO SP`,
@@ -1545,6 +1808,12 @@
       const abrirWa = () => window.open(`https://wa.me/?text=${encodeURIComponent(textoPropaganda)}`, "_blank", "noopener,noreferrer");
 
       document.getElementById("btn-voltar-orcamentos").addEventListener("click", () => renderSection("turismo", "orcamentos"));
+      document.getElementById("btn-excluir-evento").addEventListener("click", () => {
+        if (!confirm(`Deseja realmente excluir "${ev.nome}" desta tela de Eventos em SP?`)) return;
+        turismoState.activeEventCampaign = null;
+        delete turismoState.passageirosPorEvento[ev.id];
+        renderSection("turismo", "orcamentos");
+      });
       document.getElementById("btn-enviar-evento-wa").addEventListener("click", abrirWa);
       document.getElementById("btn-enviar-arte-wa").addEventListener("click", abrirWa);
       document.getElementById("btn-baixar-arte").addEventListener("click", () => {
@@ -1563,73 +1832,113 @@
       const ctx = canvas.getContext("2d");
       const w = canvas.width, h = canvas.height;
 
-      // Fundo institucional MKO
+      // Paleta dinâmica por tipo de evento
+      const themes = {
+        Show:      { c1: "#090418", c2: "#3b0764", c3: "#ec4899", accent: "#f472b6", glow: "rgba(236,72,153,0.35)" },
+        Festival:  { c1: "#051923", c2: "#064e3b", c3: "#f59e0b", accent: "#fbbf24", glow: "rgba(245,158,11,0.35)" },
+        Feira:     { c1: "#070d19", c2: "#0f172a", c3: "#1d4ed8", accent: "#38bdf8", glow: "rgba(56,189,248,0.35)" },
+        Esporte:   { c1: "#0f172a", c2: "#7f1d1d", c3: "#ef4444", accent: "#f87171", glow: "rgba(239,68,68,0.38)" },
+        Parque:    { c1: "#042f2e", c2: "#0369a1", c3: "#22c55e", accent: "#4ade80", glow: "rgba(34,197,94,0.35)" },
+        Aquático:  { c1: "#082f49", c2: "#0284c7", c3: "#06b6d4", accent: "#67e8f9", glow: "rgba(6,182,212,0.38)" },
+        Zoológico: { c1: "#052e16", c2: "#14532d", c3: "#eab308", accent: "#facc15", glow: "rgba(234,179,8,0.35)" },
+        default:   { c1: "#070d19", c2: "#0f172a", c3: "#1d4ed8", accent: "#38bdf8", glow: "rgba(56,189,248,0.35)" }
+      };
+      const t = themes[ev.tipo] || themes.default;
+
+      // Fundo vibrante
       const bg = ctx.createLinearGradient(0, 0, w, h);
-      bg.addColorStop(0, "#070d19");
-      bg.addColorStop(0.55, "#0f172a");
-      bg.addColorStop(1, "#1d4ed8");
+      bg.addColorStop(0, t.c1);
+      bg.addColorStop(0.55, t.c2);
+      bg.addColorStop(1, t.c3);
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Faixa superior de marca
-      ctx.fillStyle = "rgba(37, 99, 235, 0.35)";
-      ctx.fillRect(0, 0, w, 130);
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "900 34px Inter, sans-serif";
-      ctx.fillText("GRUPO MKO • TURISMO SP", 64, 78);
+      // Efeitos luminosos de fundo
+      const rad = ctx.createRadialGradient(w * 0.85, h * 0.18, 40, w * 0.85, h * 0.18, 460);
+      rad.addColorStop(0, t.glow);
+      rad.addColorStop(1, "transparent");
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "700 24px Inter, sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText(String(ev.tipo || "EVENTO").toUpperCase(), w - 64, 78);
+      // Header com LOGO MKO estilizado
+      ctx.fillStyle = "rgba(2, 6, 23, 0.55)";
+      ctx.fillRect(0, 0, w, 150);
+
+      // Ícone do Logo MKO
+      ctx.fillStyle = t.accent;
+      ctx.beginPath(); ctx.roundRect(56, 36, 86, 86, 20); ctx.fill();
+      ctx.fillStyle = "#070d19";
+      ctx.font = "900 32px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("MKO", 99, 91);
       ctx.textAlign = "left";
 
-      // Título do evento
       ctx.fillStyle = "#ffffff";
-      ctx.font = "900 58px Inter, sans-serif";
+      ctx.font = "900 30px Inter, sans-serif";
+      ctx.fillText("GRUPO MKO TURISMO", 162, 74);
+      ctx.fillStyle = t.accent;
+      ctx.font = "700 20px Inter, sans-serif";
+      ctx.fillText("CONFORTO, SEGURANÇA & PONTUALIDADE", 162, 108);
+
+      // Selo categoria
+      ctx.fillStyle = t.accent;
+      ctx.beginPath(); ctx.roundRect(w - 280, 50, 224, 52, 26); ctx.fill();
+      ctx.fillStyle = "#070d19";
+      ctx.font = "900 22px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(ev.tipo || "EVENTO").toUpperCase(), w - 168, 84);
+      ctx.textAlign = "left";
+
+      // Título principal com quebra automática
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 62px Inter, sans-serif";
       const words = String(ev.nome || "").split(" ");
-      let line = "", y = 240;
+      let line = "", y = 250;
       for (const word of words) {
         const test = line ? `${line} ${word}` : word;
         if (ctx.measureText(test).width > w - 128) {
           ctx.fillText(line, 64, y);
           line = word;
-          y += 70;
+          y += 72;
         } else {
           line = test;
         }
       }
       if (line) { ctx.fillText(line, 64, y); y += 84; }
 
-      // Informações críticas em cartões
+      // Cartões de informações críticas
       const cards = [
-        { label: "DATA DO EVENTO", val: ev.data },
-        { label: "LOCAL / DESTINO", val: ev.local },
+        { label: "DATA DA SAÍDA", val: ev.data },
+        { label: "DESTINO / LOCAL", val: ev.local },
         { label: "FROTA & VAGAS", val: `${veic.placa} • ${calc.paxPagantes} lugares` },
-        { label: "ALERTA OPERACIONAL", val: ev.alerta }
+        { label: "DESTAQUE", val: ev.alerta }
       ];
       cards.forEach((c, idx) => {
         const col = idx % 2, row = Math.floor(idx / 2);
         const x = 64 + col * 488, cy = Math.max(430, y) + row * 155;
-        ctx.fillStyle = "rgba(2, 6, 23, 0.65)";
+        ctx.fillStyle = "rgba(2, 6, 23, 0.72)";
         ctx.beginPath(); ctx.roundRect(x, cy, 464, 132, 22); ctx.fill();
-        ctx.strokeStyle = "rgba(125, 211, 252, 0.35)";
-        ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = "#7dd3fc"; ctx.font = "800 20px Inter, sans-serif"; ctx.fillText(c.label, x + 26, cy + 44);
-        ctx.fillStyle = "#ffffff"; ctx.font = "800 28px Inter, sans-serif"; ctx.fillText(String(c.val).slice(0, 28), x + 26, cy + 92);
+        ctx.strokeStyle = t.accent;
+        ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = t.accent; ctx.font = "800 19px Inter, sans-serif"; ctx.fillText(c.label, x + 26, cy + 44);
+        ctx.fillStyle = "#ffffff"; ctx.font = "800 28px Inter, sans-serif"; ctx.fillText(String(c.val).slice(0, 26), x + 26, cy + 92);
       });
 
-      // Box de preço promocional
-      const boxY = 780;
-      ctx.fillStyle = "#16a34a";
-      ctx.beginPath(); ctx.roundRect(64, boxY, w - 128, 175, 28); ctx.fill();
-      ctx.fillStyle = "#dcfce7"; ctx.font = "800 24px Inter, sans-serif"; ctx.fillText("VALOR POR PASSAGEIRO (IDA E VOLTA)", 100, boxY + 54);
-      ctx.fillStyle = "#ffffff"; ctx.font = "900 72px Inter, sans-serif"; ctx.fillText(fmtBRL(calc.precoLucroPax), 100, boxY + 138);
+      // Box de preço promocional de alto contraste
+      const boxY = 775;
+      const pGrad = ctx.createLinearGradient(64, boxY, w - 64, boxY + 185);
+      pGrad.addColorStop(0, "#16a34a");
+      pGrad.addColorStop(1, "#15803d");
+      ctx.fillStyle = pGrad;
+      ctx.beginPath(); ctx.roundRect(64, boxY, w - 128, 185, 30); ctx.fill();
+      ctx.strokeStyle = "#86efac"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = "#dcfce7"; ctx.font = "800 24px Inter, sans-serif"; ctx.fillText("IDA E VOLTA • GARANTA SUA VAGA AGORA", 102, boxY + 56);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 78px Inter, sans-serif"; ctx.fillText(fmtBRL(calc.precoLucroPax), 102, boxY + 146);
 
       // Rodapé
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "600 24px Inter, sans-serif";
-      ctx.fillText("Reservas e informações via WhatsApp • Grupo MKO", 64, h - 42);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "700 24px Inter, sans-serif";
+      ctx.fillText("Reservas imediatas via WhatsApp • Grupo MKO Turismo", 64, h - 42);
     }
 
     // ===== MODAL RELATÓRIO ESTRATÉGICO =====
@@ -1666,7 +1975,7 @@
       window.open(phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
     });
 
-    // ===== MATRIZES + CRUD =====
+    // ===== MATRIZES + CRUD (MKO TRANSPORTE - INTOCADO) =====
     function renderMatrizesView(key) {
       activeMatrixKey = key; pendingRows = []; const meta = MATRIZES[key], area = document.getElementById("content-area");
       const modelHtml = meta.isModel ? `<div class="model-box"><h4>Modelo de Referência — Cálculo Automático por Passageiro (Lucro Presumido)</h4><div class="model-grid"><div class="model-item"><strong>1. Diesel rateado:</strong> (KM ÷ consumo) × preço ÷ pax</div><div class="model-item"><strong>2. Pedágios:</strong> praças/eixos × multiplicador ÷ pax</div><div class="model-item"><strong>3. Comissão motorista:</strong> % sobre frete/rota ÷ pax</div><div class="model-item"><strong>4. Refeições/diárias:</strong> refeição_diaria_pax × dias_uteis_mes</div><div class="model-item"><strong>5. Manutenção &amp; pneus:</strong> provisão por KM ÷ pax</div><div class="model-item"><strong>6. Seguro &amp; licenciamento:</strong> RCF-V, APP, CRLV, ARTESP</div><div class="model-item"><strong>7. Depreciação da frota:</strong> desgaste mensal do veículo</div><div class="model-item"><strong>8. Admin &amp; telemetria:</strong> rastreamento, ERP, suporte</div><div class="model-item"><strong>9. Gross-up Lucro Presumido:</strong> calcula automaticamente se vazio.</div></div></div>` : "";
@@ -1741,7 +2050,7 @@
       wrap.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => { if (!confirm(`Excluir ${b.dataset.del}?`)) return; const { error: e2 } = await sb.from(meta.table).delete().eq(meta.pk, b.dataset.del); if (e2) return setCrudStatus("err", e2.message); carregarTabelaManual(matrixKey); }));
     }
 
-    // ===== CONSULTA DE ROTA (COMPLETA: MAPA + 3D MKO + WAZE + ALTERNATIVAS + ANÁLISE CRÍTICA IA) =====
+    // ===== CONSULTA DE ROTA (MKO TRANSPORTE - INTOCADO) =====
     function renderConsultaRotaView() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
