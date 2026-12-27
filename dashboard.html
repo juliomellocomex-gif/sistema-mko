@@ -6,6 +6,8 @@
   <title>Grupo MKO — Painel Operacional</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --navy: #0f172a;
@@ -917,11 +919,184 @@
     }
 
     function renderFachadaSomente(cepOuEndereco, titulo) {
-      const frame = document.getElementById("fachada-frame");
-      const label = document.getElementById("fachada-label");
-      const acoes = document.getElementById("fachada-acoes");
-      const limpo = String(cepOuEndereco || "").trim();
-      label.textContent = titulo || "Embarque";
+      let rotaMapInstance = null;
+let busAnimTimer = null;
+
+function abrirStreetViewExterno(cepOuEndereco) {
+  const limpo = String(cepOuEndereco || "").trim();
+  if (!limpo) return;
+  const q = encodeURIComponent(`${limpo}, Brasil`);
+  window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, "_blank", "noopener,noreferrer");
+}
+
+function renderFachadaSomente(cepOuEndereco, titulo) {
+  const frame = document.getElementById("fachada-frame");
+  const label = document.getElementById("fachada-label");
+  const acoes = document.getElementById("fachada-acoes");
+  const limpo = String(cepOuEndereco || "").trim();
+  label.textContent = titulo || "Embarque";
+
+  if (!limpo) {
+    frame.innerHTML = "CEP/endereço não cadastrado para este passageiro.";
+    acoes.innerHTML = "";
+    return;
+  }
+
+  const safeAttr = esc(limpo);
+  const safeJs = limpo.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+  if (!GOOGLE_MAPS_BROWSER_KEY || GOOGLE_MAPS_BROWSER_KEY === "SUA_CHAVE_GOOGLE_MAPS_RESTRITA") {
+    frame.innerHTML = `
+      <div>
+        <strong>CEP/Endereço:</strong> ${safeAttr}<br/>
+        Modo gratuito ativo: abra a fachada diretamente no Google Maps sem cartão.
+      </div>
+    `;
+    acoes.innerHTML = `
+      <button class="btn btn-upload" type="button" onclick="abrirStreetViewExterno('${safeJs}')">Abrir no Street View</button>
+      <button class="btn btn-download" type="button" onclick="navigator.clipboard?.writeText('${safeJs}')">Copiar CEP</button>
+    `;
+    return;
+  }
+
+  const locationParam = encodeURIComponent(`${limpo}, Brasil`);
+  const imgUrl = `https://maps.googleapis.com/maps/api/streetview?size=640x360&location=${locationParam}&fov=80&pitch=5&key=${encodeURIComponent(GOOGLE_MAPS_BROWSER_KEY)}`;
+  frame.innerHTML = `<img src="${imgUrl}" alt="Fachada ${safeAttr}" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
+  acoes.innerHTML = `
+    <button class="btn btn-upload" type="button" onclick="abrirStreetViewExterno('${safeJs}')">Abrir no Maps</button>
+    <button class="btn btn-download" type="button" onclick="navigator.clipboard?.writeText('${safeJs}')">Copiar CEP/Endereço</button>
+  `;
+}
+
+async function geocodeCepBrasil(cep) {
+  const digits = String(cep || "").replace(/\D/g, "");
+  if (digits.length !== 8) return null;
+  try {
+    const res = await fetch(`https://brasilapi.com.br/api/cep/v2/${digits}`);
+    if (!res.ok) return null;
+    const json = await res.json();
+    const lat = Number(json?.location?.coordinates?.latitude);
+    const lng = Number(json?.location?.coordinates?.longitude);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) return [lat, lng];
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function pararAnimacaoOnibus() {
+  if (busAnimTimer) {
+    clearInterval(busAnimTimer);
+    busAnimTimer = null;
+  }
+}
+
+async function montarMapaOnibus(rota, alunos) {
+  pararAnimacaoOnibus();
+  const mapEl = document.getElementById("rota-mapa-animado");
+  const infoEl = document.getElementById("anim-status");
+  if (!mapEl) return;
+
+  if (rotaMapInstance) {
+    rotaMapInstance.remove();
+    rotaMapInstance = null;
+  }
+
+  const cepsParaBuscar = [
+    rota?.origem_cep,
+    ...(alunos || []).map(a => a.cep),
+    rota?.destino_cep
+  ].filter(Boolean);
+
+  const unicos = [...new Set(cepsParaBuscar.map(c => String(c).replace(/\D/g, "")).filter(d => d.length === 8))];
+  const coordsMap = new Map();
+
+  await Promise.all(unicos.map(async (cepDig) => {
+    const pt = await geocodeCepBrasil(cepDig);
+    if (pt) coordsMap.set(cepDig, pt);
+  }));
+
+  const pontos = [];
+  const addPonto = (cep, titulo) => {
+    const dig = String(cep || "").replace(/\D/g, "");
+    const pt = coordsMap.get(dig);
+    if (pt) pontos.push({ pt, titulo });
+  };
+
+  addPonto(rota?.origem_cep, `Origem (${rota?.origem_cep || ""})`);
+  (alunos || []).forEach((a, i) => addPonto(a.cep, `${i + 1}. ${a.nome || a.matricula}`));
+  addPonto(rota?.destino_cep, `Destino (${rota?.destino_cep || ""})`);
+
+  if (pontos.length < 2) {
+    infoEl.textContent = "Não foi possível obter coordenadas suficientes dos CEPs para animar o trajeto.";
+    return;
+  }
+
+  rotaMapInstance = L.map(mapEl).setView(pontos[0].pt, 12);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap"
+  }).addTo(rotaMapInstance);
+
+  const latlngs = pontos.map(p => p.pt);
+  const linha = L.polyline(latlngs, { color: "#2563eb", weight: 5 }).addTo(rotaMapInstance);
+  rotaMapInstance.fitBounds(linha.getBounds(), { padding: [24, 24] });
+
+  pontos.forEach((p, idx) => {
+    const cor = idx === 0 ? "#16a34a" : (idx === pontos.length - 1 ? "#dc2626" : "#0f172a");
+    L.circleMarker(p.pt, { radius: 6, color: "#fff", weight: 2, fillColor: cor, fillOpacity: 1 })
+      .addTo(rotaMapInstance)
+      .bindPopup(esc(p.titulo));
+  });
+
+  const busIcon = L.divIcon({
+    className: "bus-marker",
+    html: `<div style="font-size:24px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));">🚌</div>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14]
+  });
+
+  let segIdx = 0;
+  let t = 0;
+  let speedMult = 1;
+  const busMarker = L.marker(pontos[0].pt, { icon: busIcon }).addTo(rotaMapInstance);
+
+  const iniciar = () => {
+    pararAnimacaoOnibus();
+    busAnimTimer = setInterval(() => {
+      const a = pontos[segIdx].pt;
+      const b = pontos[segIdx + 1].pt;
+      t += 0.03 * speedMult;
+
+      if (t >= 1) {
+        t = 0;
+        segIdx++;
+        if (segIdx >= pontos.length - 1) segIdx = 0;
+      }
+
+      const pA = pontos[segIdx].pt;
+      const pB = pontos[segIdx + 1].pt;
+      const lat = pA[0] + (pB[0] - pA[0]) * t;
+      const lng = pA[1] + (pB[1] - pA[1]) * t;
+      busMarker.setLatLng([lat, lng]);
+      infoEl.textContent = `Em trânsito: ${pontos[segIdx].titulo} → ${pontos[segIdx + 1].titulo}`;
+    }, 60);
+  };
+
+  document.getElementById("btn-bus-play")?.addEventListener("click", iniciar);
+  document.getElementById("btn-bus-pause")?.addEventListener("click", pararAnimacaoOnibus);
+  document.getElementById("btn-bus-reset")?.addEventListener("click", () => {
+    pararAnimacaoOnibus();
+    segIdx = 0;
+    t = 0;
+    busMarker.setLatLng(pontos[0].pt);
+    infoEl.textContent = `Parado na origem: ${pontos[0].titulo}`;
+  });
+  document.getElementById("sel-bus-speed")?.addEventListener("change", (e) => {
+    speedMult = Number(e.target.value) || 1;
+  });
+
+  iniciar();
+}
 
       if (!limpo) {
         frame.innerHTML = "CEP/endereço não cadastrado para este passageiro.";
