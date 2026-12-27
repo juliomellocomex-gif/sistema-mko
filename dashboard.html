@@ -14,6 +14,8 @@
   <meta property="og:image:height" content="630" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --navy: #0f172a;
@@ -330,6 +332,7 @@
     .btn-download { background: var(--navy); color: #fff; }
     .btn-upload { background: var(--blue); color: #fff; }
     .btn-import { background: var(--green); color: #fff; }
+    .btn-waze { background: #0ea5e9; color: #fff; }
     .btn-strategic {
       background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
       color: #fff;
@@ -457,6 +460,145 @@
       margin-top: 18px;
     }
     .chart-canvas { width: 100%; height: 220px; display: block; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
+
+    /* Map & 3D MKO / Waze */
+    .map-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-top: 16px; }
+    @media (max-width: 980px) { .map-grid { grid-template-columns: 1fr; } }
+    .map-box { height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; }
+    .mode-switch { display: inline-flex; gap: 6px; }
+    .mode-btn {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer;
+    }
+    .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .route-anim-wrap { position: relative; width: 100%; height: 100%; background: #070d19; }
+    .route-anim-wrap canvas { width: 100%; height: 100%; display: block; }
+    .route-hud-top {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none;
+    }
+    .route-hud-pill {
+      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #f8fafc; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(6px);
+    }
+    .route-hud-bottom {
+      position: absolute; left: 10px; right: 10px; bottom: 10px;
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px; padding: 8px 10px; color: #e2e8f0; font-size: 11px;
+    }
+    .route-progress-track { width: 100%; height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.25); overflow: hidden; margin-top: 6px; }
+    .route-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #3b82f6, #38bdf8); transition: width 0.12s linear; }
+    .waze-ext-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-top: 10px; padding: 9px 11px; border-radius: 10px;
+      background: #f0f9ff; border: 1px solid #bae6fd; font-size: 12px; color: #0c4a6e;
+    }
+
+    /* Alternativas OSRM */
+    .alt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .alt-card {
+      background: rgba(2, 6, 23, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 12px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .alt-card:hover { transform: translateY(-1px); border-color: #38bdf8; }
+    .alt-card.active { border-color: #22c55e; background: rgba(34, 197, 94, 0.12); }
+    .alt-title { font-size: 12px; font-weight: 800; color: #fff; }
+    .alt-meta { font-size: 11px; color: #93c5fd; margin-top: 4px; }
+
+    /* ETA & AI Risk Panel Animado */
+    .eta-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
+    .eta-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #f8fafc; cursor: pointer; transition: transform 0.12s, border-color 0.12s; }
+    .eta-item:hover { transform: translateY(-1px); border-color: var(--blue); }
+    .eta-item.active { border-color: var(--blue); background: #eff6ff; }
+    .eta-time { font-size: 11px; font-weight: 700; color: #1d4ed8; }
+    .eta-name { font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .eta-cep { font-size: 11px; color: var(--muted); }
+
+    .ai-panel {
+      position: relative; overflow: hidden; margin-top: 18px; border-radius: 18px; padding: 20px;
+      background: linear-gradient(135deg, #070d19 0%, #0f172a 48%, #172554 100%);
+      color: #f8fafc; border: 1px solid rgba(96, 165, 250, 0.35); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+    }
+    .ai-panel::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(56, 189, 248, 0.12) 50%, transparent 65%);
+      transform: translateX(-120%); pointer-events: none;
+    }
+    .ai-panel.scanning::before { animation: aiSweep 1.35s ease-out; }
+    @keyframes aiSweep { 0% { transform: translateX(-120%); } 100% { transform: translateX(130%); } }
+    .ai-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .ai-score-card {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 14px; padding: 10px 16px;
+    }
+    .ai-ring {
+      --pct: 0; --ring-color: #22c55e;
+      width: 64px; height: 64px; border-radius: 999px; display: grid; place-items: center;
+      background: conic-gradient(var(--ring-color) calc(var(--pct) * 1%), rgba(148, 163, 184, 0.2) 0);
+      transition: background 0.35s ease;
+    }
+    .ai-ring-inner {
+      width: 50px; height: 50px; border-radius: 999px; background: #0b1220;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05;
+    }
+    .ai-score-num { font-size: 17px; font-weight: 900; color: #fff; }
+    .ai-score-sub { font-size: 9px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ai-meter { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; margin: 14px 0 16px; }
+    .ai-meter-fill { height: 100%; width: 0%; transition: width 0.65s cubic-bezier(.22,1,.36,1); }
+    .ai-pulse {
+      width: 10px; height: 10px; border-radius: 999px; background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34,197,94,0.7); animation: aiPulse 1.8s infinite; flex-shrink: 0;
+    }
+    @keyframes aiPulse {
+      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
+
+    .intel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .intel-card {
+      background: rgba(2, 6, 23, 0.58); border: 1px solid rgba(148, 163, 184, 0.24);
+      border-top: 3px solid var(--ic, #38bdf8); border-radius: 12px; padding: 11px 12px;
+      opacity: 0; transform: translateY(8px); animation: aiItemIn 0.42s cubic-bezier(.22,1,.36,1) forwards; animation-delay: var(--d, 0ms);
+    }
+    .intel-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .intel-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #cbd5e1; }
+    .intel-status { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .intel-val { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .intel-detail { font-size: 11px; color: #94a3b8; line-height: 1.4; }
+    .intel-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .intel-link-btn {
+      font-size: 11px; font-weight: 700; color: #bae6fd;
+      background: rgba(37, 99, 235, 0.24); border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 5px 10px; border-radius: 8px; text-decoration: none;
+    }
+    .intel-link-btn:hover { background: rgba(37, 99, 235, 0.42); }
+
+    .ai-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .ai-section { background: rgba(15, 23, 42, 0.62); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 14px; padding: 14px; }
+    .ai-section-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #93c5fd; margin: 0 0 10px; }
+    .ai-list { display: flex; flex-direction: column; gap: 8px; }
+    .ai-item {
+      opacity: 0; transform: translateY(8px); animation: aiItemIn 0.4s cubic-bezier(.22,1,.36,1) forwards;
+      animation-delay: var(--d, 0ms); background: rgba(2, 6, 23, 0.55); border-left: 3px solid var(--accent, #38bdf8);
+      border-radius: 8px; padding: 9px 11px; font-size: 12px; line-height: 1.45;
+    }
+    @keyframes aiItemIn { to { opacity: 1; transform: translateY(0); } }
+    .ai-chip { display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; margin-right: 6px; text-transform: uppercase; }
+    .chip-alto { background: rgba(239,68,68,0.22); color: #fca5a5; }
+    .chip-mod  { background: rgba(245,158,11,0.22); color: #fcd34d; }
+    .chip-ok   { background: rgba(34,197,94,0.22); color: #86efac; }
+    .chip-rec  { background: rgba(56,189,248,0.22); color: #7dd3fc; }
 
     .filter-row {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;
@@ -651,6 +793,7 @@
     const MKO_SHARE_MSG = "Grupo MKO — Painel Operacional\nClique aqui e acesse o Grupo MKO:\n" + MKO_SHARE_URL;
 
     window.MKO_EVENTS_CONFIG = window.MKO_EVENTS_CONFIG || { endpoint: "" };
+    window.MKO_AI_CONFIG = window.MKO_AI_CONFIG || { enabled: false, endpoint: "" };
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // ===== PARTILHA RÁPIDA (SIDEBAR) =====
@@ -709,7 +852,7 @@
         items: {
           visao: { title: "Visão Geral — MKO Transporte", desc: "Big numbers da operação, eficiência de frota, custos unitários e contratos no Supabase." },
           matrizes: { title: "Matrizes de Dados — MKO Transporte", desc: "Fluxo seguro em Excel, modelo de custos por passageiro e gestão manual." },
-          consulta_rota: { title: "Consulta de Rota e Análise Crítica — MKO Transporte", desc: "Big numbers, resumo de rotas e cruzamento operacional." },
+          consulta_rota: { title: "Consulta de Rota e Análise Crítica — MKO Transporte", desc: "Mapa OSRM/Waze, simulação 3D MKO, alternativas 1º→Último, análise crítica IA e passageiros." },
           custos: { title: "Custos e Lucro Presumido — MKO Transporte", desc: "Custo modelo vs. real por passageiro, gross-up tributário e margem operacional." },
           crm: { title: "CRM e Contratos — MKO Transporte", desc: "Gestão comercial, MRR, renovações e vigência integrada a mko_contratos." },
           licencas: {
@@ -747,6 +890,20 @@
     let activeMatrixKey = "rotas";
     let pendingRows = [];
     let lastRouteSnapshot = null;
+    let aiScoreRaf = null;
+    let mapInstance = null;
+    let mapLayers = null;
+    const cepGeoCache = new Map();
+
+    let routeAnimState = {
+      rafId: null, playing: true, speed: 1, points: [], pathSamples: [],
+      totalLen: 0, dist: 0, lastTs: 0, wheelPhase: 0, routeCode: "",
+      sourceType: "3D Simulado", selectedStopIdx: 0, totalMinutes: 45,
+      viewMode: "3d",
+      alternatives: [], selectedAltIdx: 0,
+      wazeEndpoints: { firstCep: "", firstLabel: "", firstCoord: null, lastCep: "", lastLabel: "", lastCoord: null, url: "", embedUrl: "" }
+    };
+
     let turismoState = {
       events: [...SP_EVENTS_RADAR],
       vehicles: [],
@@ -761,6 +918,34 @@
       return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
     function fmtBRL(n) { return `R$ ${(Number(n) || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
+    function buildGoogleMapsUrl(cep) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}`; }
+    function buildWazeNavigateUrl(coord, cep) {
+      if (coord && Number.isFinite(coord.lat) && Number.isFinite(coord.lng)) {
+        return `https://www.waze.com/ul?ll=${coord.lat}%2C${coord.lng}&navigate=yes`;
+      }
+      return `https://www.waze.com/ul?q=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}&navigate=yes`;
+    }
+    function buildWazeEmbedUrl(coord) {
+      if (!coord || !Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) return "";
+      return `https://embed.waze.com/iframe?zoom=14&lat=${coord.lat}&lon=${coord.lng}&ct=livemap`;
+    }
+    function abrirStreetViewExterno(cep) {
+      const limpo = String(cep || "").trim();
+      if (limpo) window.open(buildGoogleMapsUrl(limpo), "_blank", "noopener,noreferrer");
+    }
+
+    function stopRouteAnimation() {
+      if (routeAnimState.rafId) { cancelAnimationFrame(routeAnimState.rafId); routeAnimState.rafId = null; }
+      if (aiScoreRaf) { cancelAnimationFrame(aiScoreRaf); aiScoreRaf = null; }
+    }
+
+    function destroyMap() {
+      if (mapInstance) {
+        try { mapInstance.remove(); } catch (_) {}
+        mapInstance = null;
+        mapLayers = null;
+      }
+    }
 
     function normalizeVal(val, col, meta) {
       if (val === undefined || val === null || String(val).trim() === "") return null;
@@ -845,6 +1030,8 @@
     }
 
     function renderSection(unit, sectionKey) {
+      stopRouteAnimation();
+      destroyMap();
       const unitObj = SECTIONS[unit];
       const sec = unitObj?.items[sectionKey];
       if (!sec) return;
@@ -1243,12 +1430,20 @@
     function montarTextoRelatorio() {
       const s = lastRouteSnapshot;
       if (!s) return `Grupo MKO — Relatório Estratégico\nPágina: ${document.getElementById("page-title").textContent}`;
+      const ep = routeAnimState.wazeEndpoints;
+      const altTxt = (routeAnimState.alternatives || []).map((a, i) => `Alt ${i + 1}: ${a.durationMin} min / ${a.distanceKm.toFixed(1)} km`).join(" | ");
       return [
         `GRUPO MKO — RELATÓRIO ESTRATÉGICO (${s.codigo})`,
         `Rota: ${s.nome} | Status: ${s.status}`,
+        `1º Embarque: ${ep.firstLabel || "—"} (${ep.firstCep || "—"})`,
+        `Último Embarque: ${ep.lastLabel || "—"} (${ep.lastCep || "—"})`,
+        ep.url ? `Link Waze (1º→Último): ${ep.url}` : "",
+        altTxt ? `Alternativas OSRM: ${altTxt}` : "",
         `Passageiros: ${s.pax} | Veículos frota: ${s.veicCount}`,
-        `Risco IA: ${s.score}/100 (${s.nivel})`
-      ].join("\n");
+        `Risco IA (Web): ${s.score}/100 (${s.nivel})`,
+        `Alertas: ${s.alertas.join(" | ")}`,
+        `Recomendações: ${s.recs.join(" | ")}`
+      ].filter(Boolean).join("\n");
     }
     function openStrategicModal() { document.getElementById("modal-resumo").value = montarTextoRelatorio(); document.getElementById("strategic-modal").classList.add("open"); }
     function closeStrategicModal() { document.getElementById("strategic-modal").classList.remove("open"); }
@@ -1257,7 +1452,7 @@
     document.getElementById("strategic-modal").addEventListener("click", (e) => { if (e.target.id === "strategic-modal") closeStrategicModal(); });
     document.getElementById("btn-send-email").addEventListener("click", () => {
       const to = document.getElementById("modal-email").value.trim() || "juliomello_comex@yahoo.com.br";
-      window.open(`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent("Grupo MKO — Relatório Estratégico")}&body=${encodeURIComponent(document.getElementById("modal-resumo").value)}`, "_blank", "noopener,noreferrer");
+      window.open(`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(`Grupo MKO — Relatório Estratégico ${lastRouteSnapshot?.codigo || ""}`.trim())}&body=${encodeURIComponent(document.getElementById("modal-resumo").value)}`, "_blank", "noopener,noreferrer");
     });
     document.getElementById("btn-send-whatsapp").addEventListener("click", () => {
       const phone = document.getElementById("modal-whatsapp").value.replace(/\D/g, "");
@@ -1340,35 +1535,532 @@
       wrap.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => { if (!confirm(`Excluir ${b.dataset.del}?`)) return; const { error: e2 } = await sb.from(meta.table).delete().eq(meta.pk, b.dataset.del); if (e2) return setCrudStatus("err", e2.message); carregarTabelaManual(matrixKey); }));
     }
 
-    // ===== CONSULTA DE ROTA =====
+    // ===== CONSULTA DE ROTA (COMPLETA: MAPA + 3D MKO + WAZE + ALTERNATIVAS + ANÁLISE CRÍTICA IA) =====
     function renderConsultaRotaView() {
       const area = document.getElementById("content-area");
-      area.innerHTML = `<div class="matrix-panel"><div class="rt-header"><h2>Consulta de Rota &amp; Análise Crítica</h2><small>Cruza <code>mko_rotas</code>, <code>mko_alunos</code>, <code>mko_veiculos</code> e <code>mko_combustivel</code>.</small></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center;"><input id="rota-codigo-input" type="text" placeholder="Ex.: RT-001" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;min-width:220px;font-size:14px;" /><button class="btn btn-download" id="btn-buscar-rota" type="button">Buscar Rota</button><button class="btn btn-upload" id="btn-copiar-resumo" type="button" disabled>Copiar Resumo Crítico</button></div><div id="rota-status" class="rt-status"></div><div class="kpi-grid"><div class="kpi-card" style="--kpi-color:#2563eb;"><div class="kpi-label">Passageiros</div><div class="kpi-val" id="kpi-pax">—</div><div class="kpi-sub" id="kpi-ocup">Ocupação: —</div></div><div class="kpi-card" style="--kpi-color:#0f172a;"><div class="kpi-label">Veículos Frota</div><div class="kpi-val" id="kpi-veic">—</div><div class="kpi-sub" id="kpi-van-ref">Ref.: —</div></div><div class="kpi-card" style="--kpi-color:#0284c7;"><div class="kpi-label">Diesel Est.</div><div class="kpi-val" id="kpi-diesel">—</div><div class="kpi-sub" id="kpi-km">KM: —</div></div><div class="kpi-card" style="--kpi-color:#16a34a;"><div class="kpi-label">Custo Diesel</div><div class="kpi-val" id="kpi-custo-diesel">—</div><div class="kpi-sub" id="kpi-preco-l">R$/L: —</div></div><div class="kpi-card" style="--kpi-color:#d97706;"><div class="kpi-label">ETA Total</div><div class="kpi-val" id="kpi-eta">—</div><div class="kpi-sub" id="kpi-ceps">CEPs únicos: —</div></div><div class="kpi-card" style="--kpi-color:#dc2626;"><div class="kpi-label">Risco IA</div><div class="kpi-val" id="kpi-risco">—</div><div class="kpi-sub" id="kpi-risco-nivel">Aguardando</div></div></div><div id="rota-detalhes" class="card"><h3>Dados da Rota</h3><p>Informe um código de rota para carregar passageiros e estimativas.</p></div><div class="card" style="margin-top:18px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">Resumo Geral por Rota</h3><button class="btn btn-download" id="btn-atualizar-resumo" type="button">Atualizar Resumo</button></div><div id="resumo-rotas-table" class="table-wrap">Carregando...</div></div></div>`;
+      area.innerHTML = `
+        <div class="matrix-panel">
+          <div class="rt-header">
+            <h2>Consulta de Rota &amp; Análise Crítica</h2>
+            <small>Cruza <code>mko_rotas</code>, <code>mko_alunos</code>, <code>mko_veiculos</code> e <code>mko_combustivel</code> com OSRM, Waze e simulação 3D MKO.</small>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center;">
+            <input id="rota-codigo-input" type="text" placeholder="Ex.: RT-001" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;min-width:220px;font-size:14px;" />
+            <button class="btn btn-download" id="btn-buscar-rota" type="button">Buscar Rota</button>
+            <button class="btn btn-upload" id="btn-copiar-resumo" type="button" disabled>Copiar Resumo Crítico</button>
+          </div>
+          <div id="rota-status" class="rt-status"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card" style="--kpi-color:#2563eb;"><div class="kpi-label">Passageiros</div><div class="kpi-val" id="kpi-pax">—</div><div class="kpi-sub" id="kpi-ocup">Ocupação: —</div></div>
+            <div class="kpi-card" style="--kpi-color:#0f172a;"><div class="kpi-label">Veículos Frota</div><div class="kpi-val" id="kpi-veic">—</div><div class="kpi-sub" id="kpi-van-ref">Ref.: —</div></div>
+            <div class="kpi-card" style="--kpi-color:#0284c7;"><div class="kpi-label">Diesel Est.</div><div class="kpi-val" id="kpi-diesel">—</div><div class="kpi-sub" id="kpi-km">KM: —</div></div>
+            <div class="kpi-card" style="--kpi-color:#16a34a;"><div class="kpi-label">Custo Diesel</div><div class="kpi-val" id="kpi-custo-diesel">—</div><div class="kpi-sub" id="kpi-preco-l">R$/L: —</div></div>
+            <div class="kpi-card" style="--kpi-color:#d97706;"><div class="kpi-label">ETA Total</div><div class="kpi-val" id="kpi-eta">—</div><div class="kpi-sub" id="kpi-ceps">CEPs únicos: —</div></div>
+            <div class="kpi-card" style="--kpi-color:#dc2626;"><div class="kpi-label">Risco IA</div><div class="kpi-val" id="kpi-risco">—</div><div class="kpi-sub" id="kpi-risco-nivel">Aguardando</div></div>
+          </div>
+
+          <div id="rota-detalhes" class="card"><h3>Dados da Rota</h3><p>Informe um código de rota ou clique em uma linha do resumo abaixo para carregar o mapa e a análise crítica.</p></div>
+
+          <div class="map-grid">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <h3 style="margin:0;">Mapa da Rota (OSRM • 1º → Último Embarque)</h3>
+                <span id="mapa-status-tag" class="tag" style="margin:0;">Aguardando rota</span>
+              </div>
+              <div id="mapa-rota" class="map-box"></div>
+              <div class="waze-ext-bar" id="waze-ext-bar">
+                <span><strong>Waze 1º → Último:</strong> busque uma rota para gerar o trajeto externo.</span>
+              </div>
+              <div id="eta-strip" class="eta-strip"></div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                <h3 id="anim-card-title" style="margin:0;">Simulação 3D MKO</h3>
+                <div class="mode-switch">
+                  <button type="button" class="mode-btn active" id="btn-mode-3d">3D MKO</button>
+                  <button type="button" class="mode-btn" id="btn-mode-waze">Waze Live Map</button>
+                </div>
+              </div>
+              <div id="anim-controls" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                <button type="button" class="btn btn-download" id="btn-anim-toggle" style="padding:6px 10px;font-size:12px;">Pausar</button>
+                <button type="button" class="btn btn-upload" id="btn-anim-speed" style="padding:6px 10px;font-size:12px;">Vel: 1x</button>
+                <button type="button" class="btn btn-import" id="btn-anim-restart" style="padding:6px 10px;font-size:12px;">Reiniciar</button>
+              </div>
+              <div id="rota-anim-box" class="map-box" style="flex:1;min-height:320px;">
+                <div class="route-anim-wrap">
+                  <canvas id="rota-3d-canvas"></canvas>
+                  <div class="route-hud-top">
+                    <span class="route-hud-pill" id="hud-route-badge">MKO 3D • Aguardando</span>
+                    <span class="route-hud-pill" id="hud-speed-badge">60 km/h</span>
+                  </div>
+                  <div class="route-hud-bottom">
+                    <div id="hud-stop-text">Selecione uma rota para iniciar a simulação 3D.</div>
+                    <div class="route-progress-track"><div class="route-progress-fill" id="hud-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="ai-risk-panel" class="ai-panel" style="display:none;">
+            <div class="ai-top">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="ai-pulse" id="ai-pulse-dot"></span>
+                <div>
+                  <h3 style="margin:0;font-size:17px;color:#fff;">Análise Crítica IA &amp; Risco Web</h3>
+                  <small id="ai-subtitle" style="color:#93c5fd;font-size:12px;">Diagnóstico em tempo real de ocupação, alternativas OSRM e contexto viário.</small>
+                </div>
+              </div>
+              <div class="ai-score-card">
+                <div class="ai-ring" id="ai-ring"><div class="ai-ring-inner"><span class="ai-score-num" id="ai-score-num">0</span><span class="ai-score-sub">Risco</span></div></div>
+                <div>
+                  <div id="ai-nivel-badge" class="badge badge-same">Aguardando</div>
+                  <div id="ai-confianca" style="font-size:11px;color:#94a3b8;margin-top:4px;">Confiança: —</div>
+                </div>
+              </div>
+            </div>
+            <div class="ai-meter"><div class="ai-meter-fill" id="ai-meter-fill"></div></div>
+            <div class="alt-grid" id="osrm-alternatives-grid"></div>
+            <div class="intel-grid" id="web-intel-grid"></div>
+            <div class="intel-links" id="web-intel-links"></div>
+            <div class="ai-columns">
+              <div class="ai-section"><h4 class="ai-section-title">Alertas Críticos</h4><div class="ai-list" id="ai-alertas-list"></div></div>
+              <div class="ai-section"><h4 class="ai-section-title">Recomendações Operacionais</h4><div class="ai-list" id="ai-recs-list"></div></div>
+            </div>
+          </div>
+
+          <div id="rota-alunos-table" class="card" style="margin-top:18px;"><h3>Passageiros da Rota</h3><p>Nenhuma rota consultada.</p></div>
+
+          <div class="card" style="margin-top:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3 style="margin:0;">Resumo Geral por Rota</h3>
+              <button class="btn btn-download" id="btn-atualizar-resumo" type="button">Atualizar Resumo</button>
+            </div>
+            <div id="resumo-rotas-table" class="table-wrap">Carregando...</div>
+          </div>
+        </div>
+      `;
+
       document.getElementById("btn-buscar-rota").addEventListener("click", carregarRotaCompleta);
       document.getElementById("btn-atualizar-resumo").addEventListener("click", carregarResumoGeralRotas);
-      document.getElementById("btn-copiar-resumo").addEventListener("click", () => { if (lastRouteSnapshot) navigator.clipboard?.writeText(montarTextoRelatorio()); });
+      document.getElementById("btn-copiar-resumo").addEventListener("click", () => {
+        if (lastRouteSnapshot) {
+          navigator.clipboard?.writeText(montarTextoRelatorio());
+          setRotaStatus("ok", "Resumo crítico copiado.");
+        }
+      });
+      document.getElementById("btn-mode-3d").addEventListener("click", () => setAnimationViewMode("3d"));
+      document.getElementById("btn-mode-waze").addEventListener("click", () => setAnimationViewMode("waze"));
+      document.getElementById("btn-anim-toggle").addEventListener("click", () => {
+        routeAnimState.playing = !routeAnimState.playing;
+        document.getElementById("btn-anim-toggle").textContent = routeAnimState.playing ? "Pausar" : "Retomar";
+      });
+      document.getElementById("btn-anim-speed").addEventListener("click", () => {
+        routeAnimState.speed = routeAnimState.speed === 1 ? 2 : (routeAnimState.speed === 2 ? 4 : 1);
+        document.getElementById("btn-anim-speed").textContent = `Vel: ${routeAnimState.speed}x`;
+        document.getElementById("hud-speed-badge").textContent = `${60 * routeAnimState.speed} km/h`;
+      });
+      document.getElementById("btn-anim-restart").addEventListener("click", () => {
+        routeAnimState.dist = 0;
+        routeAnimState.playing = true;
+        document.getElementById("btn-anim-toggle").textContent = "Pausar";
+      });
+
+      initLeafletMap();
       carregarResumoGeralRotas();
     }
+
     function setRotaStatus(type, msg) { const el = document.getElementById("rota-status"); if (el) { el.className = "rt-status " + type; el.textContent = msg; } }
+
+    function initLeafletMap() {
+      destroyMap();
+      const el = document.getElementById("mapa-rota");
+      if (!el || !window.L) return;
+      mapInstance = L.map(el, { zoomControl: true }).setView([-23.5317, -47.1353], 11);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(mapInstance);
+      mapLayers = L.layerGroup().addTo(mapInstance);
+      setTimeout(() => mapInstance?.invalidateSize(), 120);
+    }
+
+    function setAnimationViewMode(mode) {
+      routeAnimState.viewMode = mode;
+      const b3d = document.getElementById("btn-mode-3d");
+      const bwz = document.getElementById("btn-mode-waze");
+      const ctrls = document.getElementById("anim-controls");
+      const box = document.getElementById("rota-anim-box");
+      if (b3d) b3d.classList.toggle("active", mode === "3d");
+      if (bwz) bwz.classList.toggle("active", mode === "waze");
+      if (ctrls) ctrls.style.display = mode === "3d" ? "flex" : "none";
+      if (!box) return;
+
+      if (mode === "waze") {
+        const embedUrl = routeAnimState.wazeEndpoints.embedUrl;
+        box.innerHTML = embedUrl
+          ? `<iframe src="${esc(embedUrl)}" style="width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe>`
+          : `<div style="height:100%;display:flex;align-items:center;justify-content:center;padding:20px;color:#e2e8f0;text-align:center;font-size:13px;">Busque uma rota com CEPs geocodificados para carregar o Waze Live Map.</div>`;
+      } else {
+        box.innerHTML = `
+          <div class="route-anim-wrap">
+            <canvas id="rota-3d-canvas"></canvas>
+            <div class="route-hud-top">
+              <span class="route-hud-pill" id="hud-route-badge">MKO 3D • ${esc(routeAnimState.routeCode || "Pronto")}</span>
+              <span class="route-hud-pill" id="hud-speed-badge">${60 * routeAnimState.speed} km/h</span>
+            </div>
+            <div class="route-hud-bottom">
+              <div id="hud-stop-text">Simulação 3D MKO ativa.</div>
+              <div class="route-progress-track"><div class="route-progress-fill" id="hud-progress-fill"></div></div>
+            </div>
+          </div>
+        `;
+        startRoute3DAnimation(routeAnimState.points, routeAnimState.routeCode, routeAnimState.sourceType, routeAnimState.totalMinutes);
+      }
+    }
+
+    async function geocodeCep(cepRaw) {
+      const cep = String(cepRaw || "").replace(/\D/g, "");
+      if (cep.length !== 8) return null;
+      if (cepGeoCache.has(cep)) return cepGeoCache.get(cep);
+      try {
+        const via = await fetch(`https://viacep.com.br/ws/${cep}/json/`).then(r => r.ok ? r.json() : null);
+        const query = via && !via.erro
+          ? `${via.logradouro || via.bairro || ""}, ${via.localidade || "São Paulo"}, SP, Brasil`
+          : `${cep}, Brasil`;
+        const nom = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`).then(r => r.ok ? r.json() : []);
+        if (nom?.[0]) {
+          const coord = { lat: Number(nom[0].lat), lng: Number(nom[0].lon), label: via?.bairro || via?.localidade || cep };
+          cepGeoCache.set(cep, coord);
+          return coord;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function fetchOsrmAlternatives(coords) {
+      if (!coords || coords.length < 2) return [];
+      const str = coords.map(c => `${c.lng},${c.lat}`).join(";");
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${str}?alternatives=true&overview=full&geometries=geojson`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json?.routes?.length) {
+          return json.routes.slice(0, 3).map((rt, idx) => ({
+            label: idx === 0 ? "Principal (OSRM)" : `Alternativa ${idx}`,
+            distanceKm: (rt.distance || 0) / 1000,
+            durationMin: Math.round((rt.duration || 0) / 60),
+            coords: (rt.geometry?.coordinates || []).map(([lng, lat]) => ({ lat, lng }))
+          }));
+        }
+      } catch (_) {}
+      return [];
+    }
+
+    function buildPathSamples(pts) {
+      if (!pts || pts.length < 2) return { samples: [], totalLen: 0 };
+      const samples = [];
+      let total = 0;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        const segLen = Math.hypot(b.lng - a.lng, b.lat - a.lat) || 0.0001;
+        const steps = Math.max(8, Math.min(80, Math.round(segLen * 1800)));
+        for (let s = 0; s < steps; s++) {
+          const t = s / steps;
+          samples.push({ lat: a.lat + (b.lat - a.lat) * t, lng: a.lng + (b.lng - a.lng) * t, dist: total + segLen * t });
+        }
+        total += segLen;
+      }
+      samples.push({ lat: pts[pts.length - 1].lat, lng: pts[pts.length - 1].lng, dist: total });
+      return { samples, totalLen: total };
+    }
+
+    function startRoute3DAnimation(points, routeCode, sourceType, totalMinutes) {
+      if (routeAnimState.rafId) { cancelAnimationFrame(routeAnimState.rafId); routeAnimState.rafId = null; }
+      const fallbackPts = [
+        { lat: -23.5317, lng: -47.1353, label: "São Roque" },
+        { lat: -23.5419, lng: -47.0398, label: "Mairinque" },
+        { lat: -23.5015, lng: -47.4526, label: "Sorocaba" }
+      ];
+      const pts = (points && points.length >= 2) ? points : fallbackPts;
+      const { samples, totalLen } = buildPathSamples(pts);
+      routeAnimState.points = pts;
+      routeAnimState.pathSamples = samples;
+      routeAnimState.totalLen = totalLen || 1;
+      routeAnimState.routeCode = routeCode;
+      routeAnimState.sourceType = sourceType;
+      routeAnimState.totalMinutes = totalMinutes || 45;
+      routeAnimState.lastTs = performance.now();
+
+      const canvas = document.getElementById("rota-3d-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const frame = (ts) => {
+        const dt = Math.min(0.08, (ts - routeAnimState.lastTs) / 1000);
+        routeAnimState.lastTs = ts;
+        if (routeAnimState.playing) {
+          routeAnimState.dist = (routeAnimState.dist + dt * routeAnimState.speed * (routeAnimState.totalLen / 18)) % routeAnimState.totalLen;
+          routeAnimState.wheelPhase += dt * 10 * routeAnimState.speed;
+        }
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.clientWidth || 380, h = canvas.clientHeight || 320;
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        // Fundo 3D grade
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, "#070d19"); grad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+
+        const lats = pts.map(p => p.lat), lngs = pts.map(p => p.lng);
+        const minLat = Math.min(...lats), maxLat = Math.max(...lats), minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+        const pad = 42;
+        const proj = (p) => {
+          const x = pad + ((p.lng - minLng) / Math.max(0.002, maxLng - minLng)) * (w - pad * 2);
+          const y = h - pad - ((p.lat - minLat) / Math.max(0.002, maxLat - minLat)) * (h - pad * 2);
+          return { x, y };
+        };
+
+        // Traçado 3D
+        ctx.beginPath();
+        samples.forEach((s, i) => { const q = proj(s); if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); });
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4; ctx.stroke();
+
+        // Paradas
+        pts.forEach((p, i) => {
+          const q = proj(p);
+          ctx.beginPath(); ctx.arc(q.x, q.y, 6, 0, Math.PI * 2);
+          ctx.fillStyle = i === 0 ? "#22c55e" : (i === pts.length - 1 ? "#ef4444" : "#f8fafc");
+          ctx.fill();
+        });
+
+        // Posição do veículo
+        const cur = samples.find(s => s.dist >= routeAnimState.dist) || samples[samples.length - 1];
+        const pos = proj(cur);
+        ctx.beginPath(); ctx.arc(pos.x, pos.y, 10 + Math.sin(routeAnimState.wheelPhase) * 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(34,197,94,0.28)"; ctx.fill();
+        ctx.beginPath(); ctx.arc(pos.x, pos.y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#22c55e"; ctx.fill();
+
+        const pct = Math.round((routeAnimState.dist / routeAnimState.totalLen) * 100);
+        const fillEl = document.getElementById("hud-progress-fill");
+        const stopEl = document.getElementById("hud-stop-text");
+        const badgeEl = document.getElementById("hud-route-badge");
+        if (fillEl) fillEl.style.width = `${pct}%`;
+        if (stopEl) stopEl.textContent = `${routeCode} • Progresso: ${pct}% • ETA ~${Math.max(1, Math.round(routeAnimState.totalMinutes * (1 - pct / 100)))} min`;
+        if (badgeEl) badgeEl.textContent = `MKO 3D • ${sourceType}`;
+
+        ctx.restore();
+        routeAnimState.rafId = requestAnimationFrame(frame);
+      };
+      routeAnimState.rafId = requestAnimationFrame(frame);
+    }
+
+    function animateAiRiskPanel(score, nivel, alertas, recs, pax, km, ocup, altCount, firstCep, lastCep, wazeUrl) {
+      const panel = document.getElementById("ai-risk-panel");
+      if (!panel) return;
+      panel.style.display = "block";
+      panel.classList.remove("scanning");
+      void panel.offsetWidth;
+      panel.classList.add("scanning");
+
+      const color = score >= 65 ? "#ef4444" : (score >= 35 ? "#f59e0b" : "#22c55e");
+      const ring = document.getElementById("ai-ring");
+      const meter = document.getElementById("ai-meter-fill");
+      const numEl = document.getElementById("ai-score-num");
+      const badge = document.getElementById("ai-nivel-badge");
+      if (ring) { ring.style.setProperty("--pct", score); ring.style.setProperty("--ring-color", color); }
+      if (meter) { meter.style.width = `${score}%`; meter.style.background = color; }
+      if (badge) { badge.textContent = nivel; badge.className = `badge ${score >= 65 ? "badge-err" : (score >= 35 ? "badge-upd" : "badge-new")}`; }
+      document.getElementById("ai-confianca").textContent = `Confiança: ${altCount ? "OSRM + Base" : "Base Estimada"}`;
+
+      if (aiScoreRaf) cancelAnimationFrame(aiScoreRaf);
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / 550);
+        if (numEl) numEl.textContent = String(Math.round(score * p));
+        if (p < 1) aiScoreRaf = requestAnimationFrame(step);
+      };
+      aiScoreRaf = requestAnimationFrame(step);
+
+      document.getElementById("web-intel-grid").innerHTML = [
+        { t: "Ocupação", s: ocup < 50 ? "CRÍTICO" : "OK", v: `${ocup}% (${pax} pax)`, d: "Comparado à capacidade de referência.", c: ocup < 50 ? "#ef4444" : "#22c55e" },
+        { t: "Extensão", s: km > 90 ? "LONGA" : "PADRÃO", v: `${km || "—"} km`, d: "Impacta diesel, pedágios e tempo de viagem.", c: "#38bdf8" },
+        { t: "Alternativas OSRM", s: altCount > 1 ? "DISPONÍVEL" : "BASE", v: `${altCount || 1} rota(s)`, d: "Clique nos cartões acima para comparar.", c: "#f59e0b" }
+      ].map((x, i) => `<div class="intel-card" style="--ic:${x.c};--d:${i * 70}ms;"><div class="intel-head"><span class="intel-title">${x.t}</span><span class="intel-status" style="background:rgba(255,255,255,0.12);color:#fff;">${x.s}</span></div><div class="intel-val">${x.v}</div><div class="intel-detail">${x.d}</div></div>`).join("");
+
+      const links = [];
+      if (wazeUrl) links.push(`<a class="intel-link-btn" href="${esc(wazeUrl)}" target="_blank" rel="noopener noreferrer">Abrir Waze (1º→Último)</a>`);
+      if (firstCep) links.push(`<a class="intel-link-btn" href="${esc(buildGoogleMapsUrl(firstCep))}" target="_blank" rel="noopener noreferrer">Maps 1º Embarque</a>`);
+      if (lastCep) links.push(`<a class="intel-link-btn" href="${esc(buildGoogleMapsUrl(lastCep))}" target="_blank" rel="noopener noreferrer">Maps Último Embarque</a>`);
+      document.getElementById("web-intel-links").innerHTML = links.join("");
+
+      document.getElementById("ai-alertas-list").innerHTML = alertas.map((a, i) => `<div class="ai-item" style="--accent:#ef4444;--d:${i * 60}ms;"><span class="ai-chip chip-alto">Alerta</span>${esc(a)}</div>`).join("");
+      document.getElementById("ai-recs-list").innerHTML = recs.map((r, i) => `<div class="ai-item" style="--accent:#38bdf8;--d:${i * 60}ms;"><span class="ai-chip chip-rec">Ação</span>${esc(r)}</div>`).join("");
+    }
+
     async function carregarResumoGeralRotas() {
       const wrap = document.getElementById("resumo-rotas-table"); if (!wrap) return;
-      const [{ data: rotas }, { data: alunos }, { data: veiculos }] = await Promise.all([sb.from("mko_rotas").select("*").order("codigo_rota", { ascending: true }), sb.from("mko_alunos").select("*"), sb.from("mko_veiculos").select("*")]);
+      const [{ data: rotas }, { data: alunos }, { data: veiculos }] = await Promise.all([
+        sb.from("mko_rotas").select("*").order("codigo_rota", { ascending: true }),
+        sb.from("mko_alunos").select("*"),
+        sb.from("mko_veiculos").select("*")
+      ]);
       const van = (veiculos || []).find(v => Number(v.consumo_km_l) > 0) || { capacidade: 15, consumo_km_l: 8.8 };
-      const rows = (rotas || []).map(r => { const pax = (alunos || []).filter(a => a.codigo_rota === r.codigo_rota).length, km = Number(r.km_ida_volta || 0), ocup = Math.round((pax / Math.max(1, Number(van.capacidade || 15))) * 100); return { cod: r.codigo_rota, nome: r.nome_rota || "—", pax, ocup, km }; });
-      wrap.innerHTML = `<table><thead><tr><th>Rota</th><th>Nome</th><th>Pax</th><th>Ocup.</th><th>KM</th></tr></thead><tbody>${rows.map(x => `<tr class="row-clickable" data-cod="${esc(x.cod)}"><td><strong>${esc(x.cod)}</strong></td><td>${esc(x.nome)}</td><td>${x.pax}</td><td>${x.ocup}%</td><td>${x.km || "—"}</td></tr>`).join("")}</tbody></table>`;
-      wrap.querySelectorAll("tr[data-cod]").forEach(tr => tr.addEventListener("click", () => { document.getElementById("rota-codigo-input").value = tr.dataset.cod; carregarRotaCompleta(); }));
+      const rows = (rotas || []).map(r => {
+        const pax = (alunos || []).filter(a => a.codigo_rota === r.codigo_rota).length;
+        const km = Number(r.km_ida_volta || 0);
+        const ocup = Math.round((pax / Math.max(1, Number(van.capacidade || 15))) * 100);
+        return { cod: r.codigo_rota, nome: r.nome_rota || "—", pax, ocup, km };
+      });
+      wrap.innerHTML = `<table><thead><tr><th>Rota</th><th>Nome</th><th>Pax</th><th>Ocup.</th><th>KM</th></tr></thead><tbody>${
+        rows.map(x => `<tr class="row-clickable" data-cod="${esc(x.cod)}"><td><strong>${esc(x.cod)}</strong></td><td>${esc(x.nome)}</td><td>${x.pax}</td><td>${x.ocup}%</td><td>${x.km || "—"}</td></tr>`).join("")
+      }</tbody></table>`;
+      wrap.querySelectorAll("tr[data-cod]").forEach(tr => tr.addEventListener("click", () => {
+        document.getElementById("rota-codigo-input").value = tr.dataset.cod;
+        carregarRotaCompleta();
+      }));
     }
+
     async function carregarRotaCompleta() {
-      const codigo = document.getElementById("rota-codigo-input").value.trim(); if (!codigo) return;
-      const [{ data: rota }, { data: alunos }, { data: veiculos }, { data: combustivel }] = await Promise.all([sb.from("mko_rotas").select("*").eq("codigo_rota", codigo).maybeSingle(), sb.from("mko_alunos").select("*").eq("codigo_rota", codigo), sb.from("mko_veiculos").select("*"), sb.from("mko_combustivel").select("valor_litro").order("data", { ascending: false }).limit(5)]);
-      const lista = alunos || [], km = Number(rota?.km_ida_volta || 0), van = (veiculos || []).find(v => Number(v.consumo_km_l) > 0) || { capacidade: 15, consumo_km_l: 8.8 };
-      const litros = km > 0 ? km / Number(van.consumo_km_l || 8.8) : 0, preco = Number((combustivel || []).find(c => Number(c.valor_litro) > 0)?.valor_litro || DEFAULT_DIESEL_PRICE);
-      document.getElementById("kpi-pax").textContent = String(lista.length); document.getElementById("kpi-diesel").textContent = litros ? `${litros.toFixed(1)} L` : "—";
+      const codigo = document.getElementById("rota-codigo-input").value.trim();
+      if (!codigo) return setRotaStatus("err", "Informe um código de rota.");
+      setRotaStatus("info", `Consultando rota ${codigo}...`);
+
+      const [{ data: rota }, { data: alunos }, { data: veiculos }, { data: combustivel }] = await Promise.all([
+        sb.from("mko_rotas").select("*").eq("codigo_rota", codigo).maybeSingle(),
+        sb.from("mko_alunos").select("*").eq("codigo_rota", codigo),
+        sb.from("mko_veiculos").select("*"),
+        sb.from("mko_combustivel").select("valor_litro").order("data", { ascending: false }).limit(5)
+      ]);
+
+      const lista = alunos || [];
+      const km = Number(rota?.km_ida_volta || 0);
+      const van = (veiculos || []).find(v => Number(v.consumo_km_l) > 0) || { capacidade: 15, consumo_km_l: 8.8 };
+      const capRef = Math.max(1, Number(van.capacidade || 15));
+      const ocup = Math.round((lista.length / capRef) * 100);
+      const litros = km > 0 ? km / Number(van.consumo_km_l || 8.8) : 0;
+      const preco = Number((combustivel || []).find(c => Number(c.valor_litro) > 0)?.valor_litro || DEFAULT_DIESEL_PRICE);
+      const cepsUnicos = [...new Set(lista.map(a => String(a.cep || "").trim()).filter(Boolean))];
+
+      document.getElementById("kpi-pax").textContent = String(lista.length);
+      document.getElementById("kpi-ocup").textContent = `Ocupação: ${ocup}%`;
+      document.getElementById("kpi-veic").textContent = String((veiculos || []).length);
+      document.getElementById("kpi-van-ref").textContent = `Ref.: ${capRef} lug.`;
+      document.getElementById("kpi-diesel").textContent = litros ? `${litros.toFixed(1)} L` : "—";
+      document.getElementById("kpi-km").textContent = km ? `${km} km` : "KM: —";
       document.getElementById("kpi-custo-diesel").textContent = litros ? `R$ ${(litros * preco).toFixed(0)}` : "—";
-      lastRouteSnapshot = { codigo, nome: rota?.nome_rota || codigo, status: rota?.status || "—", pax: lista.length, veicCount: (veiculos || []).length, score: 35, nivel: "MODERADO", alertas: ["Monitoramento ativo"], recs: ["Revisar ocupação"] };
+      document.getElementById("kpi-preco-l").textContent = `R$/L: ${preco.toFixed(2)}`;
+      document.getElementById("kpi-ceps").textContent = `CEPs únicos: ${cepsUnicos.length}`;
+
+      // Geocodifica CEPs únicos (limitado a 6 para não sobrecarregar Nominatim)
+      const coords = [];
+      for (const cep of cepsUnicos.slice(0, 6)) {
+        const g = await geocodeCep(cep);
+        if (g) coords.push({ ...g, cep });
+      }
+      if (coords.length < 2) {
+        const gOrig = await geocodeCep(rota?.origem_cep);
+        const gDest = await geocodeCep(rota?.destino_cep);
+        if (gOrig) coords.unshift({ ...gOrig, cep: rota.origem_cep });
+        if (gDest) coords.push({ ...gDest, cep: rota.destino_cep });
+      }
+
+      const alts = await fetchOsrmAlternatives(coords);
+      routeAnimState.alternatives = alts;
+      routeAnimState.selectedAltIdx = 0;
+      const altPrincipal = alts[0];
+      const totalMin = altPrincipal?.durationMin || Math.max(25, Math.round((km || 60) * 1.15));
+      document.getElementById("kpi-eta").textContent = `${totalMin} min`;
+
+      const firstStop = coords[0] || null;
+      const lastStop = coords[coords.length - 1] || null;
+      const wazeUrl = buildWazeNavigateUrl(lastStop, lastStop?.cep || rota?.destino_cep);
+      const wazeEmbed = buildWazeEmbedUrl(firstStop || lastStop);
+      routeAnimState.wazeEndpoints = {
+        firstCep: firstStop?.cep || rota?.origem_cep || "",
+        firstLabel: firstStop?.label || "1º Embarque",
+        firstCoord: firstStop,
+        lastCep: lastStop?.cep || rota?.destino_cep || "",
+        lastLabel: lastStop?.label || "Último Embarque",
+        lastCoord: lastStop,
+        url: wazeUrl,
+        embedUrl: wazeEmbed
+      };
+
+      document.getElementById("waze-ext-bar").innerHTML = `
+        <span><strong>1º Embarque:</strong> ${esc(firstStop?.label || "—")} (${esc(firstStop?.cep || "—")}) → <strong>Último:</strong> ${esc(lastStop?.label || "—")} (${esc(lastStop?.cep || "—")})</span>
+        ${wazeUrl ? `<a class="btn btn-waze" style="padding:5px 10px;font-size:11px;" href="${esc(wazeUrl)}" target="_blank" rel="noopener noreferrer">Abrir Waze</a>` : ""}
+      `;
+
+      // Desenha no Leaflet
+      if (mapInstance && mapLayers) {
+        mapLayers.clearLayers();
+        const lineCoords = altPrincipal?.coords?.length ? altPrincipal.coords : coords;
+        if (lineCoords.length >= 2) {
+          const poly = L.polyline(lineCoords.map(c => [c.lat, c.lng]), { color: "#2563eb", weight: 5, opacity: 0.9 }).addTo(mapLayers);
+          mapInstance.fitBounds(poly.getBounds(), { padding: [24, 24] });
+        }
+        coords.forEach((c, i) => {
+          L.circleMarker([c.lat, c.lng], { radius: 7, color: "#fff", weight: 2, fillColor: i === 0 ? "#16a34a" : (i === coords.length - 1 ? "#dc2626" : "#2563eb"), fillOpacity: 1 })
+            .bindPopup(`<strong>${i === 0 ? "1º Embarque" : (i === coords.length - 1 ? "Último Embarque" : `Parada ${i + 1}`)}</strong><br>${esc(c.label)} (${esc(c.cep)})`)
+            .addTo(mapLayers);
+        });
+        document.getElementById("mapa-status-tag").textContent = altPrincipal ? "OSRM Ativo" : "Aproximado";
+      }
+
+      // Faixa ETA
+      document.getElementById("eta-strip").innerHTML = coords.map((c, i) => {
+        const min = Math.round((totalMin / Math.max(1, coords.length - 1)) * i);
+        return `<div class="eta-item ${i === 0 ? "active" : ""}"><div class="eta-time">+${min} min</div><div class="eta-name">${i === 0 ? "1º Embarque" : (i === coords.length - 1 ? "Destino" : `Parada ${i + 1}`)}</div><div class="eta-cep">${esc(c.cep || "")}</div></div>`;
+      }).join("");
+
+      // Alternativas OSRM
+      document.getElementById("osrm-alternatives-grid").innerHTML = (alts.length ? alts : [{ label: "Trajeto Base", distanceKm: km || 60, durationMin: totalMin }]).map((a, i) => `
+        <div class="alt-card ${i === 0 ? "active" : ""}">
+          <div class="alt-title">${esc(a.label)}</div>
+          <div class="alt-meta">${a.distanceKm.toFixed(1)} km • ~${a.durationMin} min</div>
+        </div>
+      `).join("");
+
+      // Score e Análise Crítica IA
+      let score = 20;
+      const alertas = [];
+      const recs = [];
+      if (ocup < 50) { score += 30; alertas.push(`Ocupação baixa (${ocup}%) eleva custo unitário.`); recs.push("Avaliar remanejamento de alunos ou troca de veículo."); }
+      if (km > 90) { score += 18; alertas.push(`Rota extensa (${km} km) com maior exposição a pedágios.`); recs.push("Conferir alternativa OSRM de menor pedágio."); }
+      if (!lista.length) { score += 20; alertas.push("Sem alunos ativos vinculados à rota."); recs.push("Revisar status ou pausar escala."); }
+      if (!alertas.length) alertas.push("Operação dentro dos parâmetros esperados.");
+      if (!recs.length) recs.push("Manter monitoramento de combustível e pontualidade.");
+      score = Math.min(95, score);
+      const nivel = score >= 65 ? "ALTO" : (score >= 35 ? "MODERADO" : "BAIXO");
+
+      document.getElementById("kpi-risco").textContent = `${score}/100`;
+      document.getElementById("kpi-risco-nivel").textContent = nivel;
+
+      animateAiRiskPanel(score, nivel, alertas, recs, lista.length, km, ocup, alts.length, firstStop?.cep, lastStop?.cep, wazeUrl);
+      startRoute3DAnimation(coords, codigo, altPrincipal ? "OSRM + 3D" : "3D Simulado", totalMin);
+
+      lastRouteSnapshot = { codigo, nome: rota?.nome_rota || codigo, status: rota?.status || "—", pax: lista.length, veicCount: (veiculos || []).length, score, nivel, alertas, recs };
       document.getElementById("btn-copiar-resumo").disabled = false;
-      document.getElementById("rota-detalhes").innerHTML = `<h3>Rota ${esc(codigo)} — ${esc(rota?.nome_rota || "")}</h3><p>Passageiros: ${lista.length} • KM: ${km || "—"} • Status: ${esc(rota?.status || "—")}</p>`;
-      setRotaStatus("ok", `Rota ${codigo} carregada.`);
+
+      document.getElementById("rota-detalhes").innerHTML = `
+        <h3>Rota ${esc(codigo)} — ${esc(rota?.nome_rota || "")}</h3>
+        <p>Origem CEP: <strong>${esc(rota?.origem_cep || "—")}</strong> • Destino CEP: <strong>${esc(rota?.destino_cep || "—")}</strong> • KM: <strong>${km || "—"}</strong> • Status: <strong>${esc(rota?.status || "—")}</strong></p>
+      `;
+
+      document.getElementById("rota-alunos-table").innerHTML = lista.length
+        ? `<h3>Passageiros da Rota (${lista.length})</h3><div class="table-wrap"><table><thead><tr><th>Matrícula</th><th>Nome</th><th>CEP</th><th>Instituição</th><th>Status</th></tr></thead><tbody>${
+            lista.map(a => `<tr><td>${esc(a.matricula)}</td><td>${esc(a.nome || "—")}</td><td>${esc(a.cep || "—")}</td><td>${esc(a.instituicao || "—")}</td><td>${esc(a.status || "—")}</td></tr>`).join("")
+          }</tbody></table></div>`
+        : `<h3>Passageiros da Rota</h3><p>Nenhum passageiro vinculado a <code>${esc(codigo)}</code>.</p>`;
+
+      setRotaStatus("ok", `Rota ${codigo} carregada com mapa, simulação 3D e análise crítica.`);
     }
 
     // ===== NAVEGAÇÃO & SESSÃO =====
