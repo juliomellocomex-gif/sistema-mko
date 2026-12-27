@@ -237,6 +237,8 @@
     }
     thead tr { background: #f8fafc; }
     th { font-size: 12px; color: #334155; font-weight: 700; }
+    tbody tr.row-clickable { cursor: pointer; }
+    tbody tr.row-clickable:hover { background: #eff6ff; }
 
     .badge {
       display: inline-block;
@@ -251,6 +253,41 @@
     .badge-same { background: #e2e8f0; color: #475569; }
     .badge-err { background: #fee2e2; color: #991b1b; }
     .table-wrap { overflow-x: auto; margin-top: 8px; }
+
+    /* Big Numbers KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--kpi-color, var(--blue));
+    }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+    .kpi-val { font-size: 24px; font-weight: 900; color: var(--text); margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .chart-canvas { width: 100%; height: 220px; display: block; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
 
     /* Animação 3D MKO */
     .route-anim-wrap {
@@ -333,117 +370,48 @@
       transform: translateX(-120%);
       pointer-events: none;
     }
-    .ai-panel.scanning::before {
-      animation: aiSweep 1.35s ease-out;
-    }
-    @keyframes aiSweep {
-      0% { transform: translateX(-120%); }
-      100% { transform: translateX(130%); }
-    }
-    .ai-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
+    .ai-panel.scanning::before { animation: aiSweep 1.35s ease-out; }
+    @keyframes aiSweep { 0% { transform: translateX(-120%); } 100% { transform: translateX(130%); } }
+    .ai-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
     .ai-score-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 14px;
-      padding: 10px 16px;
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 14px; padding: 10px 16px;
     }
     .ai-ring {
-      --pct: 0;
-      --ring-color: #22c55e;
-      width: 64px;
-      height: 64px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
+      --pct: 0; --ring-color: #22c55e;
+      width: 64px; height: 64px; border-radius: 999px; display: grid; place-items: center;
       background: conic-gradient(var(--ring-color) calc(var(--pct) * 1%), rgba(148, 163, 184, 0.2) 0);
       transition: background 0.35s ease;
     }
     .ai-ring-inner {
-      width: 50px;
-      height: 50px;
-      border-radius: 999px;
-      background: #0b1220;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.05;
+      width: 50px; height: 50px; border-radius: 999px; background: #0b1220;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05;
     }
     .ai-score-num { font-size: 17px; font-weight: 900; color: #fff; }
     .ai-score-sub { font-size: 9px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
-    .ai-meter {
-      height: 8px; border-radius: 999px;
-      background: rgba(255,255,255,0.14); overflow: hidden; margin: 14px 0 16px;
-    }
-    .ai-meter-fill {
-      height: 100%; width: 0%;
-      transition: width 0.65s cubic-bezier(.22,1,.36,1);
-    }
+    .ai-meter { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; margin: 14px 0 16px; }
+    .ai-meter-fill { height: 100%; width: 0%; transition: width 0.65s cubic-bezier(.22,1,.36,1); }
     .ai-pulse {
-      width: 10px; height: 10px; border-radius: 999px;
-      background: #22c55e;
-      box-shadow: 0 0 0 0 rgba(34,197,94,0.7);
-      animation: aiPulse 1.8s infinite;
-      flex-shrink: 0;
+      width: 10px; height: 10px; border-radius: 999px; background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34,197,94,0.7); animation: aiPulse 1.8s infinite; flex-shrink: 0;
     }
     @keyframes aiPulse {
       0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); }
       70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); }
       100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
     }
-    .ai-columns {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .ai-section {
-      background: rgba(15, 23, 42, 0.62);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .ai-section-title {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #93c5fd;
-      margin: 0 0 10px;
-    }
+    .ai-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .ai-section { background: rgba(15, 23, 42, 0.62); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 14px; padding: 14px; }
+    .ai-section-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #93c5fd; margin: 0 0 10px; }
     .ai-list { display: flex; flex-direction: column; gap: 8px; }
     .ai-item {
-      opacity: 0;
-      transform: translateY(8px);
-      animation: aiItemIn 0.4s cubic-bezier(.22,1,.36,1) forwards;
-      animation-delay: var(--d, 0ms);
-      background: rgba(2, 6, 23, 0.55);
-      border-left: 3px solid var(--accent, #38bdf8);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 12px;
-      line-height: 1.45;
+      opacity: 0; transform: translateY(8px); animation: aiItemIn 0.4s cubic-bezier(.22,1,.36,1) forwards;
+      animation-delay: var(--d, 0ms); background: rgba(2, 6, 23, 0.55); border-left: 3px solid var(--accent, #38bdf8);
+      border-radius: 8px; padding: 9px 11px; font-size: 12px; line-height: 1.45;
     }
-    @keyframes aiItemIn {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .ai-chip {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 7px;
-      border-radius: 999px;
-      margin-right: 6px;
-      text-transform: uppercase;
-    }
+    @keyframes aiItemIn { to { opacity: 1; transform: translateY(0); } }
+    .ai-chip { display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; margin-right: 6px; text-transform: uppercase; }
     .chip-alto { background: rgba(239,68,68,0.22); color: #fca5a5; }
     .chip-mod  { background: rgba(245,158,11,0.22); color: #fcd34d; }
     .chip-ok   { background: rgba(34,197,94,0.22); color: #86efac; }
@@ -498,9 +466,9 @@
     const SUPABASE_URL = "https://fswtjkuxyyfvoiduvbwi.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZzd3Rqa3V4eXlmdm9pZHV2YndpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODM1MDIsImV4cCI6MjExMzI1OTUwMn0.NW4_AdBgBt1LbGvGe1BO2aA2PFu_4_tYaIxv2nYiPz8";
     const GOOGLE_MAPS_BROWSER_KEY = "SUA_CHAVE_GOOGLE_MAPS_RESTRITA"; // opcional para Street View
+    const DEFAULT_DIESEL_PRICE = 6.19; // fallback R$/L quando não há lançamento recente
 
     window.MKO_AI_CONFIG = window.MKO_AI_CONFIG || { enabled: false, endpoint: "" };
-
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // ===== MATRIZES (6 TABELAS) =====
@@ -522,13 +490,13 @@
             desc: "Fretamento contínuo, corredores universitários e unit economics no Supabase.",
             cards: [
               { title: "Matrizes de Dados", text: "Baixe, edite no Excel, valide, importe em massa e inclua ou exclua linhas direto no painel.", tag: "Round-Trip + CRUD" },
-              { title: "Consulta de Rota", text: "Animação 3D MKO, ETA por embarque, Street View gratuito e IA de risco em tempo real.", tag: "Operação AI" },
+              { title: "Consulta de Rota", text: "Big numbers, gráficos críticos, resumo por rota, 3D MKO, ETA e IA de risco.", tag: "Operação AI" },
               { title: "Custos e Lucro Presumido", text: "Diesel, pedágios, comissão de motoristas, refeições e margem operacional.", tag: "Unit Economics" },
               { title: "CRM e Contratos", text: "Acompanhamento de clientes corporativos e contratos ativos de 2026.", tag: "Comercial" }
             ]
           },
           matrizes: { title: "Matrizes de Dados — MKO Transporte", desc: "Fluxo seguro em Excel e gestão manual de linhas." },
-          consulta_rota: { title: "Consulta de Rota e Fachadas — MKO Transporte", desc: "Animação 3D MKO, previsão de chegada por parada e painel animado de risco por IA." },
+          consulta_rota: { title: "Consulta de Rota e Análise Crítica — MKO Transporte", desc: "Big numbers, resumo geral por rota, gráficos operacionais, simulação 3D MKO e IA de risco." },
           custos: { title: "Custos e Lucro Presumido — MKO Transporte", desc: "Indicadores financeiros a partir de combustível, contratos e rotas." },
           crm: { title: "CRM e Contratos — MKO Transporte", desc: "Gestão comercial integrada às matrizes de contratos e clientes." }
         }
@@ -547,21 +515,12 @@
     let activeMatrixKey = "rotas";
     let pendingRows = [];
     let aiScoreRaf = null;
+    let lastRouteSnapshot = null;
 
     let routeAnimState = {
-      rafId: null,
-      playing: true,
-      speed: 1,
-      points: [],
-      pathSamples: [],
-      totalLen: 0,
-      dist: 0,
-      lastTs: 0,
-      wheelPhase: 0,
-      routeCode: "",
-      sourceType: "3D Simulado",
-      selectedStopIdx: 0,
-      totalMinutes: 45
+      rafId: null, playing: true, speed: 1, points: [], pathSamples: [],
+      totalLen: 0, dist: 0, lastTs: 0, wheelPhase: 0, routeCode: "",
+      sourceType: "3D Simulado", selectedStopIdx: 0, totalMinutes: 45
     };
 
     function esc(v) {
@@ -725,24 +684,36 @@
       }));
     }
 
-    // ===== CONSULTA DE ROTA + 3D MKO + ETA + PAINEL ANIMADO DE RISCO IA =====
+    // ===== CONSULTA DE ROTA + BIG NUMBERS + GRÁFICOS + RESUMO + 3D + IA =====
     function renderConsultaRotaView() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
         <div class="matrix-panel">
           <div class="rt-header">
-            <h2>Consulta por Código de Rota</h2>
-            <small>Animação 3D MKO, indicadores de embarque com ETA, Street View gratuito e painel animado de risco por IA.</small>
+            <h2>Consulta de Rota &amp; Análise Crítica</h2>
+            <small>Cruza <code>mko_rotas</code>, <code>mko_alunos</code>, <code>mko_veiculos</code> e <code>mko_combustivel</code> com KPIs, gráficos, 3D MKO e IA de risco.</small>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center;">
             <input id="rota-codigo-input" type="text" placeholder="Ex.: RT-004"
               style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;min-width:220px;font-size:14px;" />
             <button class="btn btn-download" id="btn-buscar-rota" type="button">Buscar Rota</button>
+            <button class="btn btn-upload" id="btn-copiar-resumo" type="button" disabled>Copiar Resumo Crítico</button>
           </div>
 
           <div id="rota-status" class="rt-status"></div>
 
+          <!-- BIG NUMBERS -->
+          <div class="kpi-grid" id="kpi-grid">
+            <div class="kpi-card" style="--kpi-color:#2563eb;"><div class="kpi-label">Passageiros</div><div class="kpi-val" id="kpi-pax">—</div><div class="kpi-sub" id="kpi-ocup">Ocupação: —</div></div>
+            <div class="kpi-card" style="--kpi-color:#0f172a;"><div class="kpi-label">Veículos Frota</div><div class="kpi-val" id="kpi-veic">—</div><div class="kpi-sub" id="kpi-van-ref">Ref.: —</div></div>
+            <div class="kpi-card" style="--kpi-color:#0284c7;"><div class="kpi-label">Diesel Est.</div><div class="kpi-val" id="kpi-diesel">—</div><div class="kpi-sub" id="kpi-km">KM: —</div></div>
+            <div class="kpi-card" style="--kpi-color:#16a34a;"><div class="kpi-label">Custo Diesel</div><div class="kpi-val" id="kpi-custo-diesel">—</div><div class="kpi-sub" id="kpi-pax-custo">R$/pax: —</div></div>
+            <div class="kpi-card" style="--kpi-color:#d97706;"><div class="kpi-label">ETA Total</div><div class="kpi-val" id="kpi-eta">—</div><div class="kpi-sub" id="kpi-ceps">CEPs únicos: —</div></div>
+            <div class="kpi-card" style="--kpi-color:#dc2626;"><div class="kpi-label">Risco IA</div><div class="kpi-val" id="kpi-risco">—</div><div class="kpi-sub" id="kpi-risco-nivel">Aguardando</div></div>
+          </div>
+
+          <!-- GRID PRINCIPAL: DETALHES + 3D MKO -->
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start;">
             <div id="rota-detalhes" class="card">
               <h3>Dados da Rota</h3>
@@ -761,6 +732,7 @@
             </div>
           </div>
 
+          <!-- ETA TIMELINE -->
           <div class="card" style="margin-top:18px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <h3 style="margin:0;">Indicadores de Embarque &amp; Tempo Estimado (ETA)</h3>
@@ -771,12 +743,29 @@
             </div>
           </div>
 
+          <!-- GRÁFICOS DE ANÁLISE CRÍTICA -->
+          <div class="charts-grid">
+            <div class="card">
+              <h3>Ocupação vs. Capacidade (Top Rotas)</h3>
+              <canvas id="chart-ocupacao" class="chart-canvas"></canvas>
+            </div>
+            <div class="card">
+              <h3>Concentração de Passageiros por CEP</h3>
+              <canvas id="chart-ceps" class="chart-canvas"></canvas>
+            </div>
+            <div class="card">
+              <h3>Unit Economics Estimado (Viagem)</h3>
+              <canvas id="chart-custos" class="chart-canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- PAINEL ANIMADO DE IA -->
           <div id="ai-risk-panel" class="ai-panel">
             <div class="ai-top">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span class="ai-pulse" id="ai-pulse-dot"></span>
                 <div>
-                  <div style="font-size:15px;font-weight:800;">MKO Risk AI — Telemetria e Risco em Tempo Real</div>
+                  <div style="font-size:15px;font-weight:800;">MKO Risk AI — Telemetria e Análise Crítica</div>
                   <div id="ai-subtitle" style="font-size:12px;color:#93c5fd;">Aguardando rota para calcular score, alertas e recomendações...</div>
                 </div>
               </div>
@@ -811,14 +800,179 @@
               </div>
             </div>
           </div>
+
+          <!-- RESUMO GERAL POR ROTA -->
+          <div class="card" style="margin-top:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <h3 style="margin:0;">Resumo Geral por Rota (Clique para Analisar)</h3>
+              <button class="btn btn-download" id="btn-atualizar-resumo" type="button">Atualizar Resumo</button>
+            </div>
+            <div id="resumo-rotas-table" class="table-wrap">Carregando resumo das rotas...</div>
+          </div>
         </div>
       `;
 
       document.getElementById("btn-buscar-rota").addEventListener("click", carregarRotaCompleta);
       document.getElementById("rota-codigo-input").addEventListener("keydown", (e) => { if (e.key === "Enter") carregarRotaCompleta(); });
+      document.getElementById("btn-atualizar-resumo").addEventListener("click", () => carregarResumoGeralRotas());
+      document.getElementById("btn-copiar-resumo").addEventListener("click", copiarResumoCritico);
+
+      carregarResumoGeralRotas();
     }
 
     function setRotaStatus(type, msg) { const el = document.getElementById("rota-status"); if (el) { el.className = "rt-status " + type; el.textContent = msg; } }
+
+    function copiarResumoCritico() {
+      if (!lastRouteSnapshot) return;
+      const s = lastRouteSnapshot;
+      const txt = [
+        `MKO Transporte — Análise Crítica ${s.codigo} (${s.nome})`,
+        `Passageiros: ${s.pax} (${s.ocupPct}% de ${s.cap} lugares) | Veículos: ${s.veicCount}`,
+        `KM: ${s.km} | Diesel est.: ${s.litros.toFixed(1)} L | Custo diesel: R$ ${s.custoDiesel.toFixed(2)} | R$/pax: R$ ${s.custoPax.toFixed(2)}`,
+        `ETA est.: ~${s.etaMin} min | Risco IA: ${s.score}/100 (${s.nivel})`,
+        `Alertas: ${s.alertas.join(" | ")}`,
+        `Recomendações: ${s.recs.join(" | ")}`
+      ].join("\n");
+      navigator.clipboard?.writeText(txt);
+      setRotaStatus("ok", "Resumo crítico copiado para a área de transferência.");
+    }
+
+    async function carregarResumoGeralRotas(preloaded = null) {
+      const wrap = document.getElementById("resumo-rotas-table");
+      if (!wrap) return;
+      try {
+        let rotas = preloaded?.rotas, alunos = preloaded?.alunos, veiculos = preloaded?.veiculos;
+        if (!rotas || !alunos || !veiculos) {
+          const [r1, r2, r3] = await Promise.all([
+            sb.from("mko_rotas").select("*").order("codigo_rota", { ascending: true }),
+            sb.from("mko_alunos").select("*"),
+            sb.from("mko_veiculos").select("*")
+          ]);
+          rotas = r1.data || []; alunos = r2.data || []; veiculos = r3.data || [];
+        }
+        const van = (veiculos || []).find(v => Number(v.consumo_km_l) > 0) || { capacidade: 15, consumo_km_l: 8.8 };
+        const cap = Number(van.capacidade || 15);
+        const consumo = Number(van.consumo_km_l || 8.8);
+
+        const rows = (rotas || []).map(r => {
+          const pax = (alunos || []).filter(a => a.codigo_rota === r.codigo_rota).length;
+          const km = Number(r.km_ida_volta || 0);
+          const litros = km > 0 ? km / consumo : 0;
+          const ocup = Math.round((pax / Math.max(1, cap)) * 100);
+          const diag = pax === 0 ? "OCIOSA" : (ocup > 95 ? "LOTADA" : (ocup >= 75 ? "ATENÇÃO" : "SAUDÁVEL"));
+          const cls = pax === 0 ? "badge-err" : (ocup > 95 ? "badge-err" : (ocup >= 75 ? "badge-upd" : "badge-new"));
+          return { cod: r.codigo_rota, nome: r.nome_rota || "—", pax, ocup, km, litros, diag, cls };
+        });
+
+        drawOcupacaoChart(rows);
+
+        if (!rows.length) { wrap.innerHTML = "<p style='color:#64748b'>Nenhuma rota cadastrada.</p>"; return; }
+        wrap.innerHTML = `<table><thead><tr><th>Rota</th><th>Nome</th><th>Pax</th><th>Ocup.</th><th>KM</th><th>Diesel</th><th>Diagnóstico</th></tr></thead><tbody>${
+          rows.map(x => `<tr class="row-clickable" data-cod="${esc(x.cod)}"><td><strong>${esc(x.cod)}</strong></td><td>${esc(x.nome)}</td><td>${x.pax}</td><td>${x.ocup}%</td><td>${x.km || "—"}</td><td>${x.litros ? x.litros.toFixed(1) + " L" : "—"}</td><td><span class="badge ${x.cls}">${x.diag}</span></td></tr>`).join("")
+        }</tbody></table>`;
+
+        wrap.querySelectorAll("tr[data-cod]").forEach(tr => {
+          tr.addEventListener("click", () => {
+            document.getElementById("rota-codigo-input").value = tr.dataset.cod;
+            carregarRotaCompleta();
+          });
+        });
+      } catch (e) {
+        wrap.innerHTML = `<p style="color:#dc2626">${esc(e.message)}</p>`;
+      }
+    }
+
+    function drawOcupacaoChart(rows) {
+      const c = document.getElementById("chart-ocupacao");
+      if (!c) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth || 320, h = c.clientHeight || 220;
+      c.width = w * dpr; c.height = h * dpr;
+      const ctx = c.getContext("2d"); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+
+      const top = rows.slice(0, 6);
+      if (!top.length) return;
+      const padL = 34, padB = 28, padT = 18, padR = 12;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxY = Math.max(100, ...top.map(r => r.ocup));
+
+      // Linha 80% alerta
+      const y80 = padT + plotH * (1 - 80 / maxY);
+      ctx.strokeStyle = "#f59e0b"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(padL, y80); ctx.lineTo(w - padR, y80); ctx.stroke(); ctx.setLineDash([]);
+
+      const bw = Math.min(42, (plotW / top.length) * 0.62);
+      top.forEach((r, i) => {
+        const x = padL + (i + 0.5) * (plotW / top.length) - bw / 2;
+        const bh = (r.ocup / maxY) * plotH;
+        const y = padT + plotH - bh;
+        ctx.fillStyle = r.ocup > 95 ? "#ef4444" : (r.ocup >= 75 ? "#f59e0b" : "#2563eb");
+        ctx.beginPath(); ctx.roundRect(x, y, bw, bh, [6, 6, 0, 0]); ctx.fill();
+        ctx.fillStyle = "#334155"; ctx.font = "600 10px Inter, sans-serif";
+        ctx.fillText(r.cod, x, h - 10);
+        ctx.fillText(`${r.ocup}%`, x, Math.max(12, y - 4));
+      });
+    }
+
+    function drawCepsChart(alunos) {
+      const c = document.getElementById("chart-ceps");
+      if (!c) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth || 320, h = c.clientHeight || 220;
+      c.width = w * dpr; c.height = h * dpr;
+      const ctx = c.getContext("2d"); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+
+      const map = new Map();
+      (alunos || []).forEach(a => {
+        const k = String(a.cep || "Sem CEP").trim();
+        map.set(k, (map.get(k) || 0) + 1);
+      });
+      const items = [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+      if (!items.length) return;
+      const maxV = Math.max(...items.map(x => x[1]));
+      const padL = 86, padR = 26, padT = 16;
+      const rowH = (h - padT - 12) / items.length;
+
+      items.forEach(([cep, cnt], i) => {
+        const y = padT + i * rowH;
+        const bw = ((w - padL - padR) * cnt) / Math.max(1, maxV);
+        ctx.fillStyle = "#0f172a"; ctx.font = "600 11px Inter, sans-serif";
+        ctx.fillText(cep, 10, y + rowH * 0.62);
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath(); ctx.roundRect(padL, y + 6, Math.max(8, bw), rowH - 12, 5); ctx.fill();
+        ctx.fillStyle = "#0f172a"; ctx.fillText(`${cnt}`, padL + bw + 6, y + rowH * 0.62);
+      });
+    }
+
+    function drawCustosChart(custoDiesel, pedagioEst, comissaoEst, refeicaoEst) {
+      const c = document.getElementById("chart-custos");
+      if (!c) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth || 320, h = c.clientHeight || 220;
+      c.width = w * dpr; c.height = h * dpr;
+      const ctx = c.getContext("2d"); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+
+      const parts = [
+        { label: "Diesel", val: custoDiesel, color: "#2563eb" },
+        { label: "Pedágio", val: pedagioEst, color: "#0ea5e9" },
+        { label: "Comissão", val: comissaoEst, color: "#16a34a" },
+        { label: "Refeição", val: refeicaoEst, color: "#f59e0b" }
+      ];
+      const total = Math.max(1, parts.reduce((acc, p) => acc + p.val, 0));
+      const cx = 86, cy = h / 2, r = 64;
+      let ang = -Math.PI / 2;
+
+      parts.forEach((p, i) => {
+        const slice = (p.val / total) * Math.PI * 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, ang, ang + slice); ctx.closePath();
+        ctx.fillStyle = p.color; ctx.fill();
+        ang += slice;
+
+        const ly = 36 + i * 38;
+        ctx.fillStyle = p.color; ctx.fillRect(168, ly - 8, 12, 12);
+        ctx.fillStyle = "#0f172a"; ctx.font = "600 11px Inter, sans-serif";
+        ctx.fillText(`${p.label}: R$ ${p.val.toFixed(0)}`, 186, ly + 2);
+      });
+    }
 
     async function fetchCepCoords(cep) {
       const digits = String(cep || "").replace(/\D/g, "");
@@ -914,7 +1068,7 @@
       };
     }
 
-    function renderEtaTimeline(stops, rota, listaAlunos) {
+    function renderEtaTimeline(stops, rota) {
       const wrap = document.getElementById("eta-timeline");
       if (!wrap) return;
       wrap.innerHTML = stops.map((s, idx) => `
@@ -930,35 +1084,20 @@
           const idx = Number(el.dataset.stopIdx);
           const stop = stops[idx];
           wrap.querySelectorAll(".eta-item").forEach(x => x.classList.toggle("active", Number(x.dataset.stopIdx) === idx));
-          if (routeAnimState.pathSamples.length) {
-            routeAnimState.dist = (idx / Math.max(1, stops.length - 1)) * routeAnimState.totalLen;
-          }
-          renderFachadaSomente(stop?.cep || rota?.origem_cep, stop?.label || routeAnimState.routeCode, {
-            stopIndex: idx,
-            openExternalOnClick: Boolean(stop?.cep)
-          });
+          if (routeAnimState.pathSamples.length) routeAnimState.dist = (idx / Math.max(1, stops.length - 1)) * routeAnimState.totalLen;
+          renderFachadaSomente(stop?.cep || rota?.origem_cep, stop?.label || routeAnimState.routeCode, { stopIndex: idx, openExternalOnClick: Boolean(stop?.cep) });
         });
       });
     }
 
     function animateRiskScore(targetScore, color) {
       if (aiScoreRaf) cancelAnimationFrame(aiScoreRaf);
-      const numEl = document.getElementById("ai-score-num");
-      const ringEl = document.getElementById("ai-ring");
-      const fillEl = document.getElementById("ai-meter-fill");
-      const start = performance.now();
-      const duration = 700;
-
+      const numEl = document.getElementById("ai-score-num"), ringEl = document.getElementById("ai-ring"), fillEl = document.getElementById("ai-meter-fill");
+      const start = performance.now(), duration = 700;
       if (ringEl) ringEl.style.setProperty("--ring-color", color);
-      if (fillEl) {
-        fillEl.style.width = `${targetScore}%`;
-        fillEl.style.background = `linear-gradient(90deg, #22c55e, ${color})`;
-      }
-
+      if (fillEl) { fillEl.style.width = `${targetScore}%`; fillEl.style.background = `linear-gradient(90deg, #22c55e, ${color})`; }
       const step = (now) => {
-        const p = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - p, 3);
-        const cur = Math.round(eased * targetScore);
+        const p = Math.min(1, (now - start) / duration), cur = Math.round((1 - Math.pow(1 - p, 3)) * targetScore);
         if (numEl) numEl.textContent = String(cur);
         if (ringEl) ringEl.style.setProperty("--pct", String(cur));
         if (p < 1) aiScoreRaf = requestAnimationFrame(step);
@@ -966,106 +1105,96 @@
       aiScoreRaf = requestAnimationFrame(step);
     }
 
-    async function avaliarRiscoIA(codigo, rota, listaAlunos, vanRef, totalMinutes, validCoordsCount) {
+    async function avaliarRiscoIA(codigo, rota, listaAlunos, vanRef, totalMinutes, validCoordsCount, ctxMetrics) {
       const panel = document.getElementById("ai-risk-panel");
-      if (panel) {
-        panel.classList.remove("scanning");
-        void panel.offsetWidth;
-        panel.classList.add("scanning");
-      }
+      if (panel) { panel.classList.remove("scanning"); void panel.offsetWidth; panel.classList.add("scanning"); }
 
       const totalPax = listaAlunos.length;
       const km = Number(rota?.km_ida_volta || 0);
-      const cap = vanRef?.capacidade ? Number(vanRef.capacidade) : 15;
-      const consumo = vanRef?.consumo_km_l ? Number(vanRef.consumo_km_l) : 8.8;
-      const litrosEst = km > 0 ? km / consumo : 0;
-      const ocupacaoPct = Math.round((totalPax / Math.max(1, cap)) * 100);
-      const uniqueCeps = new Set(listaAlunos.map(a => String(a.cep || "").replace(/\D/g, "")).filter(Boolean)).size;
+      const cap = ctxMetrics.cap;
+      const ocupacaoPct = ctxMetrics.ocupPct;
+      const uniqueCeps = ctxMetrics.uniqueCeps;
       const dispersaoRatio = totalPax > 0 ? uniqueCeps / totalPax : 0;
 
       let score = 14;
-      const alertas = [];
-      const recomendacoes = [];
+      const alertas = [], recomendacoes = [];
 
-      if (ocupacaoPct > 95) {
+      if (totalPax === 0) {
+        score += 24;
+        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Rota ${codigo} sem passageiros vinculados em mko_alunos (risco de ociosidade).` });
+        recomendacoes.push("Avaliar suspensão temporária, remanejamento de veículo ou captação comercial.");
+      } else if (ocupacaoPct > 95) {
         score += 34;
-        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Lotação crítica (${ocupacaoPct}% de ${cap} lugares) na rota ${codigo}.` });
+        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Lotação crítica (${ocupacaoPct}% de ${cap} lugares).` });
         recomendacoes.push("Alocar veículo de maior capacidade ou dividir embarque em janela dupla.");
       } else if (ocupacaoPct >= 75) {
         score += 16;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Ocupação elevada (${ocupacaoPct}%), margem apertada para ausências/extras.` });
-        recomendacoes.push("Confirmar presença dos alunos 2 horas antes da saída para evitar atrasos.");
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Ocupação elevada (${ocupacaoPct}%), margem apertada.` });
+        recomendacoes.push("Confirmar presença dos alunos 2h antes da saída.");
       } else {
-        alertas.push({ sev: "OK", chip: "chip-ok", accent: "#22c55e", txt: `Ocupação confortável (${ocupacaoPct}% — ${totalPax}/${cap} lugares).` });
+        alertas.push({ sev: "OK", chip: "chip-ok", accent: "#22c55e", txt: `Ocupação saudável (${ocupacaoPct}% — ${totalPax}/${cap} lugares).` });
       }
 
       if (km >= 110) {
         score += 22;
-        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Trecho longo (${km} km ida/volta) eleva fadiga e consumo estimado (${litrosEst.toFixed(1)} L).` });
+        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Trecho longo (${km} km) • Diesel est.: ${ctxMetrics.litros.toFixed(1)} L.` });
         recomendacoes.push("Revisar escala do motorista, abastecimento prévio e margem de parada.");
       } else if (km >= 60) {
         score += 10;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Distância moderada (${km} km) • Diesel estimado: ${litrosEst ? litrosEst.toFixed(1) + " L" : "—"}.` });
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Distância moderada (${km} km) • Custo diesel: R$ ${ctxMetrics.custoDiesel.toFixed(2)}.` });
       }
 
       if (dispersaoRatio > 0.75 && totalPax >= 4) {
         score += 14;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Alta dispersão de CEPs (${uniqueCeps} CEPs para ${totalPax} alunos) aumenta tempo de coleta.` });
-        recomendacoes.push("Consolidar pontos de embarque em esquinas estratégicas para reduzir ETA.");
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Alta dispersão (${uniqueCeps} CEPs para ${totalPax} alunos).` });
+        recomendacoes.push("Consolidar pontos de embarque em esquinas estratégicas.");
       }
 
       if (totalMinutes >= 75) {
         score += 12;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `ETA total elevado (~${totalMinutes} min) com risco de atraso na chegada.` });
-        recomendacoes.push("Antecipar saída da origem em 10 a 15 minutos nos dias de pico.");
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `ETA elevado (~${totalMinutes} min).` });
+        recomendacoes.push("Antecipar saída em 10–15 min nos horários de pico.");
       }
 
       if (validCoordsCount < 2) {
         score += 8;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: "Geocodificação parcial de CEPs; conferência visual via Street View recomendada." });
-        recomendacoes.push("Validar CEPs ausentes na matriz Alunos/Rotas para precisão do OSRM.");
+        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: "Geocodificação parcial de CEPs; conferir fachada no Street View." });
       }
 
-      if (!recomendacoes.length) {
-        recomendacoes.push("Rota equilibrada: manter monitoramento 3D, checklist padrão e conferência do CEP inicial.");
-      }
+      if (!recomendacoes.length) recomendacoes.push("Rota equilibrada: manter monitoramento 3D e checklist padrão.");
 
       score = Math.min(98, Math.max(6, score));
       const nivel = score >= 65 ? "ALTO" : (score >= 38 ? "MODERADO" : "BAIXO");
       const cor = score >= 65 ? "#ef4444" : (score >= 38 ? "#f59e0b" : "#22c55e");
 
-      const levelEl = document.getElementById("ai-level-label");
-      const metaEl = document.getElementById("ai-meta-line");
-      const subEl = document.getElementById("ai-subtitle");
-      const dotEl = document.getElementById("ai-pulse-dot");
-      const alertsEl = document.getElementById("ai-alerts-list");
-      const recsEl = document.getElementById("ai-recs-list");
+      document.getElementById("kpi-risco").textContent = `${score}/100`;
+      document.getElementById("kpi-risco-nivel").textContent = `Risco ${nivel}`;
+      document.getElementById("ai-level-label").textContent = `RISCO ${nivel}`;
+      document.getElementById("ai-level-label").style.color = cor;
+      document.getElementById("ai-meta-line").textContent = `${score}/100 • ETA ~${totalMinutes} min • ${uniqueCeps} CEP(s)`;
+      document.getElementById("ai-subtitle").textContent = `Rota ${codigo} • ${alertas.length} alerta(s) • ${recomendacoes.length} recomendação(ões)`;
+      document.getElementById("ai-pulse-dot").style.background = cor;
 
-      if (levelEl) { levelEl.textContent = `RISCO ${nivel}`; levelEl.style.color = cor; }
-      if (metaEl) metaEl.textContent = `${score}/100 • ETA ~${totalMinutes} min • ${uniqueCeps} CEP(s)`;
-      if (subEl) subEl.textContent = `Rota ${codigo} analisada • ${alertas.length} alerta(s) • ${recomendacoes.length} recomendação(ões)`;
-      if (dotEl) dotEl.style.background = cor;
+      document.getElementById("ai-alerts-list").innerHTML = alertas.map((a, i) => `
+        <div class="ai-item" style="--accent:${a.accent};--d:${i * 90}ms;"><span class="ai-chip ${a.chip}">${a.sev}</span>${esc(a.txt)}</div>
+      `).join("");
 
-      if (alertsEl) {
-        alertsEl.innerHTML = alertas.map((a, i) => `
-          <div class="ai-item" style="--accent:${a.accent};--d:${i * 90}ms;">
-            <span class="ai-chip ${a.chip}">${a.sev}</span>${esc(a.txt)}
-          </div>
-        `).join("");
-      }
-
-      if (recsEl) {
-        recsEl.innerHTML = recomendacoes.map((r, i) => `
-          <div class="ai-item" style="--accent:#38bdf8;--d:${(i + 1) * 90}ms;">
-            <span class="ai-chip chip-rec">Ação</span>${esc(r)}
-          </div>
-        `).join("");
-      }
+      document.getElementById("ai-recs-list").innerHTML = recomendacoes.map((r, i) => `
+        <div class="ai-item" style="--accent:#38bdf8;--d:${(i + 1) * 90}ms;"><span class="ai-chip chip-rec">Ação</span>${esc(r)}</div>
+      `).join("");
 
       animateRiskScore(score, cor);
+
+      lastRouteSnapshot = {
+        codigo, nome: rota?.nome_rota || "Rota", pax: totalPax, ocupPct: ocupacaoPct, cap,
+        veicCount: ctxMetrics.veicCount, km, litros: ctxMetrics.litros, custoDiesel: ctxMetrics.custoDiesel,
+        custoPax: ctxMetrics.custoPax, etaMin: totalMinutes, score, nivel,
+        alertas: alertas.map(a => a.txt), recs: recomendacoes
+      };
+      document.getElementById("btn-copiar-resumo").disabled = false;
     }
 
-    async function prepararAnimacao3D(codigo, rota, listaAlunos, vanRef) {
+    async function prepararAnimacao3D(codigo, rota, listaAlunos, vanRef, ctxMetrics) {
       routeAnimState.routeCode = codigo;
       const stopsRaw = [
         { label: `Origem (${rota?.origem_cep || "Partida"})`, cep: rota?.origem_cep || "", kind: "origem" },
@@ -1086,30 +1215,24 @@
       const km = Number(rota?.km_ida_volta || 40);
       const totalMinutes = osrm?.durationSec ? Math.max(8, Math.round(osrm.durationSec / 60)) : Math.max(12, Math.round((km / 42) * 60));
       routeAnimState.totalMinutes = totalMinutes;
+      document.getElementById("kpi-eta").textContent = `${totalMinutes} min`;
 
       const stopsWithEta = stopsRaw.map((s, i) => ({
-        ...s,
-        etaMin: i === 0 ? 0 : Math.max(1, Math.round((i / Math.max(1, stopsRaw.length - 1)) * totalMinutes))
+        ...s, etaMin: i === 0 ? 0 : Math.max(1, Math.round((i / Math.max(1, stopsRaw.length - 1)) * totalMinutes))
       }));
-      renderEtaTimeline(stopsWithEta, rota, listaAlunos);
+      renderEtaTimeline(stopsWithEta, rota);
 
       const canvas = document.getElementById("rota-canvas");
       if (!canvas) return;
-      const w = canvas.clientWidth || 520, h = canvas.clientHeight || 350;
-      const padX = 52, padY = 66;
-
+      const w = canvas.clientWidth || 520, h = canvas.clientHeight || 350, padX = 52, padY = 66;
       let projStops = [], rawLine = [];
       if (osrm?.coords?.length >= 2 && validStops.length >= 2) {
         const lats = osrm.coords.map(p => p.lat), lngs = osrm.coords.map(p => p.lng);
         const minLat = Math.min(...lats), spanLat = Math.max(0.004, Math.max(...lats) - minLat);
         const minLng = Math.min(...lngs), spanLng = Math.max(0.004, Math.max(...lngs) - minLng);
         const toIso = (c) => {
-          const nx = (c.lng - minLng) / spanLng;
-          const ny = 1 - (c.lat - minLat) / spanLat;
-          return {
-            x: padX + (nx * 0.8 + ny * 0.2) * (w - padX * 2),
-            y: padY + (ny * 0.72 + (1 - nx) * 0.14) * (h - padY * 2)
-          };
+          const nx = (c.lng - minLng) / spanLng, ny = 1 - (c.lat - minLat) / spanLat;
+          return { x: padX + (nx * 0.8 + ny * 0.2) * (w - padX * 2), y: padY + (ny * 0.72 + (1 - nx) * 0.14) * (h - padY * 2) };
         };
         rawLine = osrm.coords.map(toIso);
         projStops = validStops.map(s => ({ ...toIso(s.coord), label: s.label, cep: s.cep, kind: s.kind }));
@@ -1131,18 +1254,11 @@
         samples.push({ x: p.x, y: p.y, len: totalLen, angle: Math.atan2(next.y - prev.y, next.x - prev.x) });
       }
 
-      routeAnimState.points = projStops.map((pt, idx) => ({
-        ...pt,
-        etaMin: idx === 0 ? 0 : Math.max(1, Math.round((idx / Math.max(1, projStops.length - 1)) * totalMinutes))
-      }));
-      routeAnimState.pathSamples = samples;
-      routeAnimState.totalLen = Math.max(1, totalLen);
-      routeAnimState.dist = 0;
+      routeAnimState.points = projStops.map((pt, idx) => ({ ...pt, etaMin: idx === 0 ? 0 : Math.max(1, Math.round((idx / Math.max(1, projStops.length - 1)) * totalMinutes)) }));
+      routeAnimState.pathSamples = samples; routeAnimState.totalLen = Math.max(1, totalLen); routeAnimState.dist = 0;
+      document.getElementById("hud-mode").textContent = `${routeAnimState.sourceType} • ~${totalMinutes} min`;
 
-      const modeEl = document.getElementById("hud-mode");
-      if (modeEl) modeEl.textContent = `${routeAnimState.sourceType} • ~${totalMinutes} min`;
-
-      await avaliarRiscoIA(codigo, rota, listaAlunos, vanRef, totalMinutes, validStops.length);
+      await avaliarRiscoIA(codigo, rota, listaAlunos, vanRef, totalMinutes, validStops.length, ctxMetrics);
     }
 
     function sampleAtDist(dist) {
@@ -1156,46 +1272,29 @@
     function startRouteCanvasLoop() {
       stopRouteAnimation();
       routeAnimState.lastTs = performance.now();
-      const buildings = Array.from({ length: 14 }, (_, i) => ({
-        x: ((i * 73) % 520) + 18,
-        y: ((i * 59) % 280) + 28,
-        w: 20 + (i % 3) * 8,
-        h: 16 + (i % 4) * 7,
-        z: 10 + (i % 5) * 6
-      }));
-
+      const buildings = Array.from({ length: 14 }, (_, i) => ({ x: ((i * 73) % 520) + 18, y: ((i * 59) % 280) + 28, w: 20 + (i % 3) * 8, h: 16 + (i % 4) * 7, z: 10 + (i % 5) * 6 }));
       const draw = (ts) => {
         const dt = Math.min(0.05, (ts - routeAnimState.lastTs) / 1000);
         routeAnimState.lastTs = ts;
         const canvas = document.getElementById("rota-canvas");
         if (!canvas) return;
-        const dpr = window.devicePixelRatio || 1;
-        const cssW = canvas.clientWidth || 520, cssH = canvas.clientHeight || 350;
-        if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
-          canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
-        }
-        const ctx = canvas.getContext("2d");
-        ctx.save(); ctx.scale(dpr, dpr);
+        const dpr = window.devicePixelRatio || 1, cssW = canvas.clientWidth || 520, cssH = canvas.clientHeight || 350;
+        if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) { canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr); }
+        const ctx = canvas.getContext("2d"); ctx.save(); ctx.scale(dpr, dpr);
 
-        const grad = ctx.createLinearGradient(0, 0, cssW, cssH);
-        grad.addColorStop(0, "#070d19"); grad.addColorStop(1, "#0f172a");
+        const grad = ctx.createLinearGradient(0, 0, cssW, cssH); grad.addColorStop(0, "#070d19"); grad.addColorStop(1, "#0f172a");
         ctx.fillStyle = grad; ctx.fillRect(0, 0, cssW, cssH);
 
         const shift = (routeAnimState.wheelPhase * 0.15) % 40;
         buildings.forEach(b => {
           const bx = (b.x - shift + cssW) % cssW;
-          ctx.fillStyle = "rgba(30, 41, 59, 0.45)";
-          ctx.fillRect(bx, b.y, b.w, b.h);
-          ctx.fillStyle = "rgba(59, 130, 246, 0.16)";
-          ctx.fillRect(bx + 3, b.y - b.z * 0.45, b.w, b.h);
+          ctx.fillStyle = "rgba(30,41,59,0.45)"; ctx.fillRect(bx, b.y, b.w, b.h);
+          ctx.fillStyle = "rgba(59,130,246,0.16)"; ctx.fillRect(bx + 3, b.y - b.z * 0.45, b.w, b.h);
         });
 
         const samples = routeAnimState.pathSamples;
         if (samples.length >= 2) {
-          if (routeAnimState.playing) {
-            routeAnimState.dist = (routeAnimState.dist + 56 * routeAnimState.speed * dt) % routeAnimState.totalLen;
-            routeAnimState.wheelPhase += dt * 15 * routeAnimState.speed;
-          }
+          if (routeAnimState.playing) { routeAnimState.dist = (routeAnimState.dist + 56 * routeAnimState.speed * dt) % routeAnimState.totalLen; routeAnimState.wheelPhase += dt * 15 * routeAnimState.speed; }
           const trace = () => { ctx.beginPath(); ctx.moveTo(samples[0].x, samples[0].y); for (let i = 1; i < samples.length; i++) ctx.lineTo(samples[i].x, samples[i].y); };
           ctx.lineCap = "round"; ctx.lineJoin = "round";
           trace(); ctx.strokeStyle = "rgba(2,6,23,0.95)"; ctx.lineWidth = 20; ctx.stroke();
@@ -1204,58 +1303,34 @@
           const cur = sampleAtDist(routeAnimState.dist);
           ctx.beginPath(); ctx.moveTo(samples[0].x, samples[0].y);
           for (let i = 1; i < samples.length; i++) { if (samples[i].len > routeAnimState.dist) break; ctx.lineTo(samples[i].x, samples[i].y); }
-          ctx.lineTo(cur.x, cur.y);
-          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4.5; ctx.stroke();
+          ctx.lineTo(cur.x, cur.y); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4.5; ctx.stroke();
 
-          trace(); ctx.setLineDash([7, 9]); ctx.lineDashOffset = -routeAnimState.wheelPhase * 1.4;
-          ctx.strokeStyle = "rgba(248,250,252,0.55)"; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
+          trace(); ctx.setLineDash([7, 9]); ctx.lineDashOffset = -routeAnimState.wheelPhase * 1.4; ctx.strokeStyle = "rgba(248,250,252,0.55)"; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
 
           routeAnimState.points.forEach((pt, idx) => {
             const color = pt.kind === "origem" ? "#22c55e" : (pt.kind === "destino" ? "#ef4444" : "#f59e0b");
             ctx.beginPath(); ctx.arc(pt.x, pt.y + 4, 6, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fill();
-            ctx.beginPath(); ctx.arc(pt.x, pt.y, 7.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
-            ctx.lineWidth = 2; ctx.strokeStyle = "#0f172a"; ctx.stroke();
-
-            const tagText = `${idx + 1} • +${pt.etaMin || 0}m`;
-            ctx.font = "700 10px Inter, sans-serif";
-            const tw = ctx.measureText(tagText).width + 10;
-            ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
-            ctx.beginPath(); ctx.roundRect(pt.x - tw / 2, pt.y - 25, tw, 16, 5); ctx.fill();
-            ctx.fillStyle = "#f8fafc"; ctx.fillText(tagText, pt.x - tw / 2 + 5, pt.y - 14);
+            ctx.beginPath(); ctx.arc(pt.x, pt.y, 7.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#0f172a"; ctx.stroke();
+            const tagText = `${idx + 1} • +${pt.etaMin || 0}m`; ctx.font = "700 10px Inter, sans-serif";
+            const tw = ctx.measureText(tagText).width + 10; ctx.fillStyle = "rgba(15,23,42,0.9)"; ctx.beginPath(); ctx.roundRect(pt.x - tw/2, pt.y - 25, tw, 16, 5); ctx.fill();
+            ctx.fillStyle = "#f8fafc"; ctx.fillText(tagText, pt.x - tw/2 + 5, pt.y - 14);
           });
 
-          ctx.save();
-          ctx.translate(cur.x, cur.y);
-          ctx.rotate(cur.angle);
-
-          ctx.fillStyle = "rgba(2, 6, 23, 0.55)";
-          ctx.beginPath(); ctx.roundRect(-20, -6, 42, 20, 5); ctx.fill();
-
-          const beam = ctx.createLinearGradient(16, 0, 56, 0);
-          beam.addColorStop(0, "rgba(186, 230, 253, 0.42)"); beam.addColorStop(1, "rgba(186, 230, 253, 0)");
-          ctx.fillStyle = beam;
-          ctx.beginPath(); ctx.moveTo(16, -6); ctx.lineTo(56, -18); ctx.lineTo(56, 18); ctx.lineTo(16, 6); ctx.closePath(); ctx.fill();
-
-          ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.roundRect(-21, -10.5, 42, 21, 5); ctx.fill(); ctx.stroke();
-
+          ctx.save(); ctx.translate(cur.x, cur.y); ctx.rotate(cur.angle);
+          ctx.fillStyle = "rgba(2,6,23,0.55)"; ctx.beginPath(); ctx.roundRect(-20, -6, 42, 20, 5); ctx.fill();
+          const beam = ctx.createLinearGradient(16, 0, 56, 0); beam.addColorStop(0, "rgba(186,230,253,0.42)"); beam.addColorStop(1, "rgba(186,230,253,0)");
+          ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(16, -6); ctx.lineTo(56, -18); ctx.lineTo(56, 18); ctx.lineTo(16, 6); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(-21, -10.5, 42, 21, 5); ctx.fill(); ctx.stroke();
           ctx.fillStyle = "#2563eb"; ctx.fillRect(-19, -4.5, 38, 9);
           ctx.fillStyle = "#ffffff"; ctx.font = "900 8px Inter, sans-serif"; ctx.fillText("MKO", -11, 3);
-
-          ctx.fillStyle = "#1e293b";
-          for (let jx = -16; jx <= 9; jx += 8) {
-            ctx.fillRect(jx, -9, 5, 3);
-            ctx.fillRect(jx, 6, 5, 3);
-          }
+          ctx.fillStyle = "#1e293b"; for (let jx = -16; jx <= 9; jx += 8) { ctx.fillRect(jx, -9, 5, 3); ctx.fillRect(jx, 6, 5, 3); }
           ctx.restore();
 
           const pct = Math.round((routeAnimState.dist / routeAnimState.totalLen) * 100);
           const barEl = document.getElementById("hud-bar"), pctEl = document.getElementById("hud-pct"), stEl = document.getElementById("hud-status");
-          if (barEl) barEl.style.width = `${pct}%`;
-          if (pctEl) pctEl.textContent = `${pct}%`;
+          if (barEl) barEl.style.width = `${pct}%`; if (pctEl) pctEl.textContent = `${pct}%`;
           if (stEl) stEl.textContent = `${routeAnimState.routeCode || ""} • ${routeAnimState.playing ? "Ônibus MKO em rota" : "Pausado"}`;
         }
-
         ctx.restore();
         routeAnimState.rafId = requestAnimationFrame(draw);
       };
@@ -1268,28 +1343,52 @@
       setRotaStatus("info", `Buscando dados da rota ${codigo}...`);
 
       try {
-        const [{ data: rota, error: errRota }, { data: alunos, error: errAlunos }, { data: veiculos, error: errVeic }] =
+        const [{ data: rota, error: errRota }, { data: alunos, error: errAlunos }, { data: veiculos, error: errVeic }, { data: combustivel }] =
           await Promise.all([
             sb.from("mko_rotas").select("*").eq("codigo_rota", codigo).maybeSingle(),
             sb.from("mko_alunos").select("*").eq("codigo_rota", codigo),
-            sb.from("mko_veiculos").select("*")
+            sb.from("mko_veiculos").select("*"),
+            sb.from("mko_combustivel").select("valor_litro").order("data", { ascending: false }).limit(5)
           ]);
         if (errRota || errAlunos || errVeic) throw new Error((errRota || errAlunos || errVeic).message);
 
         const listaAlunos = alunos || [];
         const totalPassageiros = listaAlunos.length;
         const km = Number(rota?.km_ida_volta || 0);
-        const vanRef = (veiculos || []).find(v => Number(v.consumo_km_l) > 0);
-        const litrosEst = km && vanRef ? (km / Number(vanRef.consumo_km_l)).toFixed(1) : "—";
-        const capRef = vanRef?.capacidade ? Number(vanRef.capacidade) : null;
-        const ocupacaoPct = capRef ? Math.round((totalPassageiros / capRef) * 100) : null;
+        const veicList = veiculos || [];
+        const vanRef = veicList.find(v => Number(v.consumo_km_l) > 0) || { capacidade: 15, consumo_km_l: 8.8, modelo: "Padrão" };
+        const cap = Number(vanRef.capacidade || 15);
+        const consumo = Number(vanRef.consumo_km_l || 8.8);
+        const litros = km > 0 ? km / consumo : 0;
+        const ocupPct = Math.round((totalPassageiros / Math.max(1, cap)) * 100);
+        const precoDiesel = Number((combustivel || []).find(c => Number(c.valor_litro) > 0)?.valor_litro || DEFAULT_DIESEL_PRICE);
+        const custoDiesel = litros * precoDiesel;
+        const pedagioEst = km > 0 ? km * 0.28 : 0;
+        const comissaoEst = custoDiesel * 0.35;
+        const refeicaoEst = km > 50 ? 35 : 0;
+        const custoPax = totalPassageiros > 0 ? (custoDiesel + pedagioEst + comissaoEst + refeicaoEst) / totalPassageiros : 0;
+        const uniqueCeps = new Set(listaAlunos.map(a => String(a.cep || "").replace(/\D/g, "")).filter(Boolean)).size;
+
+        // Big Numbers
+        document.getElementById("kpi-pax").textContent = String(totalPassageiros);
+        document.getElementById("kpi-ocup").textContent = `Ocupação: ${ocupPct}% (${cap} lug.)`;
+        document.getElementById("kpi-veic").textContent = String(veicList.length);
+        document.getElementById("kpi-van-ref").textContent = `Ref.: ${vanRef.modelo || vanRef.placa || "—"}`;
+        document.getElementById("kpi-diesel").textContent = litros ? `${litros.toFixed(1)} L` : "—";
+        document.getElementById("kpi-km").textContent = `KM: ${km || "—"} • ${consumo} km/L`;
+        document.getElementById("kpi-custo-diesel").textContent = custoDiesel ? `R$ ${custoDiesel.toFixed(0)}` : "—";
+        document.getElementById("kpi-pax-custo").textContent = `R$/pax: ${custoPax ? custoPax.toFixed(0) : "—"}`;
+        document.getElementById("kpi-ceps").textContent = `CEPs únicos: ${uniqueCeps}`;
+
+        drawCepsChart(listaAlunos);
+        drawCustosChart(custoDiesel, pedagioEst, comissaoEst, refeicaoEst);
 
         document.getElementById("rota-detalhes").innerHTML = `
           <h3>Rota ${esc(codigo)}${rota?.nome_rota ? ` — ${esc(rota.nome_rota)}` : ""}</h3>
           <p>
-            <strong>Passageiros:</strong> ${totalPassageiros} ${ocupacaoPct !== null ? `(${ocupacaoPct}% de ${capRef} lugares)` : ""}<br/>
+            <strong>Passageiros:</strong> ${totalPassageiros} (${ocupPct}% de ${cap} lugares)<br/>
             <strong>Origem → Destino:</strong> ${esc(rota?.origem_cep || "—")} → ${esc(rota?.destino_cep || "—")}<br/>
-            <strong>KM Ida/Volta:</strong> ${km || "—"} • <strong>Diesel est.:</strong> ${litrosEst === "—" ? "—" : `${litrosEst} L`}<br/>
+            <strong>KM Ida/Volta:</strong> ${km || "—"} • <strong>Diesel est.:</strong> ${litros ? `${litros.toFixed(1)} L` : "—"} (R$ ${precoDiesel.toFixed(2)}/L)<br/>
             <strong>Status:</strong> ${esc(rota?.status || (rota ? "—" : "Não encontrada em mko_rotas"))}
           </p>
           <div style="margin-top:14px;">
@@ -1312,7 +1411,9 @@
         const primeiro = listaAlunos[0];
         renderFachadaSomente(primeiro?.cep || rota?.origem_cep || rota?.destino_cep, primeiro?.nome || codigo, { stopIndex: 1, openExternalOnClick: false });
         setRotaStatus("ok", `Rota ${codigo} carregada (${totalPassageiros} passageiro(s)).`);
-        prepararAnimacao3D(codigo, rota, listaAlunos, vanRef).catch(err => console.warn("Falha 3D/IA:", err));
+
+        const ctxMetrics = { cap, ocupPct, litros, custoDiesel, custoPax, uniqueCeps, veicCount: veicList.length };
+        prepararAnimacao3D(codigo, rota, listaAlunos, vanRef, ctxMetrics).catch(err => console.warn("Falha 3D/IA:", err));
       } catch (err) {
         setRotaStatus("err", "Erro ao consultar rota: " + err.message);
       }
