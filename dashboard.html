@@ -198,6 +198,7 @@
     .btn-download { background: var(--navy); color: #fff; }
     .btn-upload { background: var(--blue); color: #fff; }
     .btn-import { background: var(--green); color: #fff; }
+    .btn-waze { background: #0ea5e9; color: #fff; }
     .btn-strategic {
       background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
       color: #fff;
@@ -337,7 +338,13 @@
     }
     .chart-canvas { width: 100%; height: 220px; display: block; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
 
-    /* Animação 3D MKO */
+    /* Animação 3D MKO & Waze Switch */
+    .mode-switch { display: inline-flex; gap: 6px; }
+    .mode-btn {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer;
+    }
+    .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .route-anim-wrap { position: relative; width: 100%; height: 100%; background: #070d19; }
     .route-anim-wrap canvas { width: 100%; height: 100%; display: block; }
     .route-hud-top {
@@ -355,6 +362,11 @@
     }
     .route-progress-track { width: 100%; height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.25); overflow: hidden; margin-top: 6px; }
     .route-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #3b82f6, #38bdf8); transition: width 0.12s linear; }
+    .waze-ext-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-top: 10px; padding: 9px 11px; border-radius: 10px;
+      background: #f0f9ff; border: 1px solid #bae6fd; font-size: 12px; color: #0c4a6e;
+    }
 
     /* ETA & AI Risk Panel Animado */
     .eta-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
@@ -407,23 +419,11 @@
       100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
     }
 
-    /* Matriz de Inteligência Viária (Acidentes, Obras, Pico, Via, Riscos) */
-    .intel-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .intel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .intel-card {
-      background: rgba(2, 6, 23, 0.58);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-top: 3px solid var(--ic, #38bdf8);
-      border-radius: 12px;
-      padding: 11px 12px;
-      opacity: 0;
-      transform: translateY(8px);
-      animation: aiItemIn 0.42s cubic-bezier(.22,1,.36,1) forwards;
-      animation-delay: var(--d, 0ms);
+      background: rgba(2, 6, 23, 0.58); border: 1px solid rgba(148, 163, 184, 0.24);
+      border-top: 3px solid var(--ic, #38bdf8); border-radius: 12px; padding: 11px 12px;
+      opacity: 0; transform: translateY(8px); animation: aiItemIn 0.42s cubic-bezier(.22,1,.36,1) forwards; animation-delay: var(--d, 0ms);
     }
     .intel-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
     .intel-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #cbd5e1; }
@@ -538,7 +538,7 @@
       </div>
       <div class="modal-field">
         <label for="modal-resumo">Prévia do relatório</label>
-        <textarea id="modal-resumo" rows="6" readonly></textarea>
+        <textarea id="modal-resumo" rows="7" readonly></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn" type="button" style="background:#e2e8f0;color:#0f172a;" id="btn-close-modal">Fechar</button>
@@ -577,13 +577,13 @@
             desc: "Fretamento contínuo, corredores universitários e unit economics no Supabase.",
             cards: [
               { title: "Matrizes de Dados", text: "Baixe, edite no Excel, valide, importe em massa e inclua ou exclua linhas direto no painel.", tag: "Round-Trip + CRUD" },
-              { title: "Consulta de Rota", text: "Big numbers, SLAs em destaque, gráficos críticos, 3D MKO e IA web em tempo real.", tag: "Operação AI" },
+              { title: "Consulta de Rota", text: "Big numbers, SLAs em destaque, gráficos críticos, 3D MKO, Waze 1º→Último e IA web.", tag: "Operação AI" },
               { title: "Custos e Lucro Presumido", text: "Diesel, pedágios, comissão de motoristas, refeições e margem operacional.", tag: "Unit Economics" },
               { title: "CRM e Contratos", text: "Acompanhamento de clientes corporativos e contratos ativos de 2026.", tag: "Comercial" }
             ]
           },
           matrizes: { title: "Matrizes de Dados — MKO Transporte", desc: "Fluxo seguro em Excel e gestão manual de linhas." },
-          consulta_rota: { title: "Consulta de Rota e Análise Crítica — MKO Transporte", desc: "Big numbers, SLAs, gráficos operacionais, simulação 3D MKO e risco web automático." },
+          consulta_rota: { title: "Consulta de Rota e Análise Crítica — MKO Transporte", desc: "Big numbers, SLAs, gráficos operacionais, simulação 3D MKO, Waze 1º→Último e risco web." },
           custos: { title: "Custos e Lucro Presumido — MKO Transporte", desc: "Indicadores financeiros a partir de combustível, contratos e rotas." },
           crm: { title: "CRM e Contratos — MKO Transporte", desc: "Gestão comercial integrada às matrizes de contratos e clientes." }
         }
@@ -607,7 +607,9 @@
     let routeAnimState = {
       rafId: null, playing: true, speed: 1, points: [], pathSamples: [],
       totalLen: 0, dist: 0, lastTs: 0, wheelPhase: 0, routeCode: "",
-      sourceType: "3D Simulado", selectedStopIdx: 0, totalMinutes: 45
+      sourceType: "3D Simulado", selectedStopIdx: 0, totalMinutes: 45,
+      viewMode: "3d", // "3d" | "waze"
+      wazeEndpoints: { firstCep: "", firstLabel: "", firstCoord: null, lastCep: "", lastLabel: "", lastCoord: null, url: "", embedUrl: "" }
     };
 
     function esc(v) {
@@ -615,11 +617,15 @@
     }
     function jsSingleQuote(v) { return String(v ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
     function buildGoogleMapsUrl(cep) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}`; }
-    function buildWazeUrl(coord, cep) {
+    function buildWazeNavigateUrl(coord, cep) {
       if (coord && Number.isFinite(coord.lat) && Number.isFinite(coord.lng)) {
         return `https://www.waze.com/ul?ll=${coord.lat}%2C${coord.lng}&navigate=yes`;
       }
-      return `https://www.waze.com/ul?q=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}`;
+      return `https://www.waze.com/ul?q=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}&navigate=yes`;
+    }
+    function buildWazeEmbedUrl(coord) {
+      if (!coord || !Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) return "";
+      return `https://embed.waze.com/iframe?zoom=14&lat=${coord.lat}&lon=${coord.lng}&ct=livemap`;
     }
     function abrirStreetViewExterno(cep) {
       const limpo = String(cep || "").trim();
@@ -666,18 +672,22 @@
     function montarTextoRelatorio() {
       const s = lastRouteSnapshot;
       if (!s) {
-        return `Grupo MKO — Relatório Estratégico\nPágina: ${document.getElementById("page-title").textContent}\nNenhuma rota específica selecionada ainda. Abra "Consulta de Rota" e busque um código (ex.: RT-001) para incluir SLAs e risco web.`;
+        return `Grupo MKO — Relatório Estratégico\nPágina: ${document.getElementById("page-title").textContent}\nNenhuma rota específica selecionada ainda. Abra "Consulta de Rota" e busque um código (ex.: RT-001).`;
       }
+      const ep = routeAnimState.wazeEndpoints;
       return [
         `GRUPO MKO — RELATÓRIO ESTRATÉGICO (${s.codigo})`,
         `Rota: ${s.nome} | Status: ${s.status}`,
+        `1º Embarque: ${ep.firstLabel || "—"} (${ep.firstCep || "—"})`,
+        `Último Embarque: ${ep.lastLabel || "—"} (${ep.lastCep || "—"})`,
+        ep.url ? `Link Waze (1º→Último): ${ep.url}` : "",
         `Passageiros: ${s.pax} | Veículos frota: ${s.veicCount}`,
         `SLAs -> Ocupação: ${s.ocupPct}% | KM/Pax: ${s.kmPerPax.toFixed(1)} | Ocioso: ${s.idleMin} min | R$/Pax: R$ ${s.custoPax.toFixed(2)} | R$/KM: R$ ${s.custoKm.toFixed(2)} | REI: ${s.rei}/100`,
         `Risco IA (Web): ${s.score}/100 (${s.nivel})`,
         `Via -> Acidentes: ${s.intel?.acidentes || "—"} | Obras: ${s.intel?.obras || "—"} | Pico: ${s.intel?.pico || "—"} | Pavimento: ${s.intel?.via || "—"}`,
         `Alertas: ${s.alertas.join(" | ")}`,
         `Recomendações: ${s.recs.join(" | ")}`
-      ].join("\n");
+      ].filter(Boolean).join("\n");
     }
 
     function openStrategicModal() {
@@ -819,14 +829,14 @@
       }));
     }
 
-    // ===== CONSULTA DE ROTA + BIG NUMBERS + SLAs + GRÁFICOS + 3D + IA WEB DETALHADA =====
+    // ===== CONSULTA DE ROTA + BIG NUMBERS + SLAs + GRÁFICOS + 3D/WAZE + IA WEB =====
     function renderConsultaRotaView() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
         <div class="matrix-panel">
           <div class="rt-header">
             <h2>Consulta de Rota &amp; Análise Crítica</h2>
-            <small>Cruza <code>mko_rotas</code>, <code>mko_alunos</code>, <code>mko_veiculos</code> e <code>mko_combustivel</code> com SLAs, 3D MKO e inteligência viária web.</small>
+            <small>Cruza <code>mko_rotas</code>, <code>mko_alunos</code>, <code>mko_veiculos</code> e <code>mko_combustivel</code> com SLAs, 3D MKO, Waze (1º→Último embarque) e IA web.</small>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center;">
@@ -861,7 +871,7 @@
             </div>
           </div>
 
-          <!-- GRID PRINCIPAL: DETALHES + 3D MKO -->
+          <!-- GRID PRINCIPAL: DETALHES + 3D/WAZE -->
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start;">
             <div id="rota-detalhes" class="card">
               <h3>Dados da Rota</h3>
@@ -869,13 +879,17 @@
             </div>
 
             <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-                <h3 style="margin:0;">Simulação 3D MKO &amp; Embarque</h3>
-                <span id="fachada-label" class="tag" style="margin:0;">Aguardando</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <h3 style="margin:0;">Simulação 3D MKO &amp; Waze</h3>
+                <div class="mode-switch">
+                  <button type="button" class="mode-btn active" id="btn-mode-3d">3D MKO</button>
+                  <button type="button" class="mode-btn" id="btn-mode-waze">Waze Live Map</button>
+                </div>
               </div>
               <div id="fachada-frame" style="width:100%;height:350px;border-radius:10px;overflow:hidden;background:#070d19;display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:13px;padding:16px;text-align:center;">
                 Pesquise uma rota para iniciar a simulação 3D do ônibus MKO.
               </div>
+              <div id="waze-endpoints-bar" class="waze-ext-bar" style="display:none;"></div>
               <div id="fachada-acoes" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"></div>
             </div>
           </div>
@@ -929,33 +943,12 @@
 
             <div class="ai-meter"><div class="ai-meter-fill" id="ai-meter-fill"></div></div>
 
-            <!-- 5 BLOCOS DE DIAGNÓSTICO DE VIA -->
             <div class="intel-grid" id="intel-grid">
-              <div class="intel-card" style="--ic:#94a3b8;--d:0ms;">
-                <div class="intel-head"><span class="intel-title">Acidentes</span><span class="intel-status chip-ok">—</span></div>
-                <div class="intel-val">Sem varredura</div>
-                <div class="intel-detail">Aguardando consulta de rota.</div>
-              </div>
-              <div class="intel-card" style="--ic:#94a3b8;--d:60ms;">
-                <div class="intel-head"><span class="intel-title">Obras &amp; Interdições</span><span class="intel-status chip-ok">—</span></div>
-                <div class="intel-val">Sem varredura</div>
-                <div class="intel-detail">Detalhes de trechos aparecem aqui.</div>
-              </div>
-              <div class="intel-card" style="--ic:#94a3b8;--d:120ms;">
-                <div class="intel-head"><span class="intel-title">Horários de Pico</span><span class="intel-status chip-ok">—</span></div>
-                <div class="intel-val">Sem varredura</div>
-                <div class="intel-detail">Janela de trânsito e ETA.</div>
-              </div>
-              <div class="intel-card" style="--ic:#94a3b8;--d:180ms;">
-                <div class="intel-head"><span class="intel-title">Condição da Via</span><span class="intel-status chip-ok">—</span></div>
-                <div class="intel-val">Sem varredura</div>
-                <div class="intel-detail">Pavimento e fluidez estimada.</div>
-              </div>
-              <div class="intel-card" style="--ic:#94a3b8;--d:240ms;">
-                <div class="intel-head"><span class="intel-title">Riscos Reportados</span><span class="intel-status chip-ok">—</span></div>
-                <div class="intel-val">Sem varredura</div>
-                <div class="intel-detail">Consolidação de exposição.</div>
-              </div>
+              <div class="intel-card" style="--ic:#94a3b8;--d:0ms;"><div class="intel-head"><span class="intel-title">Acidentes</span><span class="intel-status chip-ok">—</span></div><div class="intel-val">Sem varredura</div><div class="intel-detail">Aguardando consulta de rota.</div></div>
+              <div class="intel-card" style="--ic:#94a3b8;--d:60ms;"><div class="intel-head"><span class="intel-title">Obras &amp; Interdições</span><span class="intel-status chip-ok">—</span></div><div class="intel-val">Sem varredura</div><div class="intel-detail">Detalhes de trechos aparecem aqui.</div></div>
+              <div class="intel-card" style="--ic:#94a3b8;--d:120ms;"><div class="intel-head"><span class="intel-title">Horários de Pico</span><span class="intel-status chip-ok">—</span></div><div class="intel-val">Sem varredura</div><div class="intel-detail">Janela de trânsito e ETA.</div></div>
+              <div class="intel-card" style="--ic:#94a3b8;--d:180ms;"><div class="intel-head"><span class="intel-title">Condição da Via</span><span class="intel-status chip-ok">—</span></div><div class="intel-val">Sem varredura</div><div class="intel-detail">Pavimento e fluidez estimada.</div></div>
+              <div class="intel-card" style="--ic:#94a3b8;--d:240ms;"><div class="intel-head"><span class="intel-title">Riscos Reportados</span><span class="intel-status chip-ok">—</span></div><div class="intel-val">Sem varredura</div><div class="intel-detail">Consolidação de exposição.</div></div>
             </div>
 
             <div class="intel-links" id="intel-links"></div>
@@ -963,15 +956,11 @@
             <div class="ai-columns">
               <div class="ai-section">
                 <h4 class="ai-section-title">Alertas Operacionais &amp; Web</h4>
-                <div class="ai-list" id="ai-alerts-list">
-                  <div class="ai-item" style="--accent:#64748b;--d:0ms;">Pesquise uma rota (ex.: RT-001) para análise automática.</div>
-                </div>
+                <div class="ai-list" id="ai-alerts-list"><div class="ai-item" style="--accent:#64748b;--d:0ms;">Pesquise uma rota (ex.: RT-001) para análise automática.</div></div>
               </div>
               <div class="ai-section">
                 <h4 class="ai-section-title">Recomendações da IA</h4>
-                <div class="ai-list" id="ai-recs-list">
-                  <div class="ai-item" style="--accent:#38bdf8;--d:80ms;">Recomendações de frota, janela e embarque aparecerão aqui.</div>
-                </div>
+                <div class="ai-list" id="ai-recs-list"><div class="ai-item" style="--accent:#38bdf8;--d:80ms;">Recomendações de frota, janela e embarque aparecerão aqui.</div></div>
               </div>
             </div>
           </div>
@@ -991,8 +980,33 @@
       document.getElementById("rota-codigo-input").addEventListener("keydown", (e) => { if (e.key === "Enter") carregarRotaCompleta(); });
       document.getElementById("btn-atualizar-resumo").addEventListener("click", () => carregarResumoGeralRotas());
       document.getElementById("btn-copiar-resumo").addEventListener("click", copiarResumoCritico);
+      document.getElementById("btn-mode-3d").addEventListener("click", () => setVisualMode("3d"));
+      document.getElementById("btn-mode-waze").addEventListener("click", () => setVisualMode("waze"));
 
       carregarResumoGeralRotas();
+    }
+
+    function setVisualMode(mode) {
+      routeAnimState.viewMode = mode;
+      document.getElementById("btn-mode-3d")?.classList.toggle("active", mode === "3d");
+      document.getElementById("btn-mode-waze")?.classList.toggle("active", mode === "waze");
+      const frame = document.getElementById("fachada-frame");
+      if (!frame) return;
+
+      if (mode === "waze") {
+        stopRouteAnimation();
+        const ep = routeAnimState.wazeEndpoints;
+        frame.style.padding = "0";
+        if (ep.embedUrl) {
+          frame.innerHTML = `<iframe src="${esc(ep.embedUrl)}" style="width:100%;height:100%;border:0;" loading="lazy" allowfullscreen></iframe>`;
+        } else {
+          frame.innerHTML = `<div><strong>Waze Live Map indisponível</strong><br/><span style="color:#94a3b8;font-size:12px;">Busque uma rota com CEP válido para carregar a região no Waze.</span></div>`;
+        }
+      } else {
+        const ep = routeAnimState.wazeEndpoints;
+        renderFachadaSomente(ep.firstCep || "", ep.firstLabel || routeAnimState.routeCode || "3D MKO", { stopIndex: routeAnimState.selectedStopIdx });
+        if (routeAnimState.pathSamples.length >= 2) startRouteCanvasLoop();
+      }
     }
 
     function setRotaStatus(type, msg) { const el = document.getElementById("rota-status"); if (el) { el.className = "rt-status " + type; el.textContent = msg; } }
@@ -1129,7 +1143,7 @@
     }
 
     async function fetchOverpassRoadIntel(coords) {
-      if (!Array.isArray(coords) || coords.length < 2) return { ok: false, obras: [], surfaces: [], highways: [], speedKmh: null };
+      if (!Array.isArray(coords) || coords.length < 2) return { ok: false, obras: [], surfaces: [], highways: [] };
       const lats = coords.map(c => c.lat), lngs = coords.map(c => c.lng);
       const s = Math.min(...lats) - 0.015, n = Math.max(...lats) + 0.015;
       const w = Math.min(...lngs) - 0.015, e = Math.max(...lngs) + 0.015;
@@ -1138,21 +1152,14 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 7000);
         const res = await fetch("https://overpass-api.de/api/interpreter", {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=UTF-8" },
-          body: query,
-          signal: controller.signal
+          method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: query, signal: controller.signal
         });
         clearTimeout(timer);
         if (!res.ok) throw new Error("Overpass indisponível");
         const j = await res.json();
         const els = Array.isArray(j?.elements) ? j.elements : [];
-        const obras = els
-          .filter(el => el.tags?.highway === "construction" || el.tags?.construction)
-          .map(el => ({
-            nome: el.tags?.name || el.tags?.ref || "Via sem nome",
-            tipo: el.tags?.construction || "obra em pista"
-          }));
+        const obras = els.filter(el => el.tags?.highway === "construction" || el.tags?.construction)
+          .map(el => ({ nome: el.tags?.name || el.tags?.ref || "Via sem nome", tipo: el.tags?.construction || "obra em pista" }));
         const surfaces = [...new Set(els.map(el => el.tags?.surface).filter(Boolean))];
         const highways = [...new Set(els.map(el => el.tags?.highway).filter(Boolean))];
         return { ok: true, obras: obras.slice(0, 4), surfaces, highways };
@@ -1161,27 +1168,22 @@
       }
     }
 
-    function getPeakWindowInfo(km, totalMinutes) {
+    function getPeakWindowInfo() {
       const now = new Date();
       const spParts = new Intl.DateTimeFormat("pt-BR", {
-        timeZone: "America/Sao_Paulo",
-        weekday: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
+        timeZone: "America/Sao_Paulo", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
       }).formatToParts(now);
       const weekday = spParts.find(p => p.type === "weekday")?.value || "";
       const hour = Number(spParts.find(p => p.type === "hour")?.value || 12);
       const isWeekend = /sáb|dom/i.test(weekday);
-      const isMorningPeak = !isWeekend && hour >= 6 && hour <= 9;
-      const isEveningPeak = !isWeekend && hour >= 17 && hour <= 20;
-      const isPeakNow = isMorningPeak || isEveningPeak;
-      const janela = isWeekend
-        ? "Fim de semana (pico em eixos de lazer/rodovias 16h–21h)"
-        : "Dias úteis: 06h30–09h30 e 17h00–20h00";
-      const status = isPeakNow ? "PICO ATIVO" : (isWeekend ? "BAIXO/Lazer" : "FORA DO PICO");
-      const extraPenalty = isPeakNow ? 14 : (isWeekend && hour >= 15 ? 6 : 0);
-      return { isPeakNow, status, janela, extraPenalty, hourLabel: `${weekday} ${String(hour).padStart(2, "0")}h` };
+      const isPeakNow = !isWeekend && ((hour >= 6 && hour <= 9) || (hour >= 17 && hour <= 20));
+      return {
+        isPeakNow,
+        status: isPeakNow ? "PICO ATIVO" : (isWeekend ? "BAIXO/Lazer" : "FORA DO PICO"),
+        janela: isWeekend ? "Fim de semana (pico em eixos de lazer/rodovias 16h–21h)" : "Dias úteis: 06h30–09h30 e 17h00–20h00",
+        extraPenalty: isPeakNow ? 14 : (isWeekend && hour >= 15 ? 6 : 0),
+        hourLabel: `${weekday} ${String(hour).padStart(2, "0")}h`
+      };
     }
 
     function buildSmoothPolyline(pts, steps = 28) {
@@ -1204,11 +1206,13 @@
     function renderFachadaSomente(cepOuEndereco, titulo, options = {}) {
       const frame = document.getElementById("fachada-frame"), label = document.getElementById("fachada-label"), acoes = document.getElementById("fachada-acoes");
       const limpo = String(cepOuEndereco || "").trim();
-      label.textContent = titulo || "Embarque";
+      if (label) label.textContent = titulo || "Embarque";
       if (typeof options.stopIndex === "number") routeAnimState.selectedStopIdx = options.stopIndex;
       if (options.openExternalOnClick && limpo) abrirStreetViewExterno(limpo);
 
-      if (!document.getElementById("rota-canvas")) {
+      if (routeAnimState.viewMode === "waze") {
+        setVisualMode("waze");
+      } else if (!document.getElementById("rota-canvas")) {
         frame.style.padding = "0";
         frame.innerHTML = `
           <div class="route-anim-wrap">
@@ -1237,6 +1241,22 @@
       `;
       document.getElementById("btn-toggle-anim").onclick = (e) => { routeAnimState.playing = !routeAnimState.playing; e.target.textContent = routeAnimState.playing ? "Pausar 3D" : "Retomar 3D"; };
       document.getElementById("btn-speed-anim").onclick = (e) => { routeAnimState.speed = routeAnimState.speed === 1 ? 2 : (routeAnimState.speed === 2 ? 4 : 1); e.target.textContent = `Velocidade: ${routeAnimState.speed}x`; };
+    }
+
+    function updateWazeEndpointsBar() {
+      const bar = document.getElementById("waze-endpoints-bar");
+      const ep = routeAnimState.wazeEndpoints;
+      if (!bar) return;
+      if (!ep.firstCep && !ep.lastCep && !ep.url) { bar.style.display = "none"; return; }
+      bar.style.display = "flex";
+      bar.innerHTML = `
+        <div style="flex:1;min-width:220px;">
+          <strong>1º Embarque:</strong> ${esc(ep.firstLabel || "—")} (${esc(ep.firstCep || "—")})<br/>
+          <strong>Último Embarque:</strong> ${esc(ep.lastLabel || "—")} (${esc(ep.lastCep || "—")})
+        </div>
+        <a class="btn btn-waze" href="${esc(ep.url)}" target="_blank" rel="noopener noreferrer">Abrir 1º → Último no Waze</a>
+        <button class="btn" type="button" style="background:#fff;color:#0c4a6e;border:1px solid #7dd3fc;" onclick="navigator.clipboard?.writeText('${jsSingleQuote(ep.url)}')">Copiar Link Waze</button>
+      `;
     }
 
     function renderEtaTimeline(stops, rota) {
@@ -1281,68 +1301,22 @@
       const ocupPct = ctxMetrics.ocupPct;
       const uniqueCeps = ctxMetrics.uniqueCeps;
       const dispersaoRatio = totalPax > 0 ? uniqueCeps / totalPax : 0;
-      const peak = getPeakWindowInfo(km, totalMinutes);
+      const peak = getPeakWindowInfo();
 
-      // Velocidade média OSRM
       const distKm = osrm?.distanceM ? osrm.distanceM / 1000 : km;
       const speedKmh = (osrm?.durationSec && distKm > 0) ? (distKm / (osrm.durationSec / 3600)) : null;
 
-      // 1. Acidentes (sem simulação falsa: indica feed comunitário/externo)
-      const acidentesInfo = {
-        status: "FEED EXT.",
-        chip: "chip-mod",
-        color: "#f59e0b",
-        val: "Sem colisão aberta no OSM",
-        detail: "OSM não transmite sinistros ao vivo; confira Waze/PRF/CET antes da saída."
-      };
-
-      // 2. Obras (detalhadas via Overpass)
+      const acidentesInfo = { status: "FEED EXT.", chip: "chip-mod", color: "#f59e0b", val: "Sem colisão aberta no OSM", detail: "OSM não transmite sinistros ao vivo; confira Waze/CET antes da saída." };
       const obrasCount = overpass.obras.length;
       const obrasInfo = overpass.ok
-        ? (obrasCount
-          ? {
-              status: `${obrasCount} OBRA(S)`,
-              chip: "chip-alto",
-              color: "#ef4444",
-              val: overpass.obras.map(o => `${o.nome} (${o.tipo})`).join(" • "),
-              detail: "Trecho em construção/interdição mapeado no trajeto."
-            }
-          : {
-              status: "SEM OBRA",
-              chip: "chip-ok",
-              color: "#22c55e",
-              val: "Nenhuma obra no raio OSM",
-              detail: "Sem bloqueio estrutural cadastrado na janela consultada."
-            })
-        : {
-            status: "PARCIAL",
-            chip: "chip-mod",
-            color: "#f59e0b",
-            val: "Consulta de obras indisponível",
-            detail: "Overpass não respondeu; use o atalho Waze/Maps abaixo."
-          };
-
-      // 3. Horários de pico
-      const picoInfo = {
-        status: peak.status,
-        chip: peak.isPeakNow ? "chip-alto" : "chip-ok",
-        color: peak.isPeakNow ? "#ef4444" : "#38bdf8",
-        val: `${peak.hourLabel} • ETA ~${totalMinutes}m`,
-        detail: peak.janela
-      };
-
-      // 4. Condição da via
+        ? (obrasCount ? { status: `${obrasCount} OBRA(S)`, chip: "chip-alto", color: "#ef4444", val: overpass.obras.map(o => `${o.nome} (${o.tipo})`).join(" • "), detail: "Trecho em construção/interdição mapeado no trajeto." }
+          : { status: "SEM OBRA", chip: "chip-ok", color: "#22c55e", val: "Nenhuma obra no raio OSM", detail: "Sem bloqueio estrutural cadastrado na janela consultada." })
+        : { status: "PARCIAL", chip: "chip-mod", color: "#f59e0b", val: "Consulta de obras indisponível", detail: "Overpass não respondeu; use o atalho Waze abaixo." };
+      const picoInfo = { status: peak.status, chip: peak.isPeakNow ? "chip-alto" : "chip-ok", color: peak.isPeakNow ? "#ef4444" : "#38bdf8", val: `${peak.hourLabel} • ETA ~${totalMinutes}m`, detail: peak.janela };
       const surfText = overpass.surfaces.length ? overpass.surfaces.slice(0, 2).join(", ") : "asfalto/urbano";
       const speedText = speedKmh ? `${speedKmh.toFixed(0)} km/h méd.` : "vel. estimada";
-      const viaInfo = {
-        status: speedKmh && speedKmh < 24 ? "LENTA" : "FLUIDA",
-        chip: speedKmh && speedKmh < 24 ? "chip-mod" : "chip-ok",
-        color: speedKmh && speedKmh < 24 ? "#f59e0b" : "#22c55e",
-        val: `${roadCtx?.road || "Corredor"} • ${speedText}`,
-        detail: `Superfície: ${surfText}${roadCtx?.suburb ? ` • ${roadCtx.suburb}` : ""}.`
-      };
+      const viaInfo = { status: speedKmh && speedKmh < 24 ? "LENTA" : "FLUIDA", chip: speedKmh && speedKmh < 24 ? "chip-mod" : "chip-ok", color: speedKmh && speedKmh < 24 ? "#f59e0b" : "#22c55e", val: `${roadCtx?.road || "Corredor"} • ${speedText}`, detail: `Superfície: ${surfText}${roadCtx?.suburb ? ` • ${roadCtx.suburb}` : ""}.` };
 
-      // Score de risco (maior ocupação reduz risco até 100%; >100% alerta de excesso físico)
       let score = 46 + peak.extraPenalty + (obrasCount * 12);
       const alertas = [], recomendacoes = [];
 
@@ -1366,44 +1340,20 @@
         recomendacoes.push("Captar novos embarques no corredor ou consolidar com rota vizinha.");
       }
 
-      if (obrasCount > 0) {
-        alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Obra detectada na web: ${obrasInfo.val}.` });
-        recomendacoes.push("Definir rota alternativa antes da saída e avisar motoristas sobre afunilamento.");
-      }
-      if (peak.isPeakNow) {
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Janela de pico ativa (${peak.hourLabel}); retenção provável nos acessos.` });
-        recomendacoes.push("Antecipar saída em 10–15 min e priorizar embarques em pontos de fácil parada.");
-      }
-      if (km >= 110) { score += 14; alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Trecho longo (${km} km) amplia exposição viária e consumo.` }); }
-      if (dispersaoRatio > 0.75 && totalPax >= 4) {
-        score += 10;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Dispersão alta (${uniqueCeps} CEPs) eleva tempo ocioso entre embarques.` });
-        recomendacoes.push("Agrupar embarques em pontos de encontro para reduzir tempo ocioso.");
-      }
+      if (obrasCount > 0) { alertas.push({ sev: "ALTO", chip: "chip-alto", accent: "#ef4444", txt: `Obra detectada na web: ${obrasInfo.val}.` }); recomendacoes.push("Definir rota alternativa antes da saída e avisar motoristas."); }
+      if (peak.isPeakNow) { alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Janela de pico ativa (${peak.hourLabel}); retenção provável.` }); recomendacoes.push("Antecipar saída em 10–15 min."); }
+      if (km >= 110) { score += 14; alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Trecho longo (${km} km) amplia exposição viária.` }); }
+      if (dispersaoRatio > 0.75 && totalPax >= 4) { score += 10; alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Dispersão alta (${uniqueCeps} CEPs) eleva tempo ocioso.` }); recomendacoes.push("Agrupar embarques em pontos de encontro."); }
       const states = new Set(validStops.map(s => s.state).filter(Boolean));
-      if (states.size > 1) {
-        score += 8;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Travessia entre UFs detectada na web (${[...states].join(" → ")}).` });
-      }
-      if (validStops.length < 2) {
-        score += 6;
-        alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: "Consulta web de CEP incompleta; validar CEPs na matriz." });
-      }
-
+      if (states.size > 1) { score += 8; alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: `Travessia entre UFs detectada na web (${[...states].join(" → ")}).` }); }
+      if (validStops.length < 2) { score += 6; alertas.push({ sev: "MOD", chip: "chip-mod", accent: "#f59e0b", txt: "Consulta web de CEP incompleta; validar CEPs na matriz." }); }
       if (!recomendacoes.length) recomendacoes.push("Operação aderente ao SLA: manter monitoramento 3D, Waze ativo e janela atual.");
 
       score = Math.min(98, Math.max(5, score));
       const nivel = score >= 65 ? "ALTO" : (score >= 38 ? "MODERADO" : "BAIXO");
       const cor = score >= 65 ? "#ef4444" : (score >= 38 ? "#f59e0b" : "#22c55e");
 
-      const riscosInfo = {
-        status: nivel,
-        chip: score >= 65 ? "chip-alto" : (score >= 38 ? "chip-mod" : "chip-ok"),
-        color: cor,
-        val: `${alertas.length} ponto(s) monitorado(s)`,
-        detail: `Dispersão ${uniqueCeps} CEP(s) • ETA ~${totalMinutes}m • REI ${ctxMetrics.rei}/100.`
-      };
-
+      const riscosInfo = { status: nivel, chip: score >= 65 ? "chip-alto" : (score >= 38 ? "chip-mod" : "chip-ok"), color: cor, val: `${alertas.length} ponto(s) monitorado(s)`, detail: `Dispersão ${uniqueCeps} CEP(s) • ETA ~${totalMinutes}m • REI ${ctxMetrics.rei}/100.` };
       const cards = [
         { title: "Acidentes", ...acidentesInfo },
         { title: "Obras & Interdições", ...obrasInfo },
@@ -1411,7 +1361,6 @@
         { title: "Condição da Via", ...viaInfo },
         { title: "Riscos Reportados", ...riscosInfo }
       ];
-
       document.getElementById("intel-grid").innerHTML = cards.map((c, i) => `
         <div class="intel-card" style="--ic:${c.color};--d:${i * 70}ms;">
           <div class="intel-head"><span class="intel-title">${esc(c.title)}</span><span class="intel-status ${c.chip}">${esc(c.status)}</span></div>
@@ -1420,10 +1369,10 @@
         </div>
       `).join("");
 
-      const firstCoord = validStops[0]?.coord || null;
-      const cepRef = rota?.origem_cep || listaAlunos[0]?.cep || "";
+      const ep = routeAnimState.wazeEndpoints;
+      const cepRef = ep.lastCep || ep.firstCep || rota?.origem_cep || "";
       document.getElementById("intel-links").innerHTML = `
-        <a class="intel-link-btn" href="${esc(buildWazeUrl(firstCoord, cepRef))}" target="_blank" rel="noopener noreferrer">Checar Acidentes/Obras no Waze</a>
+        <a class="intel-link-btn" href="${esc(ep.url || buildWazeNavigateUrl(null, cepRef))}" target="_blank" rel="noopener noreferrer">Navegar 1º → Último no Waze</a>
         <a class="intel-link-btn" href="${esc(buildGoogleMapsUrl(cepRef))}" target="_blank" rel="noopener noreferrer">Ver Trânsito no Google Maps</a>
       `;
 
@@ -1435,14 +1384,8 @@
       document.getElementById("ai-subtitle").textContent = `Rota ${codigo} • ${peak.hourLabel} • ${validStops.length} CEP(s) validados`;
       document.getElementById("ai-pulse-dot").style.background = cor;
 
-      document.getElementById("ai-alerts-list").innerHTML = alertas.map((a, i) => `
-        <div class="ai-item" style="--accent:${a.accent};--d:${i * 90}ms;"><span class="ai-chip ${a.chip}">${a.sev}</span>${esc(a.txt)}</div>
-      `).join("");
-
-      document.getElementById("ai-recs-list").innerHTML = recomendacoes.map((r, i) => `
-        <div class="ai-item" style="--accent:#38bdf8;--d:${(i + 1) * 90}ms;"><span class="ai-chip chip-rec">Ação</span>${esc(r)}</div>
-      `).join("");
-
+      document.getElementById("ai-alerts-list").innerHTML = alertas.map((a, i) => `<div class="ai-item" style="--accent:${a.accent};--d:${i * 90}ms;"><span class="ai-chip ${a.chip}">${a.sev}</span>${esc(a.txt)}</div>`).join("");
+      document.getElementById("ai-recs-list").innerHTML = recomendacoes.map((r, i) => `<div class="ai-item" style="--accent:#38bdf8;--d:${(i + 1) * 90}ms;"><span class="ai-chip chip-rec">Ação</span>${esc(r)}</div>`).join("");
       animateRiskScore(score, cor);
 
       lastRouteSnapshot = {
@@ -1450,8 +1393,7 @@
         pax: totalPax, veicCount: ctxMetrics.veicCount, cap: ctxMetrics.cap,
         ocupPct, kmPerPax: ctxMetrics.kmPerPax, idleMin: ctxMetrics.idleMin,
         custoPax: ctxMetrics.custoPax, custoKm: ctxMetrics.custoKm, rei: ctxMetrics.rei,
-        score, nivel,
-        intel: { acidentes: acidentesInfo.val, obras: obrasInfo.val, pico: picoInfo.val, via: viaInfo.val },
+        score, nivel, intel: { acidentes: acidentesInfo.val, obras: obrasInfo.val, pico: picoInfo.val, via: viaInfo.val },
         alertas: alertas.map(a => a.txt), recs: recomendacoes
       };
       document.getElementById("btn-copiar-resumo").disabled = false;
@@ -1467,6 +1409,26 @@
 
       const infoList = await Promise.all(stopsRaw.map(async s => ({ ...s, info: await fetchCepInfo(s.cep) })));
       const validStops = infoList.filter(s => s.info?.coord).map(s => ({ ...s, coord: s.info.coord, state: s.info.state }));
+
+      // 1º e último embarque (prioriza alunos; fallback para origem/destino)
+      const alunoStops = infoList.filter(s => s.kind === "aluno" && String(s.cep || "").trim());
+      const firstBoard = alunoStops[0] || infoList[0];
+      const lastBoard  = alunoStops[alunoStops.length - 1] || infoList[infoList.length - 1];
+      const wazeTargetCoord = lastBoard?.info?.coord || firstBoard?.info?.coord || null;
+      const wazeTargetCep   = lastBoard?.cep || firstBoard?.cep || rota?.destino_cep || rota?.origem_cep || "";
+
+      routeAnimState.wazeEndpoints = {
+        firstCep: firstBoard?.cep || "",
+        firstLabel: firstBoard?.label || "1º Embarque",
+        firstCoord: firstBoard?.info?.coord || null,
+        lastCep: lastBoard?.cep || "",
+        lastLabel: lastBoard?.label || "Último Embarque",
+        lastCoord: lastBoard?.info?.coord || null,
+        url: buildWazeNavigateUrl(wazeTargetCoord, wazeTargetCep),
+        embedUrl: buildWazeEmbedUrl(wazeTargetCoord || firstBoard?.info?.coord)
+      };
+      updateWazeEndpointsBar();
+
       const roadCtx = validStops[0]?.coord ? await fetchWebRoadContext(validStops[0].coord) : null;
 
       let osrm = null;
@@ -1502,41 +1464,44 @@
       renderEtaTimeline(stopsWithEta, rota);
 
       const canvas = document.getElementById("rota-canvas");
-      if (!canvas) return;
-      const w = canvas.clientWidth || 520, h = canvas.clientHeight || 350, padX = 52, padY = 66;
-      let projStops = [], rawLine = [];
-      if (osrm?.coords?.length >= 2 && validStops.length >= 2) {
-        const lats = osrm.coords.map(p => p.lat), lngs = osrm.coords.map(p => p.lng);
-        const minLat = Math.min(...lats), spanLat = Math.max(0.004, Math.max(...lats) - minLat);
-        const minLng = Math.min(...lngs), spanLng = Math.max(0.004, Math.max(...lngs) - minLng);
-        const toIso = (c) => {
-          const nx = (c.lng - minLng) / spanLng, ny = 1 - (c.lat - minLat) / spanLat;
-          return { x: padX + (nx * 0.8 + ny * 0.2) * (w - padX * 2), y: padY + (ny * 0.72 + (1 - nx) * 0.14) * (h - padY * 2) };
-        };
-        rawLine = osrm.coords.map(toIso);
-        projStops = validStops.map(s => ({ ...toIso(s.coord), label: s.label, cep: s.cep, kind: s.kind }));
-      } else {
-        const n = Math.max(3, stopsRaw.length);
-        projStops = stopsRaw.map((s, i) => {
-          const f = i / Math.max(1, n - 1);
-          return { x: padX + f * (w - padX * 2), y: h * 0.56 + Math.sin(f * Math.PI * 2.4) * (h * 0.2), label: s.label, cep: s.cep, kind: s.kind };
-        });
-        rawLine = buildSmoothPolyline(projStops, 30);
+      if (canvas) {
+        const w = canvas.clientWidth || 520, h = canvas.clientHeight || 350, padX = 52, padY = 66;
+        let projStops = [], rawLine = [];
+        if (osrm?.coords?.length >= 2 && validStops.length >= 2) {
+          const lats = osrm.coords.map(p => p.lat), lngs = osrm.coords.map(p => p.lng);
+          const minLat = Math.min(...lats), spanLat = Math.max(0.004, Math.max(...lats) - minLat);
+          const minLng = Math.min(...lngs), spanLng = Math.max(0.004, Math.max(...lngs) - minLng);
+          const toIso = (c) => {
+            const nx = (c.lng - minLng) / spanLng, ny = 1 - (c.lat - minLat) / spanLat;
+            return { x: padX + (nx * 0.8 + ny * 0.2) * (w - padX * 2), y: padY + (ny * 0.72 + (1 - nx) * 0.14) * (h - padY * 2) };
+          };
+          rawLine = osrm.coords.map(toIso);
+          projStops = validStops.map(s => ({ ...toIso(s.coord), label: s.label, cep: s.cep, kind: s.kind }));
+        } else {
+          const n = Math.max(3, stopsRaw.length);
+          projStops = stopsRaw.map((s, i) => {
+            const f = i / Math.max(1, n - 1);
+            return { x: padX + f * (w - padX * 2), y: h * 0.56 + Math.sin(f * Math.PI * 2.4) * (h * 0.2), label: s.label, cep: s.cep, kind: s.kind };
+          });
+          rawLine = buildSmoothPolyline(projStops, 30);
+        }
+
+        const samples = [];
+        let totalLen = 0;
+        for (let i = 0; i < rawLine.length; i++) {
+          const p = rawLine[i];
+          if (i > 0) totalLen += Math.hypot(p.x - rawLine[i - 1].x, p.y - rawLine[i - 1].y);
+          const prev = rawLine[Math.max(0, i - 1)], next = rawLine[Math.min(rawLine.length - 1, i + 1)];
+          samples.push({ x: p.x, y: p.y, len: totalLen, angle: Math.atan2(next.y - prev.y, next.x - prev.x) });
+        }
+
+        routeAnimState.points = projStops.map((pt, idx) => ({ ...pt, etaMin: idx === 0 ? 0 : Math.max(1, Math.round((idx / Math.max(1, projStops.length - 1)) * totalMinutes)) }));
+        routeAnimState.pathSamples = samples; routeAnimState.totalLen = Math.max(1, totalLen); routeAnimState.dist = 0;
+        const hudMode = document.getElementById("hud-mode");
+        if (hudMode) hudMode.textContent = `${routeAnimState.sourceType} • ~${totalMinutes} min`;
       }
 
-      const samples = [];
-      let totalLen = 0;
-      for (let i = 0; i < rawLine.length; i++) {
-        const p = rawLine[i];
-        if (i > 0) totalLen += Math.hypot(p.x - rawLine[i - 1].x, p.y - rawLine[i - 1].y);
-        const prev = rawLine[Math.max(0, i - 1)], next = rawLine[Math.min(rawLine.length - 1, i + 1)];
-        samples.push({ x: p.x, y: p.y, len: totalLen, angle: Math.atan2(next.y - prev.y, next.x - prev.x) });
-      }
-
-      routeAnimState.points = projStops.map((pt, idx) => ({ ...pt, etaMin: idx === 0 ? 0 : Math.max(1, Math.round((idx / Math.max(1, projStops.length - 1)) * totalMinutes)) }));
-      routeAnimState.pathSamples = samples; routeAnimState.totalLen = Math.max(1, totalLen); routeAnimState.dist = 0;
-      document.getElementById("hud-mode").textContent = `${routeAnimState.sourceType} • ~${totalMinutes} min`;
-
+      if (routeAnimState.viewMode === "waze") setVisualMode("waze");
       await avaliarRiscoIAWeb(codigo, rota, listaAlunos, vanRef, totalMinutes, validStops, ctxMetrics, roadCtx, osrm, overpass);
     }
 
