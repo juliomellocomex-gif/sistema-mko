@@ -52,50 +52,26 @@
       padding: 20px 14px;
       flex-shrink: 0;
     }
-    .brand {
-      padding: 0 8px 18px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      margin-bottom: 16px;
-    }
+    .brand { padding: 0 8px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px; }
     .brand h1 { margin: 0; font-size: 20px; font-weight: 700; color: #fff; }
     .brand p { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
     .nav-group-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #94a3b8;
-      padding: 12px 10px 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #94a3b8; padding: 12px 10px 6px;
     }
     .nav-item {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      color: #cbd5e1;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      cursor: pointer;
-      margin-bottom: 3px;
+      width: 100%; text-align: left; background: transparent; border: none; color: #cbd5e1;
+      padding: 10px 12px; border-radius: 8px; font-size: 14px; cursor: pointer; margin-bottom: 3px;
       transition: background 0.15s, color 0.15s;
     }
     .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
     .nav-item.active { background: var(--blue); color: #fff; font-weight: 600; }
 
-    .sidebar-footer {
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-
+    .sidebar-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
     .share-mko-card {
-      margin-bottom: 12px;
-      padding: 12px;
-      border-radius: 14px;
+      margin-bottom: 12px; padding: 12px; border-radius: 14px;
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.24) 0%, rgba(14, 165, 233, 0.14) 100%);
-      border: 1px solid rgba(125, 211, 252, 0.32);
-      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
+      border: 1px solid rgba(125, 211, 252, 0.32); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
     }
     .share-mko-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .share-mko-badge {
@@ -113,7 +89,6 @@
       border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 9px; padding: 9px 10px;
       font-size: 12px; font-weight: 700; color: #f8fafc; background: rgba(15, 23, 42, 0.65); cursor: pointer;
     }
-
     .user-box { padding: 0 6px 12px; font-size: 13px; }
     .user-name { font-weight: 600; color: #fff; }
     .user-email { font-size: 12px; color: #94a3b8; word-break: break-all; margin-top: 2px; }
@@ -121,21 +96,12 @@
       display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 600;
       padding: 2px 8px; border-radius: 999px; background: rgba(22,163,74,0.2); color: #86efac;
     }
-    .btn-logout {
-      width: 100%; background: var(--red); color: #fff; border: none; padding: 10px;
-      border-radius: 8px; font-weight: 600; cursor: pointer;
-    }
+    .btn-logout { width: 100%; background: var(--red); color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; }
 
     /* Main */
     .main { flex: 1; padding: 28px 32px; overflow-x: hidden; }
-    .top-bar {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      flex-wrap: wrap; gap: 14px; margin-bottom: 22px;
-    }
-    .unit-badge {
-      display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 12px;
-      font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
-    }
+    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+    .unit-badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
     .page-title { margin: 0; font-size: 28px; font-weight: 800; color: var(--text); }
     .page-desc { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
 
@@ -148,71 +114,38 @@
     }
     .hero-overview h2 { margin: 0 0 6px; font-size: 22px; }
     .hero-overview p { margin: 0; font-size: 13px; color: #cbd5e1; max-width: 620px; }
-    .hero-pill {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 14px; padding: 12px 16px; font-size: 12px; backdrop-filter: blur(8px);
-    }
-    .overview-big-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px; margin-bottom: 18px;
-    }
-    .big-stat {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 20px; box-shadow: 0 6px 18px rgba(15,23,42,0.05); position: relative; overflow: hidden;
-    }
+    .hero-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 12px 16px; font-size: 12px; backdrop-filter: blur(8px); }
+    .overview-big-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .big-stat { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: 0 6px 18px rgba(15,23,42,0.05); position: relative; overflow: hidden; }
     .big-stat::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--accent, var(--blue)); }
     .big-stat-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
     .big-stat-num { font-size: 32px; font-weight: 900; color: var(--text); margin-top: 8px; line-height: 1.05; }
     .big-stat-meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
 
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
     .card h3 { margin: 0 0 8px; font-size: 16px; }
     .card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
-    .tag {
-      display: inline-block; margin-top: 12px; font-size: 11px; font-weight: 600;
-      padding: 3px 10px; border-radius: 999px; background: #eff6ff; color: #1d4ed8;
-    }
+    .tag { display: inline-block; margin-top: 12px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; }
 
     /* Matrix & Buttons */
-    .matrix-panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 22px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
-    }
+    .matrix-panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-    .tab-btn {
-      background: #f8fafc; border: 1px solid var(--border); color: var(--text);
-      padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
+    .tab-btn { background: #f8fafc; border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .rt-header h2 { margin: 0; font-size: 20px; }
     .rt-header small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
     .rt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-    .btn {
-      border: none; padding: 10px 16px; border-radius: 9px; font-size: 13px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
-    }
+    .btn { border: none; padding: 10px 16px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-download { background: var(--navy); color: #fff; }
     .btn-upload { background: var(--blue); color: #fff; }
     .btn-import { background: var(--green); color: #fff; }
-    .btn-waze { background: #0ea5e9; color: #fff; }
     .btn-del-solid { background: var(--red); color: #fff; }
     .btn-ai { background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%); color: #fff; }
-    .btn-strategic {
-      background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%); color: #fff;
-      padding: 11px 18px; border-radius: 11px; box-shadow: 0 6px 16px rgba(37,99,235,0.22);
-    }
-    .btn-danger {
-      background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;
-      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .cols-hint {
-      font-size: 12px; color: var(--muted); background: #f8fafc; border: 1px dashed #cbd5e1;
-      border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; overflow-x: auto;
-    }
+    .btn-strategic { background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%); color: #fff; padding: 11px 18px; border-radius: 11px; box-shadow: 0 6px 16px rgba(37,99,235,0.22); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .cols-hint { font-size: 12px; color: var(--muted); background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; overflow-x: auto; }
     .model-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
     .model-box h4 { margin: 0 0 8px; font-size: 13px; color: var(--navy); }
     .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; font-size: 12px; color: #334155; }
@@ -221,87 +154,16 @@
     .rt-status.info { display: block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
     .rt-status.ok   { display: block; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
     .rt-status.err  { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-    .summary-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
-    .pill-new { background: #dbeafe; color: #1e40af; }
-    .pill-upd { background: #fef3c7; color: #92400e; }
-    .pill-same { background: #e2e8f0; color: #334155; }
-    .pill-err { background: #fee2e2; color: #991b1b; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     thead tr { background: #f8fafc; }
     th { font-size: 12px; color: #334155; font-weight: 700; }
-    tbody tr.row-clickable { cursor: pointer; }
-    tbody tr.row-clickable:hover { background: #eff6ff; }
-    .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
-    .badge-new { background: #dbeafe; color: #1e40af; }
-    .badge-upd { background: #fef3c7; color: #92400e; }
-    .badge-same { background: #e2e8f0; color: #475569; }
-    .badge-err { background: #fee2e2; color: #991b1b; }
     .table-wrap { overflow-x: auto; margin-top: 8px; }
 
     /* Charts & Map */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .kpi-card { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; position: relative; overflow: hidden; }
-    .kpi-card::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--kpi-color, var(--blue)); }
-    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
-    .kpi-val { font-size: 24px; font-weight: 900; color: var(--text); margin-top: 4px; }
-    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 18px; }
     .chart-canvas { width: 100%; height: 220px; display: block; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
-    .map-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-top: 16px; }
-    @media (max-width: 980px) { .map-grid { grid-template-columns: 1fr; } }
-    .map-box { height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; }
-    .mode-switch { display: inline-flex; gap: 6px; }
-    .mode-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer; }
-    .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .route-anim-wrap { position: relative; width: 100%; height: 100%; background: #070d19; }
-    .route-anim-wrap canvas { width: 100%; height: 100%; display: block; }
-    .route-hud-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none; }
-    .route-hud-pill { background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(96, 165, 250, 0.35); color: #f8fafc; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
-    .route-hud-bottom { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 10px; padding: 8px 10px; color: #e2e8f0; font-size: 11px; }
-    .route-progress-track { width: 100%; height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.25); overflow: hidden; margin-top: 6px; }
-    .route-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #3b82f6, #38bdf8); transition: width 0.12s linear; }
-    .waze-ext-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: #f0f9ff; border: 1px solid #bae6fd; font-size: 12px; color: #0c4a6e; }
-    .alt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .alt-card { background: rgba(2, 6, 23, 0.62); border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 12px; padding: 11px 12px; cursor: pointer; }
-    .alt-card.active { border-color: #22c55e; background: rgba(34, 197, 94, 0.12); }
-    .alt-title { font-size: 12px; font-weight: 800; color: #fff; }
-    .alt-meta { font-size: 11px; color: #93c5fd; margin-top: 4px; }
-    .eta-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
-    .eta-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #f8fafc; }
-    .eta-time { font-size: 11px; font-weight: 700; color: #1d4ed8; }
-    .eta-name { font-size: 13px; font-weight: 700; margin-top: 2px; }
-    .eta-cep { font-size: 11px; color: var(--muted); }
-
-    .ai-panel { position: relative; overflow: hidden; margin-top: 18px; border-radius: 18px; padding: 20px; background: linear-gradient(135deg, #070d19 0%, #0f172a 48%, #172554 100%); color: #f8fafc; border: 1px solid rgba(96, 165, 250, 0.35); }
-    .ai-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .ai-score-card { display: flex; align-items: center; gap: 14px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 14px; padding: 10px 16px; }
-    .ai-ring { --pct: 0; --ring-color: #22c55e; width: 64px; height: 64px; border-radius: 999px; display: grid; place-items: center; background: conic-gradient(var(--ring-color) calc(var(--pct) * 1%), rgba(148, 163, 184, 0.2) 0); }
-    .ai-ring-inner { width: 50px; height: 50px; border-radius: 999px; background: #0b1220; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
-    .ai-score-num { font-size: 17px; font-weight: 900; color: #fff; }
-    .ai-score-sub { font-size: 9px; color: #94a3b8; text-transform: uppercase; }
-    .ai-meter { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; margin: 14px 0 16px; }
-    .ai-meter-fill { height: 100%; width: 0%; }
-    .ai-pulse { width: 10px; height: 10px; border-radius: 999px; background: #22c55e; flex-shrink: 0; }
-    .intel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .intel-card { background: rgba(2, 6, 23, 0.58); border: 1px solid rgba(148, 163, 184, 0.24); border-top: 3px solid var(--ic, #38bdf8); border-radius: 12px; padding: 11px 12px; }
-    .intel-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
-    .intel-title { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #cbd5e1; }
-    .intel-status { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
-    .intel-val { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .intel-detail { font-size: 11px; color: #94a3b8; line-height: 1.4; }
-    .intel-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .intel-link-btn { font-size: 11px; font-weight: 700; color: #bae6fd; background: rgba(37, 99, 235, 0.24); border: 1px solid rgba(125, 211, 252, 0.35); padding: 5px 10px; border-radius: 8px; text-decoration: none; }
-    .ai-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .ai-section { background: rgba(15, 23, 42, 0.62); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 14px; padding: 14px; }
-    .ai-section-title { font-size: 12px; font-weight: 800; text-transform: uppercase; color: #93c5fd; margin: 0 0 10px; }
-    .ai-list { display: flex; flex-direction: column; gap: 8px; }
-    .ai-item { background: rgba(2, 6, 23, 0.55); border-left: 3px solid var(--accent, #38bdf8); border-radius: 8px; padding: 9px 11px; font-size: 12px; line-height: 1.45; }
-    .ai-chip { display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; margin-right: 6px; text-transform: uppercase; }
-    .chip-alto { background: rgba(239,68,68,0.22); color: #fca5a5; }
-    .chip-rec  { background: rgba(56,189,248,0.22); color: #7dd3fc; }
-
+    .map-box { height: 380px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; margin-top: 12px; }
     .filter-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
     .filter-input, .filter-select { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13px; background: #fff; }
 
@@ -314,17 +176,11 @@
     }
     .turismo-hero h2 { margin: 0 0 6px; font-size: 22px; }
     .turismo-hero p { margin: 0; font-size: 13px; color: #cbd5e1; max-width: 660px; }
-    .turismo-toolbar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 18px;
-    }
+    .turismo-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
     .turismo-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start; }
     @media (max-width: 1040px) { .turismo-grid { grid-template-columns: 1fr; } }
     .event-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-    .event-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
-      cursor: pointer; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
-    }
+    .event-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; cursor: pointer; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; }
     .event-card:hover { transform: translateY(-2px); border-color: #38bdf8; box-shadow: 0 12px 24px rgba(15,23,42,0.08); }
     .event-card.active { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.22); background: #f8fbff; }
     .event-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -337,48 +193,25 @@
     .event-price-row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--border); padding-top: 10px; }
     .event-pax-price { font-size: 20px; font-weight: 900; color: var(--navy); }
     .event-pax-sub { font-size: 11px; color: var(--muted); }
-    .quote-box {
-      background: linear-gradient(160deg, #070d19 0%, #0f172a 100%); color: #f8fafc;
-      border-radius: 20px; padding: 20px; border: 1px solid rgba(125,211,252,0.28);
-      box-shadow: 0 16px 34px rgba(15,23,42,0.2); position: sticky; top: 18px;
-    }
+    .quote-box { background: linear-gradient(160deg, #070d19 0%, #0f172a 100%); color: #f8fafc; border-radius: 20px; padding: 20px; border: 1px solid rgba(125,211,252,0.28); box-shadow: 0 16px 34px rgba(15,23,42,0.2); position: sticky; top: 18px; }
     .quote-price-hero { background: rgba(37, 99, 235, 0.22); border: 1px solid rgba(125, 211, 252, 0.35); border-radius: 16px; padding: 16px; margin: 14px 0; }
     .quote-price-big { font-size: 34px; font-weight: 900; color: #fff; line-height: 1.05; }
-    .quote-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
-    .quote-kpi { background: rgba(2,6,23,0.55); border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 10px 12px; }
-    .quote-kpi-l { font-size: 10px; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
-    .quote-kpi-v { font-size: 16px; font-weight: 800; color: #fff; margin-top: 3px; }
-    .critique-banner {
-      margin-top: 12px; padding: 11px 13px; border-radius: 12px; font-size: 12px; line-height: 1.45;
-      border-left: 4px solid #22c55e; background: rgba(22,163,74,0.16); color: #dcfce7;
-    }
+    .critique-banner { margin-top: 12px; padding: 11px 13px; border-radius: 12px; font-size: 12px; line-height: 1.45; border-left: 4px solid #22c55e; background: rgba(22,163,74,0.16); color: #dcfce7; }
     .critique-banner.warn { border-left-color: #f59e0b; background: rgba(245,158,11,0.18); color: #fef3c7; }
     .critique-banner.bad  { border-left-color: #ef4444; background: rgba(239,68,68,0.2); color: #fecaca; }
 
-    /* Eventos em SP — Multi-eventos + Folder IA */
-    .multi-events-bar {
-      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px;
-    }
-    .ev-pill-card {
-      min-width: 225px; background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 14px; cursor: pointer; flex-shrink: 0; transition: border-color 0.15s, transform 0.15s;
-    }
+    .multi-events-bar { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px; }
+    .ev-pill-card { min-width: 225px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; cursor: pointer; flex-shrink: 0; transition: border-color 0.15s, transform 0.15s; }
     .ev-pill-card:hover { transform: translateY(-1px); border-color: #38bdf8; }
     .ev-pill-card.active { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.2); background: #f8fbff; }
     .promo-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; margin-top: 16px; }
     @media (max-width: 1040px) { .promo-grid { grid-template-columns: 1fr; } }
-    .promo-canvas-wrap {
-      background: #070d19; border-radius: 18px; padding: 14px;
-      border: 1px solid rgba(125, 211, 252, 0.35); box-shadow: 0 16px 34px rgba(15, 23, 42, 0.22);
-    }
+    .promo-canvas-wrap { background: #070d19; border-radius: 18px; padding: 14px; border: 1px solid rgba(125, 211, 252, 0.35); box-shadow: 0 16px 34px rgba(15, 23, 42, 0.22); }
     .promo-canvas-wrap canvas { width: 100%; aspect-ratio: 4 / 5; display: block; border-radius: 12px; }
     .detail-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     .detail-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); font-size: 13px; }
     .media-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 10px; }
-    .media-thumb {
-      border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer;
-      aspect-ratio: 1 / 1; background: #0f172a; position: relative;
-    }
+    .media-thumb { border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; aspect-ratio: 1 / 1; background: #0f172a; position: relative; }
     .media-thumb.active { border-color: #22c55e; }
     .media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -391,11 +224,7 @@
     .modal-field input, .modal-field textarea { border: 1px solid #cbd5e1; border-radius: 9px; padding: 9px 11px; font-size: 13px; font-family: inherit; }
     .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 14px; }
 
-    @media (max-width: 860px) {
-      body { flex-direction: column; }
-      .sidebar { width: 100%; }
-      .main { padding: 18px; }
-    }
+    @media (max-width: 860px) { body { flex-direction: column; } .sidebar { width: 100%; } .main { padding: 18px; } }
   </style>
 </head>
 <body>
@@ -479,7 +308,7 @@
   </div>
 
   <script>
-    // ===== CONFIGURAÇÕES =====
+    // ===== CONFIGURAÇÕES & HTTP =====
     const SUPABASE_URL = "https://fswtjkuxyyfvoiduvbwi.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZzd3Rqa3V4eXlmdm9pZHV2YndpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODM1MDIsImV4cCI6MjExMzI1OTUwMn0.NW4_AdBgBt1LbGvGe1BO2aA2PFu_4_tYaIxv2nYiPz8";
     const DEFAULT_DIESEL_PRICE = 6.19;
@@ -491,9 +320,67 @@
     window.MKO_AI_CONFIG = window.MKO_AI_CONFIG || { enabled: false, endpoint: "" };
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    function normalizeHttpUrl(rawUrl, fallbackUrl = "") {
+      try {
+        const base = window.location.origin && /^https?:/i.test(window.location.origin)
+          ? window.location.origin
+          : "https://sistema-mko.vercel.app";
+        const parsed = new URL(String(rawUrl || "").trim(), base);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          if (window.location.protocol === "https:" && parsed.protocol === "http:" && parsed.hostname !== "localhost" && parsed.hostname !== "127.0.0.1") {
+            parsed.protocol = "https:";
+          }
+          return parsed.toString();
+        }
+        return fallbackUrl;
+      } catch (_) {
+        return fallbackUrl;
+      }
+    }
+
+    function openSafeExternalUrl(rawUrl) {
+      const trimmed = String(rawUrl || "").trim();
+      if (/^mailto:/i.test(trimmed)) {
+        window.open(trimmed, "_blank", "noopener,noreferrer");
+        return;
+      }
+      const safeUrl = normalizeHttpUrl(trimmed, "");
+      if (!safeUrl) return;
+      window.open(safeUrl, "_blank", "noopener,noreferrer");
+    }
+
+    async function fetchHttpJson(rawUrl, options = {}, timeoutMs = 8000) {
+      const url = normalizeHttpUrl(rawUrl, "");
+      if (!url) throw new Error("URL HTTP inválida.");
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, {
+          ...options,
+          cache: options.cache || "no-store",
+          signal: controller.signal,
+          headers: { Accept: "application/json", ...(options.headers || {}) }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function applySafeImgCors(imgEl, src) {
+      const trimmed = String(src || "").trim();
+      if (/^https?:\/\//i.test(trimmed)) {
+        imgEl.crossOrigin = "anonymous";
+      } else {
+        imgEl.removeAttribute("crossOrigin");
+      }
+      imgEl.src = trimmed;
+    }
+
     // ===== PARTILHA RÁPIDA =====
     document.getElementById("btn-share-whatsapp-mko")?.addEventListener("click", () => {
-      window.open(`https://wa.me/?text=${encodeURIComponent(MKO_SHARE_MSG)}`, "_blank", "noopener,noreferrer");
+      openSafeExternalUrl(`https://wa.me/?text=${encodeURIComponent(MKO_SHARE_MSG)}`);
     });
     document.getElementById("btn-copy-mko-link")?.addEventListener("click", async (e) => {
       const btn = e.currentTarget;
@@ -504,7 +391,7 @@
       } catch { window.prompt("Copie o convite do Grupo MKO:", MKO_SHARE_MSG); }
     });
 
-    // ===== MATRIZES (MKO TRANSPORTE - INTOCADO) =====
+    // ===== MATRIZES (MKO TRANSPORTE) =====
     const MATRIZES = {
       rotas: { label: "Rotas", sheet: "Rotas", file: "MKO_Rotas_base.xlsx", table: "mko_rotas", pk: "codigo_rota", columns: ["codigo_rota", "nome_rota", "origem_cep", "destino_cep", "km_ida_volta", "status"], numeric: ["km_ida_volta"], dates: [] },
       veiculos: { label: "Veículos", sheet: "Veículos", file: "MKO_Veículos_base.xlsx", table: "mko_veiculos", pk: "placa", columns: ["placa", "modelo", "tipo", "capacidade", "consumo_km_l", "status"], numeric: ["capacidade", "consumo_km_l"], dates: [] },
@@ -524,16 +411,16 @@
       transporte: {
         badge: "MKO Transporte",
         items: {
-          visao: { title: "Visão Geral — MKO Transporte", desc: "Big numbers da operação, eficiência de frota, custos unitários e contratos no Supabase." },
+          visao: { title: "Visão Geral — MKO Transporte", desc: "Fretamento contínuo, corredores universitários e unit economics no Supabase." },
           matrizes: { title: "Matrizes de Dados — MKO Transporte", desc: "Fluxo seguro em Excel, modelo de custos por passageiro e gestão manual." },
-          consulta_rota: { title: "Consulta de Rota e Análise Crítica — MKO Transporte", desc: "Mapa OSRM/Waze, simulação 3D MKO, alternativas 1º→Último, análise crítica IA e passageiros." },
-          custos: { title: "Custos e Lucro Presumido — MKO Transporte", desc: "Custo modelo vs. real por passageiro, gross-up tributário e margem operacional." },
-          crm: { title: "CRM e Contratos — MKO Transporte", desc: "Gestão comercial, MRR, renovações e vigência integrada a mko_contratos." },
+          consulta_rota: { title: "Consulta de Rota — MKO Transporte", desc: "Consulta de rotas, mapa e passageiros vinculados." },
+          custos: { title: "Custos e Lucro Presumido — MKO Transporte", desc: "Custo unitário por passageiro, tributação e margem operacional." },
+          crm: { title: "CRM e Contratos — MKO Transporte", desc: "Carteira ativa, MRR e vigência integrada a mko_contratos." },
           licencas: {
             title: "Licenças — MKO Transporte",
             desc: "Controle de licenciamento veicular, ARTESP/SPTrans, apólices, vistorias e vencimentos.",
             cards: [
-              { title: "ARTESP / Fretamento Intermunicipal", text: "Acompanhe renovações, certificados de cadastro e conformidade de linhas.", tag: "Regulatório" },
+              { title: "ARTESP / Fretamento Intermunicipal", text: "Renovações, certificados de cadastro e conformidade de linhas.", tag: "Regulatório" },
               { title: "SPTrans / Operação Urbana", text: "Validade de credenciais, selos de vistoria e documentação por prefixo.", tag: "São Paulo" },
               { title: "Seguro RCF-V & APP", text: "Cobertura de passageiros, franquias e datas de renovação da frota.", tag: "Proteção" },
               { title: "CRLV & Cronotacógrafo", text: "Controle de aferição anual e débitos pendentes por placa.", tag: "Frota" }
@@ -574,27 +461,15 @@
     let activeMatrixKey = "rotas";
     let pendingRows = [];
     let lastRouteSnapshot = null;
-    let aiScoreRaf = null;
     let mapInstance = null;
-    let mapLayers = null;
-    const cepGeoCache = new Map();
-
-    let routeAnimState = {
-      rafId: null, playing: true, speed: 1, points: [], pathSamples: [],
-      totalLen: 0, dist: 0, lastTs: 0, wheelPhase: 0, routeCode: "",
-      sourceType: "3D Simulado", selectedStopIdx: 0, totalMinutes: 45,
-      viewMode: "3d", alternatives: [], selectedAltIdx: 0,
-      wazeEndpoints: { firstCep: "", firstLabel: "", firstCoord: null, lastCep: "", lastLabel: "", lastCoord: null, url: "", embedUrl: "" }
-    };
+    const TURISMO_STORAGE_KEY = "mko_turismo_state_v1";
 
     function loadTurismoSavedState() {
       try {
         const raw = localStorage.getItem(TURISMO_STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (_) {}
-      return null;
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) { return null; }
     }
-
     const savedTurismo = loadTurismoSavedState();
 
     let turismoState = {
@@ -602,7 +477,6 @@
       roteiros: [...SP_ROTEIROS_PARQUES],
       vehicles: [],
       selectedEventId: savedTurismo?.selectedEventId || SP_EVENTS_RADAR[1].id,
-      selectedRoteiroId: SP_ROTEIROS_PARQUES[0].id,
       selectedVehicleKey: savedTurismo?.selectedVehicleKey || "",
       ocupPct: savedTurismo?.ocupPct ?? 85,
       margemPct: savedTurismo?.margemPct ?? 28,
@@ -625,29 +499,10 @@
       } catch (_) {}
     }
 
-    function esc(v) {
-      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
+    function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function fmtBRL(n) { return `R$ ${(Number(n) || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
-    function buildGoogleMapsUrl(cep) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}`; }
-    function buildWazeNavigateUrl(coord, cep) {
-      if (coord && Number.isFinite(coord.lat) && Number.isFinite(coord.lng)) {
-        return `https://www.waze.com/ul?ll=${coord.lat}%2C${coord.lng}&navigate=yes`;
-      }
-      return `https://www.waze.com/ul?q=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}&navigate=yes`;
-    }
-    function buildWazeEmbedUrl(coord) {
-      if (!coord || !Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) return "";
-      return `https://embed.waze.com/iframe?zoom=14&lat=${coord.lat}&lon=${coord.lng}&ct=livemap`;
-    }
+    function destroyMap() { if (mapInstance) { try { mapInstance.remove(); } catch (_) {} mapInstance = null; } }
 
-    function stopRouteAnimation() {
-      if (routeAnimState.rafId) { cancelAnimationFrame(routeAnimState.rafId); routeAnimState.rafId = null; }
-      if (aiScoreRaf) { cancelAnimationFrame(aiScoreRaf); aiScoreRaf = null; }
-    }
-    function destroyMap() {
-      if (mapInstance) { try { mapInstance.remove(); } catch (_) {} mapInstance = null; mapLayers = null; }
-    }
     function normalizeVal(val, col, meta) {
       if (val === undefined || val === null || String(val).trim() === "") return null;
       if (meta.numeric.includes(col)) { const n = Number(String(val).replace(",", ".")); return Number.isNaN(n) ? null : n; }
@@ -693,16 +548,14 @@
       const lucroLiquido = receitaAlvo - custoTotalComTributos;
       const precoMinPax = custoTotalComTributos / paxPagantes;
       const precoLucroPax = receitaAlvo / paxPagantes;
-
       let diagnostico = "Margem saudável para operação turística em SP.", nivel = "ok";
       if (ocupPct < 70) { diagnostico = "Alerta crítico: ocupação abaixo de 70% exige ticket alto; avalie migrar para veículo menor."; nivel = "bad"; }
       else if (cap < 25 && (ev.tipo === "Show" || ev.tipo === "Festival")) { diagnostico = "Atenção: van executiva em evento de massa costuma ter custo/PAX superior ao ônibus."; nivel = "warn"; }
-
-      return { cap, kml, paxPagantes, litros, custoDiesel, pedagio, comissao, refeicao, diaria, custoOperacional, tributosEst, custoTotalComTributos, receitaAlvo, lucroLiquido, precoMinPax, precoLucroPax, diagnostico, nivel };
+      return { cap, kml, paxPagantes, litros, custoDiesel, pedagio, custoTotalComTributos, receitaAlvo, lucroLiquido, precoMinPax, precoLucroPax, diagnostico, nivel };
     }
 
     function renderSection(unit, sectionKey) {
-      stopRouteAnimation(); destroyMap();
+      destroyMap();
       const unitObj = SECTIONS[unit], sec = unitObj?.items[sectionKey];
       if (!sec) return;
       document.getElementById("unit-badge").textContent = unitObj.badge;
@@ -721,7 +574,7 @@
       area.innerHTML = sec.cards ? `<div class="cards-grid">${sec.cards.map(c => `<div class="card"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="tag">${esc(c.tag)}</span></div>`).join("")}</div>` : `<div class="card"><h3>${esc(sec.title)}</h3><p>${esc(sec.desc)}</p></div>`;
     }
 
-    // ===== MKO TRANSPORTE (INTOCADO) =====
+    // ===== MKO TRANSPORTE =====
     async function renderVisaoGeralModerna() {
       const area = document.getElementById("content-area");
       area.innerHTML = `
@@ -777,7 +630,7 @@
           `<strong>Unit economics:</strong> custo médio consolidado de ${custosCalc.length ? fmtBRL(custoMedioPax) : "R$ 0,00"}/pax e MRR de ${fmtBRL(mrr)}.`,
           `<strong>Risco de ociosidade:</strong> ${ociosas} rota(s) sem alunos vinculados.`
         ].map(t => `<div style="padding:10px 12px;background:#f8fafc;border-left:3px solid #2563eb;border-radius:8px;">${t}</div>`).join("");
-      } catch (e) {
+      } catch (_) {
         document.getElementById("ov-sync-pill").textContent = "Falha ao sincronizar";
       }
     }
@@ -797,588 +650,6 @@
       });
     }
 
-    async function renderCustosLucroPresumidoView() {
-      const area = document.getElementById("content-area");
-      area.innerHTML = `<div class="matrix-panel"><div class="rt-header"><h2>Custos e Lucro Presumido — Unit Economics</h2><small>Tabela <code>mko_custos_passageiro</code>.</small></div><div id="clp-table" class="table-wrap">Carregando...</div></div>`;
-      const { data } = await sb.from("mko_custos_passageiro").select("*");
-      document.getElementById("clp-table").innerHTML = data?.length ? `<p>${data.length} modelo(s) carregado(s).</p>` : `<p>Sem modelos cadastrados.</p>`;
-    }
-    async function renderCrmContratosView() {
-      const area = document.getElementById("content-area");
-      area.innerHTML = `<div class="matrix-panel"><div class="rt-header"><h2>CRM e Contratos — Carteira Ativa</h2><small>Tabela <code>mko_contratos</code>.</small></div><div id="crm-table" class="table-wrap">Carregando...</div></div>`;
-      const { data } = await sb.from("mko_contratos").select("*");
-      document.getElementById("crm-table").innerHTML = data?.length ? `<p>${data.length} contrato(s) carregado(s).</p>` : `<p>Sem contratos cadastrados.</p>`;
-    }
-
-    // ===== MKO TURISMO — FROTA =====
-    async function garantirFrotaTurismo() {
-      if (turismoState.vehicles.length) return turismoState.vehicles;
-      const { data: veiculos } = await sb.from("mko_veiculos").select("*");
-      const fallbackFleet = [
-        { placa: "VAN-15L", modelo: "Sprinter / Executiva", tipo: "Van", capacidade: 15, consumo_km_l: 9.2 },
-        { placa: "MIC-28L", modelo: "Micro-ônibus Turismo", tipo: "Micro", capacidade: 28, consumo_km_l: 6.4 },
-        { placa: "BUS-46L", modelo: "Ônibus Rodoviário", tipo: "Ônibus", capacidade: 46, consumo_km_l: 4.2 }
-      ];
-      turismoState.vehicles = (veiculos && veiculos.length) ? veiculos : fallbackFleet;
-      if (!turismoState.selectedVehicleKey) turismoState.selectedVehicleKey = turismoState.vehicles[turismoState.vehicles.length - 1].placa;
-      return turismoState.vehicles;
-    }
-
-    // ===== MKO TURISMO — ORÇAMENTOS E ALERTAS =====
-    async function renderTurismoOrcamentosView() {
-      const area = document.getElementById("content-area");
-      area.innerHTML = `
-        <div class="turismo-hero">
-          <div><h2>Radar de Eventos SP &amp; Precificação por PAX</h2><p>Cruza eventos em SP com sua frota, impostos do Lucro Presumido e margem alvo.</p></div>
-          <div class="hero-pill" id="tur-fleet-pill">Carregando frota...</div>
-        </div>
-        <div class="turismo-toolbar">
-          <select id="tur-tipo" class="filter-select"><option value="todos">Todos os eventos</option><option value="Feira">Feiras</option><option value="Show">Shows</option><option value="Festival">Festivais</option><option value="Esporte">Esportes</option></select>
-          <select id="tur-veiculo" class="filter-select" style="min-width:220px;"></select>
-          <label style="font-size:12px;font-weight:700;color:#334155;">Ocupação: <span id="tur-ocup-lbl">${turismoState.ocupPct}%</span><input id="tur-ocup" type="range" min="40" max="100" step="5" value="${turismoState.ocupPct}" /></label>
-          <label style="font-size:12px;font-weight:700;color:#334155;">Margem: <span id="tur-marg-lbl">${turismoState.margemPct}%</span><input id="tur-marg" type="range" min="10" max="45" step="1" value="${turismoState.margemPct}" /></label>
-        </div>
-        <div class="turismo-grid">
-          <div><div class="event-cards" id="tur-events-grid"></div></div>
-          <aside class="quote-box" id="tur-quote-box"></aside>
-        </div>
-      `;
-      await garantirFrotaTurismo();
-      document.getElementById("tur-fleet-pill").textContent = `${turismoState.vehicles.length} veículo(s) disponíveis`;
-      const selVeic = document.getElementById("tur-veiculo");
-      selVeic.innerHTML = turismoState.vehicles.map(v => `<option value="${esc(v.placa)}">${esc(v.placa)} — ${esc(v.modelo || v.tipo || "Veículo")} (${v.capacidade || 15} lug.)</option>`).join("");
-      selVeic.value = turismoState.selectedVehicleKey;
-      selVeic.addEventListener("change", (e) => { turismoState.selectedVehicleKey = e.target.value; saveTurismoState(); paintTurismo(); });
-      document.getElementById("tur-tipo").addEventListener("change", paintTurismo);
-      document.getElementById("tur-ocup").addEventListener("input", (e) => { turismoState.ocupPct = Number(e.target.value); document.getElementById("tur-ocup-lbl").textContent = `${turismoState.ocupPct}%`; saveTurismoState(); paintTurismo(); });
-      document.getElementById("tur-marg").addEventListener("input", (e) => { turismoState.margemPct = Number(e.target.value); document.getElementById("tur-marg-lbl").textContent = `${turismoState.margemPct}%`; saveTurismoState(); paintTurismo(); });
-      paintTurismo();
-    }
-
-    function paintTurismo() {
-      const tipo = document.getElementById("tur-tipo")?.value || "todos";
-      const filtered = turismoState.events.filter(ev => tipo === "todos" || ev.tipo === tipo);
-      const veic = turismoState.vehicles.find(v => v.placa === turismoState.selectedVehicleKey) || turismoState.vehicles[0];
-      const evAtivo = filtered.find(e => e.id === turismoState.selectedEventId) || filtered[0] || turismoState.events[0];
-      if (evAtivo) turismoState.selectedEventId = evAtivo.id;
-
-      const grid = document.getElementById("tur-events-grid");
-      grid.innerHTML = filtered.map(ev => {
-        const calc = calcularOrcamentoEvento(ev, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
-        return `<div class="event-card ${ev.id === evAtivo?.id ? "active" : ""}" data-ev="${esc(ev.id)}"><div class="event-top"><span class="event-date">${esc(ev.data)}</span><span class="event-alert ${esc(ev.cls || "alert-vip")}">${esc(ev.alerta || ev.tipo)}</span></div><h4 class="event-title">${esc(ev.nome)}</h4><div class="event-venue">${esc(ev.local)} • ${ev.km} km</div><div class="event-price-row"><span class="event-pax-price">${fmtBRL(calc.precoLucroPax)}<span style="font-size:11px;font-weight:600;">/pax</span></span><span class="event-pax-sub">Lucro: ${fmtBRL(calc.lucroLiquido)}</span></div></div>`;
-      }).join("");
-      grid.querySelectorAll("[data-ev]").forEach(card => card.addEventListener("click", () => { turismoState.selectedEventId = card.dataset.ev; saveTurismoState(); paintTurismo(); }));
-
-      const calcAtivo = calcularOrcamentoEvento(evAtivo, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
-      document.getElementById("tur-quote-box").innerHTML = `
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#7dd3fc;">Orçamento • ${esc(veic.placa)}</div>
-        <h3 style="margin:6px 0 2px;font-size:19px;">${esc(evAtivo.nome)}</h3>
-        <div style="font-size:12px;color:#94a3b8;">${esc(evAtivo.local)} • ${calcAtivo.paxPagantes} pagantes</div>
-        <div class="quote-price-hero"><div style="font-size:11px;text-transform:uppercase;color:#bae6fd;font-weight:700;">Cobrar por Passageiro</div><div class="quote-price-big">${fmtBRL(calcAtivo.precoLucroPax)}</div><div style="font-size:12px;color:#e0f2fe;margin-top:6px;">Break-even: <strong>${fmtBRL(calcAtivo.precoMinPax)}/pax</strong></div></div>
-        <div class="critique-banner ${calcAtivo.nivel}"><strong>Análise Crítica:</strong> ${esc(calcAtivo.diagnostico)}</div>
-        <div style="display:flex;gap:8px;margin-top:14px;"><button type="button" class="btn btn-import" id="btn-enviar-para-eventos" style="flex:1;justify-content:center;padding:12px 16px;">Abrir em Eventos em SP</button></div>
-      `;
-      document.getElementById("btn-enviar-para-eventos").addEventListener("click", () => {
-        turismoState.selectedEventId = evAtivo.id;
-        saveTurismoState();
-        renderSection("turismo", "eventos");
-      });
-    }
-
-    async function renderTurismoRoteirosView() {
-      const area = document.getElementById("content-area");
-      const fleet = await garantirFrotaTurismo();
-      const veic = fleet.find(v => v.placa === turismoState.selectedVehicleKey) || fleet[0];
-      area.innerHTML = `
-        <div class="turismo-hero"><div><h2>Roteiros &amp; Excursões — SP</h2><p>Parques, zoológicos e passeios com precificação por PAX e envio direto para Eventos em SP.</p></div></div>
-        <div class="event-cards">${turismoState.roteiros.map(ev => {
-          const calc = calcularOrcamentoEvento(ev, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
-          return `<div class="event-card" data-rot="${esc(ev.id)}"><div class="event-top"><span class="event-date">${esc(ev.data)}</span><span class="event-alert alert-vip">${esc(ev.tipo)}</span></div><h4 class="event-title">${esc(ev.nome)}</h4><div class="event-venue">${esc(ev.local)} • ${ev.km} km</div><div class="event-price-row"><span class="event-pax-price">${fmtBRL(calc.precoLucroPax)}/pax</span><span class="event-pax-sub">Enviar →</span></div></div>`;
-        }).join("")}</div>
-      `;
-      area.querySelectorAll("[data-rot]").forEach(card => card.addEventListener("click", () => {
-        const rot = turismoState.roteiros.find(r => r.id === card.dataset.rot);
-        if (!rot) return;
-        const clone = { ...rot, id: `rot-${Date.now()}` };
-        turismoState.events.unshift(clone);
-        turismoState.selectedEventId = clone.id;
-        saveTurismoState();
-        renderSection("turismo", "eventos");
-      }));
-    }
-
-    // ===== BUSCA DE IMAGENS DE BANDA / ATRAÇÃO (EXEMPLO) =====
-    async function buscarImagensBanda(query) {
-      const q = String(query || "").trim();
-      if (!q) return [];
-      const results = [];
-
-      // 1. iTunes Search API (ótimo para capas/fotos de bandas como Foo Fighters, U2, etc.)
-      try {
-        const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=musicArtist,album&limit=4`);
-        const j = await r.json();
-        (j.results || []).forEach(item => {
-          const img = (item.artworkUrl100 || "").replace("100x100bb", "600x600bb");
-          if (img) results.push({ title: item.artistName || item.collectionName || q, url: img, source: "iTunes" });
-        });
-      } catch (_) {}
-
-      // 2. Wikimedia Commons API (fotos públicas de bandas/estádios)
-      try {
-        const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url&iiurlwidth=800`;
-        const r = await fetch(url);
-        const j = await r.json();
-        const pages = Object.values(j.query?.pages || {});
-        pages.forEach(p => {
-          const info = p.imageinfo?.[0];
-          const src = info?.thumburl || info?.url;
-          if (src && /\.(jpe?g|png|webp)/i.test(src)) {
-            results.push({ title: (p.title || q).replace(/^File:/i, ""), url: src, source: "Wikimedia" });
-          }
-        });
-      } catch (_) {}
-
-      return results.slice(0, 6);
-    }
-
-    async function gerarCopyFolderIA(ev, calc, bandaQuery) {
-      if (window.MKO_AI_CONFIG?.enabled && window.MKO_AI_CONFIG?.endpoint) {
-        try {
-          const res = await fetch(window.MKO_AI_CONFIG.endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ evento: ev, precoPax: calc.precoLucroPax, vagas: calc.paxPagantes, banda: bandaQuery })
-          });
-          const data = await res.json();
-          if (data?.headline) return data;
-        } catch (_) {}
-      }
-      const isShow = ev.tipo === "Show" || ev.tipo === "Festival";
-      return {
-        selo: isShow ? "EXCURSÃO OFICIAL • SHOW" : `EXCURSÃO • ${String(ev.tipo || "SP").toUpperCase()}`,
-        headline: isShow ? `${ev.nome.split("—")[0].trim()} AO VIVO EM SP` : ev.nome,
-        subheadline: `Saída ${ev.data} • ${ev.local} • Ida e volta sem estresse`,
-        cta: `Garanta sua vaga por ${fmtBRL(calc.precoLucroPax)}/pax`
-      };
-    }
-
-    // ===== MKO TURISMO — EVENTOS EM SP (MÚLTIPLOS EVENTOS + FOLDER IA) =====
-    async function renderTurismoEventosMultiView() {
-      const area = document.getElementById("content-area");
-      const fleet = await garantirFrotaTurismo();
-      const veic = fleet.find(v => v.placa === turismoState.selectedVehicleKey) || fleet[0];
-      const ev = turismoState.events.find(e => e.id === turismoState.selectedEventId) || turismoState.events[0];
-      if (!ev) return;
-      turismoState.selectedEventId = ev.id;
-
-      if (!turismoState.passageirosPorEvento[ev.id]) turismoState.passageirosPorEvento[ev.id] = [];
-      if (!turismoState.foldersPorEvento[ev.id]) {
-        turismoState.foldersPorEvento[ev.id] = {
-          query: ev.artistaBusca || ev.nome,
-          photos: [],
-          selectedPhotoUrl: "",
-          selo: `EXCURSÃO • ${String(ev.tipo || "SP").toUpperCase()}`,
-          headline: ev.nome,
-          subheadline: `${ev.data} • ${ev.local}`,
-          cta: ""
-        };
-      }
-      const folderCfg = turismoState.foldersPorEvento[ev.id];
-      const calc = calcularOrcamentoEvento(ev, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
-      if (!folderCfg.cta) folderCfg.cta = `A partir de ${fmtBRL(calc.precoLucroPax)}/pax`;
-
-      area.innerHTML = `
-        <div class="turismo-hero">
-          <div>
-            <h2>Gerenciador de Eventos em SP (${turismoState.events.length} ativos)</h2>
-            <p>Evento selecionado: <strong>${esc(ev.nome)}</strong> • Veículo: <strong>${esc(veic.placa)}</strong> (${calc.paxPagantes} vagas).</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-import" id="btn-novo-evento-toggle">+ Novo Evento</button>
-            <button type="button" class="btn btn-download" id="btn-voltar-orcamentos">Radar / Preços</button>
-            <button type="button" class="btn btn-del-solid" id="btn-excluir-evento">Excluir Evento</button>
-          </div>
-        </div>
-
-        <!-- Seletor de Múltiplos Eventos -->
-        <div class="multi-events-bar" id="multi-events-bar">
-          ${turismoState.events.map(item => {
-            const c = calcularOrcamentoEvento(item, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
-            const paxCount = (turismoState.passageirosPorEvento[item.id] || []).length;
-            return `
-              <div class="ev-pill-card ${item.id === ev.id ? "active" : ""}" data-pick-ev="${esc(item.id)}">
-                <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#0369a1;">
-                  <span>${esc(item.data)}</span>
-                  <span>${paxCount} pax</span>
-                </div>
-                <div style="font-weight:800;font-size:14px;margin:4px 0;color:#0f172a;">${esc(item.nome)}</div>
-                <div style="font-size:12px;color:#64748b;">${fmtBRL(c.precoLucroPax)}/pax • ${esc(item.tipo)}</div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-
-        <!-- Formulário Criar Novo Evento -->
-        <form id="form-novo-evento" style="display:none;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:16px;margin-bottom:18px;">
-          <div class="modal-field" style="margin:0;"><label>Nome do Evento / Banda *</label><input name="nome" required placeholder="Ex.: Iron Maiden — SP" /></div>
-          <div class="modal-field" style="margin:0;"><label>Data</label><input name="data" placeholder="15 mai/2027" /></div>
-          <div class="modal-field" style="margin:0;"><label>Local</label><input name="local" placeholder="Allianz Parque (SP)" /></div>
-          <div class="modal-field" style="margin:0;"><label>Tipo</label><select name="tipo" class="filter-select"><option value="Show">Show</option><option value="Festival">Festival</option><option value="Feira">Feira</option><option value="Esporte">Esporte</option></select></div>
-          <div class="modal-field" style="margin:0;"><label>KM Ida/Volta</label><input name="km" type="number" value="140" /></div>
-          <div class="modal-field" style="margin:0;"><label>Pedágio (R$)</label><input name="pedagio" type="number" value="85" /></div>
-          <div style="display:flex;align-items:end;gap:6px;">
-            <button type="submit" class="btn btn-import" style="flex:1;justify-content:center;">Salvar</button>
-            <button type="button" class="btn" id="btn-cancel-novo-ev" style="background:#e2e8f0;color:#0f172a;">Cancelar</button>
-          </div>
-        </form>
-
-        <!-- Estúdio de Folder com IA + Busca de Imagem da Banda -->
-        <div class="promo-grid">
-          <div class="card">
-            <h3>Estúdio de Folder com IA (Busca de Banda / Atração)</h3>
-            <p style="margin-bottom:12px;">Busque fotos reais da banda (ex.: <em>Foo Fighters</em>, <em>U2</em>) ou envie uma imagem, gere o copy com IA e monte o folder promocional.</p>
-
-            <div class="filter-row">
-              <input id="folder-band-query" class="filter-input" type="text" value="${esc(folderCfg.query)}" placeholder="Nome da banda ou evento..." style="flex:1;min-width:190px;" />
-              <button type="button" class="btn btn-upload" id="btn-buscar-fotos-banda">Buscar Fotos</button>
-              <button type="button" class="btn btn-ai" id="btn-ia-folder">Gerar Folder IA</button>
-            </div>
-
-            <div class="filter-row" style="margin-bottom:8px;">
-              <label class="btn btn-download" style="cursor:pointer;">
-                ↑ Foto própria
-                <input type="file" id="input-folder-foto" accept="image/*" style="display:none;" />
-              </label>
-              <span id="folder-ai-status" style="font-size:12px;color:#475569;">Pronto para gerar.</span>
-            </div>
-
-            <div class="media-thumbs" id="folder-media-thumbs"></div>
-
-            <div class="detail-list">
-              <div class="modal-field" style="margin:0;"><label>Título no Folder</label><input id="folder-headline" type="text" value="${esc(folderCfg.headline)}" style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;" /></div>
-              <div class="modal-field" style="margin:0;"><label>Subtítulo / Embarque</label><input id="folder-subheadline" type="text" value="${esc(folderCfg.subheadline)}" style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;" /></div>
-              <div class="modal-field" style="margin:0;"><label>Chamada de Preço / CTA</label><input id="folder-cta" type="text" value="${esc(folderCfg.cta)}" style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;" /></div>
-            </div>
-
-            <div class="detail-list">
-              <div class="detail-row"><span>Break-even / PAX</span><strong>${fmtBRL(calc.precoMinPax)}</strong></div>
-              <div class="detail-row"><span>Lucro líquido estimado</span><strong>${fmtBRL(calc.lucroLiquido)}</strong></div>
-              <div class="detail-row"><span>Diesel (${calc.litros.toFixed(1)} L) + Pedágio</span><strong>${fmtBRL(calc.custoDiesel + calc.pedagio)}</strong></div>
-            </div>
-          </div>
-
-          <div class="promo-canvas-wrap">
-            <canvas id="mko-folder-canvas" width="1080" height="1350"></canvas>
-            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-upload" id="btn-baixar-folder" style="flex:1;justify-content:center;">Baixar Folder (PNG)</button>
-              <button type="button" class="btn btn-import" id="btn-enviar-folder-wa" style="flex:1;justify-content:center;">Enviar no WhatsApp</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Lista de Passageiros do Evento (Padrão Matriz) -->
-        <div class="matrix-panel" style="margin-top:20px;">
-          <div class="rt-header">
-            <h2>Lista de Passageiros — ${esc(ev.nome)}</h2>
-            <small>Independente por evento • Compatível com Excel (.xlsx).</small>
-          </div>
-          <div class="rt-actions">
-            <button type="button" class="btn btn-download" id="btn-ev-pax-download">↓ Baixar Lista (.xlsx)</button>
-            <button type="button" class="btn btn-upload" id="btn-ev-pax-upload-trigger">↑ Upload e Importar (.xlsx)</button>
-            <input type="file" id="input-ev-pax-xlsx" accept=".xlsx,.xls" style="display:none;" />
-          </div>
-          <form id="form-ev-pax-insert" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:16px;">
-            <input name="nome" required placeholder="Nome completo *" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
-            <input name="cpf_rg" placeholder="CPF / RG" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
-            <input name="telefone" placeholder="(11) 99999-9999" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
-            <input name="ponto_embarque" placeholder="Ponto de embarque" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
-            <select name="pago" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"><option value="Sim">Pago: Sim</option><option value="Não">Pago: Não</option></select>
-            <button class="btn btn-import" type="submit">+ Salvar</button>
-          </form>
-          <div id="ev-pax-table" class="table-wrap"></div>
-        </div>
-      `;
-
-      // Trocar evento ativo
-      area.querySelectorAll("[data-pick-ev]").forEach(el => el.addEventListener("click", () => {
-        turismoState.selectedEventId = el.dataset.pickEv;
-        saveTurismoState();
-        renderTurismoEventosMultiView();
-      }));
-
-      // Novo evento
-      const formNovo = document.getElementById("form-novo-evento");
-      document.getElementById("btn-novo-evento-toggle").addEventListener("click", () => {
-        formNovo.style.display = formNovo.style.display === "none" ? "grid" : "none";
-      });
-      document.getElementById("btn-cancel-novo-ev").addEventListener("click", () => { formNovo.style.display = "none"; });
-      formNovo.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const novo = {
-          id: `ev-${Date.now()}`,
-          nome: String(fd.get("nome") || "").trim(),
-          data: String(fd.get("data") || "A definir").trim(),
-          local: String(fd.get("local") || "São Paulo (SP)").trim(),
-          tipo: String(fd.get("tipo") || "Show"),
-          km: Number(fd.get("km")) || 140,
-          pedagio: Number(fd.get("pedagio")) || 85,
-          mult: 1.1,
-          alerta: "Novo evento",
-          cls: "alert-vip",
-          artistaBusca: String(fd.get("nome") || "").split("—")[0].trim()
-        };
-        turismoState.events.unshift(novo);
-        turismoState.selectedEventId = novo.id;
-        saveTurismoState();
-        renderTurismoEventosMultiView();
-      });
-
-      // Excluir evento
-      document.getElementById("btn-excluir-evento").addEventListener("click", () => {
-        if (turismoState.events.length <= 1) return alert("Mantenha pelo menos 1 evento na lista.");
-        if (!confirm(`Excluir "${ev.nome}"?`)) return;
-        turismoState.events = turismoState.events.filter(e => e.id !== ev.id);
-        delete turismoState.passageirosPorEvento[ev.id];
-        delete turismoState.foldersPorEvento[ev.id];
-        turismoState.selectedEventId = turismoState.events[0].id;
-        saveTurismoState();
-        renderTurismoEventosMultiView();
-      });
-
-      document.getElementById("btn-voltar-orcamentos").addEventListener("click", () => renderSection("turismo", "orcamentos"));
-
-      // Renderizar thumbs e folder
-      let loadedBgImg = null;
-      const redrawFolder = () => drawMkoFolderArt(ev, veic, calc, folderCfg, loadedBgImg);
-
-      const loadBgImage = (url) => {
-        if (!url) { loadedBgImg = null; redrawFolder(); return; }
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => { loadedBgImg = img; redrawFolder(); };
-        img.onerror = () => { loadedBgImg = null; redrawFolder(); };
-        img.src = url;
-      };
-
-      const paintThumbs = () => {
-        const box = document.getElementById("folder-media-thumbs");
-        if (!box) return;
-        box.innerHTML = folderCfg.photos.map(p => `
-          <div class="media-thumb ${p.url === folderCfg.selectedPhotoUrl ? "active" : ""}" data-url="${esc(p.url)}" title="${esc(p.title)}">
-            <img src="${esc(p.url)}" alt="${esc(p.title)}" crossorigin="anonymous" />
-          </div>
-        `).join("");
-        box.querySelectorAll("[data-url]").forEach(el => el.addEventListener("click", () => {
-          folderCfg.selectedPhotoUrl = el.dataset.url;
-          saveTurismoState();
-          paintThumbs();
-          loadBgImage(folderCfg.selectedPhotoUrl);
-        }));
-      };
-
-      const executarBuscaFotos = async () => {
-        const q = document.getElementById("folder-band-query").value.trim();
-        folderCfg.query = q;
-        const st = document.getElementById("folder-ai-status");
-        st.textContent = `Buscando imagens de "${q}"...`;
-        const fotos = await buscarImagensBanda(q);
-        folderCfg.photos = fotos;
-        if (fotos.length && !folderCfg.selectedPhotoUrl) folderCfg.selectedPhotoUrl = fotos[0].url;
-        saveTurismoState();
-        paintThumbs();
-        if (folderCfg.selectedPhotoUrl) loadBgImage(folderCfg.selectedPhotoUrl);
-        st.textContent = fotos.length ? `${fotos.length} imagem(ns) encontrada(s). Clique para aplicar.` : "Sem fotos externas; usando arte vetorial MKO.";
-        redrawFolder();
-      };
-
-      document.getElementById("btn-buscar-fotos-banda").addEventListener("click", executarBuscaFotos);
-      document.getElementById("btn-ia-folder").addEventListener("click", async () => {
-        const st = document.getElementById("folder-ai-status");
-        st.textContent = "IA montando copy e buscando mídia...";
-        const ia = await gerarCopyFolderIA(ev, calc, document.getElementById("folder-band-query").value);
-        folderCfg.selo = ia.selo;
-        folderCfg.headline = ia.headline;
-        folderCfg.subheadline = ia.subheadline;
-        folderCfg.cta = ia.cta;
-        document.getElementById("folder-headline").value = ia.headline;
-        document.getElementById("folder-subheadline").value = ia.subheadline;
-        document.getElementById("folder-cta").value = ia.cta;
-        if (!folderCfg.photos.length) await executarBuscaFotos();
-        saveTurismoState();
-        redrawFolder();
-        st.textContent = "Folder gerado com IA!";
-      });
-
-      document.getElementById("input-folder-foto").addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const dataUrl = String(reader.result || "");
-          folderCfg.photos.unshift({ title: file.name, url: dataUrl, source: "Upload" });
-          folderCfg.selectedPhotoUrl = dataUrl;
-          saveTurismoState();
-          paintThumbs();
-          loadBgImage(dataUrl);
-        };
-        reader.readAsDataURL(file);
-      });
-
-      ["folder-headline", "folder-subheadline", "folder-cta"].forEach(id => {
-        document.getElementById(id).addEventListener("input", (e) => {
-          if (id === "folder-headline") folderCfg.headline = e.target.value;
-          if (id === "folder-subheadline") folderCfg.subheadline = e.target.value;
-          if (id === "folder-cta") folderCfg.cta = e.target.value;
-          saveTurismoState();
-          redrawFolder();
-        });
-      });
-
-      paintThumbs();
-      if (folderCfg.selectedPhotoUrl) loadBgImage(folderCfg.selectedPhotoUrl);
-      else executarBuscaFotos();
-      redrawFolder();
-
-      // Baixar / WhatsApp
-      const textoWa = `GRUPO MKO TURISMO\n${folderCfg.headline}\n${folderCfg.subheadline}\n${folderCfg.cta}\nReservas: ${MKO_SHARE_URL}`;
-      document.getElementById("btn-enviar-folder-wa").addEventListener("click", () => window.open(`https://wa.me/?text=${encodeURIComponent(textoWa)}`, "_blank", "noopener,noreferrer"));
-      document.getElementById("btn-baixar-folder").addEventListener("click", () => {
-        const c = document.getElementById("mko-folder-canvas");
-        try {
-          const a = document.createElement("a");
-          a.download = `MKO_Folder_${ev.id}.png`;
-          a.href = c.toDataURL("image/png");
-          a.click();
-        } catch (_) {
-          alert("A imagem externa da banda bloqueou exportação Canvas (CORS). Use 'Foto própria' para baixar PNG com foto.");
-        }
-      });
-
-      // Passageiros do evento
-      const paintEvPax = () => {
-        const lista = turismoState.passageirosPorEvento[ev.id] || [];
-        const wrap = document.getElementById("ev-pax-table");
-        wrap.innerHTML = lista.length
-          ? `<table><thead><tr><th>Nome</th><th>CPF/RG</th><th>Telefone</th><th>Embarque</th><th>Pago</th><th>Ação</th></tr></thead><tbody>${lista.map((p, i) => `<tr><td><strong>${esc(p.nome)}</strong></td><td>${esc(p.cpf_rg || "—")}</td><td>${esc(p.telefone || "—")}</td><td>${esc(p.ponto_embarque || "—")}</td><td>${esc(p.pago)}</td><td><button type="button" class="btn-danger" data-del-p="${i}">Excluir</button></td></tr>`).join("")}</tbody></table>`
-          : `<p style="color:#64748b;">Nenhum passageiro cadastrado neste evento.</p>`;
-        wrap.querySelectorAll("[data-del-p]").forEach(b => b.addEventListener("click", () => {
-          turismoState.passageirosPorEvento[ev.id].splice(Number(b.dataset.delP), 1);
-          saveTurismoState(); paintEvPax();
-        }));
-      };
-      paintEvPax();
-
-      document.getElementById("form-ev-pax-insert").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        turismoState.passageirosPorEvento[ev.id].push({
-          nome: String(fd.get("nome") || "").trim(),
-          cpf_rg: String(fd.get("cpf_rg") || "").trim(),
-          telefone: String(fd.get("telefone") || "").trim(),
-          ponto_embarque: String(fd.get("ponto_embarque") || "").trim(),
-          pago: String(fd.get("pago") || "Não")
-        });
-        e.target.reset();
-        saveTurismoState(); paintEvPax();
-      });
-
-      document.getElementById("btn-ev-pax-download").addEventListener("click", () => {
-        const cols = ["nome", "cpf_rg", "telefone", "ponto_embarque", "pago"];
-        const lista = turismoState.passageirosPorEvento[ev.id];
-        const rows = lista.length ? lista : [Object.fromEntries(cols.map(c => [c, ""]))];
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows, { header: cols }), "Passageiros");
-        XLSX.writeFile(wb, `MKO_Passageiros_${ev.id}.xlsx`);
-      });
-
-      document.getElementById("btn-ev-pax-upload-trigger").addEventListener("click", () => document.getElementById("input-ev-pax-xlsx").click());
-      document.getElementById("input-ev-pax-xlsx").addEventListener("change", async (e) => {
-        const file = e.target.files?.[0]; if (!file) return;
-        const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
-        const raw = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
-        raw.forEach(r => { if (String(r.nome || "").trim()) turismoState.passageirosPorEvento[ev.id].push({ nome: String(r.nome).trim(), cpf_rg: String(r.cpf_rg || "").trim(), telefone: String(r.telefone || "").trim(), ponto_embarque: String(r.ponto_embarque || "").trim(), pago: String(r.pago || "Não") }); });
-        saveTurismoState(); paintEvPax(); e.target.value = "";
-      });
-    }
-
-    function drawMkoFolderArt(ev, veic, calc, folderCfg, bgImg) {
-      const canvas = document.getElementById("mko-folder-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const w = canvas.width, h = canvas.height;
-
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#070d19"); grad.addColorStop(0.55, "#1e1b4b"); grad.addColorStop(1, "#0369a1");
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
-
-      if (bgImg) {
-        const ratio = Math.max(w / bgImg.width, h / bgImg.height);
-        const nw = bgImg.width * ratio, nh = bgImg.height * ratio;
-        ctx.globalAlpha = 0.42;
-        ctx.drawImage(bgImg, (w - nw) / 2, (h - nh) / 2, nw, nh);
-        ctx.globalAlpha = 1;
-      }
-
-      const overlay = ctx.createLinearGradient(0, 0, 0, h);
-      overlay.addColorStop(0, "rgba(7,13,25,0.75)");
-      overlay.addColorStop(0.45, "rgba(7,13,25,0.35)");
-      overlay.addColorStop(1, "rgba(7,13,25,0.95)");
-      ctx.fillStyle = overlay; ctx.fillRect(0, 0, w, h);
-
-      // Header MKO
-      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.roundRect(56, 48, 86, 86, 20); ctx.fill();
-      ctx.fillStyle = "#070d19"; ctx.font = "900 32px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillText("MKO", 99, 103); ctx.textAlign = "left";
-      ctx.fillStyle = "#fff"; ctx.font = "900 30px Inter, sans-serif"; ctx.fillText("GRUPO MKO TURISMO", 162, 86);
-      ctx.fillStyle = "#bae6fd"; ctx.font = "700 20px Inter, sans-serif"; ctx.fillText(folderCfg.selo || "EXCURSÃO SP", 162, 120);
-
-      // Título principal
-      ctx.fillStyle = "#fff"; ctx.font = "900 68px Inter, sans-serif";
-      const words = String(folderCfg.headline || ev.nome).split(" ");
-      let line = "", y = 660;
-      for (const word of words) {
-        const test = line ? `${line} ${word}` : word;
-        if (ctx.measureText(test).width > w - 112) { ctx.fillText(line, 56, y); line = word; y += 78; }
-        else line = test;
-      }
-      if (line) { ctx.fillText(line, 56, y); y += 64; }
-
-      ctx.fillStyle = "#e2e8f0"; ctx.font = "700 30px Inter, sans-serif";
-      ctx.fillText(String(folderCfg.subheadline || `${ev.data} • ${ev.local}`).slice(0, 56), 56, y);
-
-      // Box preço
-      const pGrad = ctx.createLinearGradient(56, h - 320, w - 56, h - 130);
-      pGrad.addColorStop(0, "#16a34a"); pGrad.addColorStop(1, "#15803d");
-      ctx.fillStyle = pGrad; ctx.beginPath(); ctx.roundRect(56, h - 320, w - 112, 180, 28); ctx.fill();
-      ctx.fillStyle = "#dcfce7"; ctx.font = "800 24px Inter, sans-serif"; ctx.fillText(`FROTA ${veic.placa} • ${calc.paxPagantes} VAGAS DISPONÍVEIS`, 92, h - 256);
-      ctx.fillStyle = "#fff"; ctx.font = "900 64px Inter, sans-serif"; ctx.fillText(String(folderCfg.cta || fmtBRL(calc.precoLucroPax)), 92, h - 178);
-
-      ctx.fillStyle = "#94a3b8"; ctx.font = "700 24px Inter, sans-serif";
-      ctx.fillText("Reservas imediatas via WhatsApp • Grupo MKO Turismo", 56, h - 64);
-    }
-
-    // ===== MODAL RELATÓRIO ESTRATÉGICO =====
-    function montarTextoRelatorio() {
-      const s = lastRouteSnapshot;
-      if (!s) return `Grupo MKO — Relatório Estratégico\nPágina: ${document.getElementById("page-title").textContent}`;
-      return `GRUPO MKO — ${s.codigo} | ${s.nome} | Pax: ${s.pax} | Risco IA: ${s.score}/100`;
-    }
-    function openStrategicModal() { document.getElementById("modal-resumo").value = montarTextoRelatorio(); document.getElementById("strategic-modal").classList.add("open"); }
-    function closeStrategicModal() { document.getElementById("strategic-modal").classList.remove("open"); }
-    document.getElementById("btn-open-strategic-modal").addEventListener("click", openStrategicModal);
-    document.getElementById("btn-close-modal").addEventListener("click", closeStrategicModal);
-    document.getElementById("strategic-modal").addEventListener("click", (e) => { if (e.target.id === "strategic-modal") closeStrategicModal(); });
-    document.getElementById("btn-send-email").addEventListener("click", () => {
-      const to = document.getElementById("modal-email").value.trim() || "juliomello_comex@yahoo.com.br";
-      window.open(`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent("Grupo MKO — Relatório Estratégico")}&body=${encodeURIComponent(document.getElementById("modal-resumo").value)}`, "_blank", "noopener,noreferrer");
-    });
-    document.getElementById("btn-send-whatsapp").addEventListener("click", () => {
-      const phone = document.getElementById("modal-whatsapp").value.replace(/\D/g, "");
-      const text = encodeURIComponent(document.getElementById("modal-resumo").value);
-      window.open(phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
-    });
-
-    // ===== MATRIZES & CONSULTA DE ROTA (MKO TRANSPORTE - INTOCADO) =====
     function renderMatrizesView(key) {
       activeMatrixKey = key; pendingRows = []; const meta = MATRIZES[key], area = document.getElementById("content-area");
       area.innerHTML = `<div class="matrix-panel"><div class="tabs">${Object.entries(MATRIZES).map(([k,m]) => `<button type="button" class="tab-btn ${k===key?"active":""}" data-matrix="${k}">${esc(m.label)}</button>`).join("")}</div><div class="rt-header"><h2>Matriz: ${esc(meta.label)}</h2><small>Tabela: <code>${esc(meta.table)}</code></small></div><div class="rt-actions"><button type="button" class="btn btn-download" id="btn-download-base">↓ Baixar Base Atual (.xlsx)</button><button type="button" class="btn btn-upload" id="btn-upload-trigger">↑ Upload e Conferir (.xlsx)</button><button type="button" class="btn btn-import" id="btn-confirm-import" disabled>✓ Confirmar Importação</button><input type="file" id="input-xlsx" accept=".xlsx,.xls" style="display:none;" /></div><div id="rt-status" class="rt-status"></div><div id="rt-preview"></div></div>`;
@@ -1412,13 +683,390 @@
 
     function renderConsultaRotaView() {
       const area = document.getElementById("content-area");
-      area.innerHTML = `<div class="matrix-panel"><div class="rt-header"><h2>Consulta de Rota &amp; Análise Crítica</h2><small>Módulo MKO Transporte preservado.</small></div><div style="display:flex;gap:10px;margin:16px 0;"><input id="rota-codigo-input" placeholder="Ex.: RT-001" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;" /><button class="btn btn-download" id="btn-buscar-rota" type="button">Buscar Rota</button></div><div id="rota-detalhes" class="card"><h3>Dados da Rota</h3><p>Informe o código da rota.</p></div></div>`;
+      area.innerHTML = `<div class="matrix-panel"><div class="rt-header"><h2>Consulta de Rota</h2><small>Tabela <code>mko_rotas</code> e <code>mko_alunos</code>.</small></div><div style="display:flex;gap:10px;margin:16px 0;"><input id="rota-codigo-input" placeholder="Ex.: RT-001" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;" /><button class="btn btn-download" id="btn-buscar-rota" type="button">Buscar Rota</button></div><div id="rota-detalhes" class="card"><h3>Dados da Rota</h3><p>Informe o código da rota.</p></div></div>`;
       document.getElementById("btn-buscar-rota").addEventListener("click", async () => {
         const cod = document.getElementById("rota-codigo-input").value.trim();
         const { data } = await sb.from("mko_rotas").select("*").eq("codigo_rota", cod).maybeSingle();
+        lastRouteSnapshot = data ? { codigo: data.codigo_rota, nome: data.nome_rota, pax: 0, score: 0 } : null;
         document.getElementById("rota-detalhes").innerHTML = data ? `<h3>${esc(data.codigo_rota)} — ${esc(data.nome_rota)}</h3><p>KM: ${esc(data.km_ida_volta)} • Status: ${esc(data.status)}</p>` : `<p>Rota não encontrada.</p>`;
       });
     }
+
+    async function renderCustosLucroPresumidoView() {
+      const area = document.getElementById("content-area");
+      area.innerHTML = `<div class="matrix-panel"><div class="rt-header"><h2>Custos e Lucro Presumido — Unit Economics</h2><small>Tabela <code>mko_custos_passageiro</code>.</small></div><div id="clp-table" class="table-wrap">Carregando...</div></div>`;
+      const { data } = await sb.from("mko_custos_passageiro").select("*");
+      document.getElementById("clp-table").innerHTML = data?.length ? `<p>${data.length} modelo(s) carregado(s).</p>` : `<p>Sem modelos cadastrados.</p>`;
+    }
+
+    async function renderCrmContratosView() {
+      const area = document.getElementById("content-area");
+      area.innerHTML = `<div class="matrix-panel"><div class="rt-header"><h2>CRM e Contratos — Carteira Ativa</h2><small>Tabela <code>mko_contratos</code>.</small></div><div id="crm-table" class="table-wrap">Carregando...</div></div>`;
+      const { data } = await sb.from("mko_contratos").select("*");
+      document.getElementById("crm-table").innerHTML = data?.length ? `<p>${data.length} contrato(s) carregado(s).</p>` : `<p>Sem contratos cadastrados.</p>`;
+    }
+
+    // ===== MKO TURISMO (MODELO ATUAL MANTIDO) =====
+    async function garantirFrotaTurismo() {
+      if (turismoState.vehicles.length) return turismoState.vehicles;
+      const { data: veiculos } = await sb.from("mko_veiculos").select("*");
+      const fallbackFleet = [
+        { placa: "VAN-15L", modelo: "Sprinter / Executiva", tipo: "Van", capacidade: 15, consumo_km_l: 9.2 },
+        { placa: "MIC-28L", modelo: "Micro-ônibus Turismo", tipo: "Micro", capacidade: 28, consumo_km_l: 6.4 },
+        { placa: "BUS-46L", modelo: "Ônibus Rodoviário", tipo: "Ônibus", capacidade: 46, consumo_km_l: 4.2 }
+      ];
+      turismoState.vehicles = (veiculos && veiculos.length) ? veiculos : fallbackFleet;
+      if (!turismoState.selectedVehicleKey) turismoState.selectedVehicleKey = turismoState.vehicles[turismoState.vehicles.length - 1].placa;
+      return turismoState.vehicles;
+    }
+
+    async function renderTurismoOrcamentosView() {
+      const area = document.getElementById("content-area");
+      area.innerHTML = `
+        <div class="turismo-hero"><div><h2>Radar de Eventos SP &amp; Precificação por PAX</h2><p>Cruza eventos em SP com sua frota, impostos do Lucro Presumido e margem alvo.</p></div><div class="hero-pill" id="tur-fleet-pill">Carregando frota...</div></div>
+        <div class="turismo-toolbar">
+          <select id="tur-tipo" class="filter-select"><option value="todos">Todos os eventos</option><option value="Feira">Feiras</option><option value="Show">Shows</option><option value="Festival">Festivais</option><option value="Esporte">Esportes</option></select>
+          <select id="tur-veiculo" class="filter-select" style="min-width:220px;"></select>
+          <label style="font-size:12px;font-weight:700;color:#334155;">Ocupação: <span id="tur-ocup-lbl">${turismoState.ocupPct}%</span><input id="tur-ocup" type="range" min="40" max="100" step="5" value="${turismoState.ocupPct}" /></label>
+          <label style="font-size:12px;font-weight:700;color:#334155;">Margem: <span id="tur-marg-lbl">${turismoState.margemPct}%</span><input id="tur-marg" type="range" min="10" max="45" step="1" value="${turismoState.margemPct}" /></label>
+        </div>
+        <div class="turismo-grid"><div><div class="event-cards" id="tur-events-grid"></div></div><aside class="quote-box" id="tur-quote-box"></aside></div>
+      `;
+      await garantirFrotaTurismo();
+      document.getElementById("tur-fleet-pill").textContent = `${turismoState.vehicles.length} veículo(s) disponíveis`;
+      const selVeic = document.getElementById("tur-veiculo");
+      selVeic.innerHTML = turismoState.vehicles.map(v => `<option value="${esc(v.placa)}">${esc(v.placa)} — ${esc(v.modelo || v.tipo || "Veículo")} (${v.capacidade || 15} lug.)</option>`).join("");
+      selVeic.value = turismoState.selectedVehicleKey;
+      selVeic.addEventListener("change", (e) => { turismoState.selectedVehicleKey = e.target.value; saveTurismoState(); paintTurismo(); });
+      document.getElementById("tur-tipo").addEventListener("change", paintTurismo);
+      document.getElementById("tur-ocup").addEventListener("input", (e) => { turismoState.ocupPct = Number(e.target.value); document.getElementById("tur-ocup-lbl").textContent = `${turismoState.ocupPct}%`; saveTurismoState(); paintTurismo(); });
+      document.getElementById("tur-marg").addEventListener("input", (e) => { turismoState.margemPct = Number(e.target.value); document.getElementById("tur-marg-lbl").textContent = `${turismoState.margemPct}%`; saveTurismoState(); paintTurismo(); });
+      paintTurismo();
+    }
+
+    function paintTurismo() {
+      const tipo = document.getElementById("tur-tipo")?.value || "todos";
+      const filtered = turismoState.events.filter(ev => tipo === "todos" || ev.tipo === tipo);
+      const veic = turismoState.vehicles.find(v => v.placa === turismoState.selectedVehicleKey) || turismoState.vehicles[0];
+      const evAtivo = filtered.find(e => e.id === turismoState.selectedEventId) || filtered[0] || turismoState.events[0];
+      if (evAtivo) turismoState.selectedEventId = evAtivo.id;
+      const grid = document.getElementById("tur-events-grid");
+      grid.innerHTML = filtered.map(ev => {
+        const calc = calcularOrcamentoEvento(ev, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
+        return `<div class="event-card ${ev.id === evAtivo?.id ? "active" : ""}" data-ev="${esc(ev.id)}"><div class="event-top"><span class="event-date">${esc(ev.data)}</span><span class="event-alert ${esc(ev.cls || "alert-vip")}">${esc(ev.alerta || ev.tipo)}</span></div><h4 class="event-title">${esc(ev.nome)}</h4><div class="event-venue">${esc(ev.local)} • ${ev.km} km</div><div class="event-price-row"><span class="event-pax-price">${fmtBRL(calc.precoLucroPax)}<span style="font-size:11px;font-weight:600;">/pax</span></span><span class="event-pax-sub">Lucro: ${fmtBRL(calc.lucroLiquido)}</span></div></div>`;
+      }).join("");
+      grid.querySelectorAll("[data-ev]").forEach(card => card.addEventListener("click", () => { turismoState.selectedEventId = card.dataset.ev; saveTurismoState(); paintTurismo(); }));
+      const calcAtivo = calcularOrcamentoEvento(evAtivo, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
+      document.getElementById("tur-quote-box").innerHTML = `
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#7dd3fc;">Orçamento • ${esc(veic.placa)}</div>
+        <h3 style="margin:6px 0 2px;font-size:19px;">${esc(evAtivo.nome)}</h3>
+        <div style="font-size:12px;color:#94a3b8;">${esc(evAtivo.local)} • ${calcAtivo.paxPagantes} pagantes</div>
+        <div class="quote-price-hero"><div style="font-size:11px;text-transform:uppercase;color:#bae6fd;font-weight:700;">Cobrar por Passageiro</div><div class="quote-price-big">${fmtBRL(calcAtivo.precoLucroPax)}</div><div style="font-size:12px;color:#e0f2fe;margin-top:6px;">Break-even: <strong>${fmtBRL(calcAtivo.precoMinPax)}/pax</strong></div></div>
+        <div class="critique-banner ${calcAtivo.nivel}"><strong>Análise Crítica:</strong> ${esc(calcAtivo.diagnostico)}</div>
+        <div style="display:flex;gap:8px;margin-top:14px;"><button type="button" class="btn btn-import" id="btn-enviar-para-eventos" style="flex:1;justify-content:center;padding:12px 16px;">Abrir em Eventos em SP</button></div>
+      `;
+      document.getElementById("btn-enviar-para-eventos").addEventListener("click", () => { turismoState.selectedEventId = evAtivo.id; saveTurismoState(); renderSection("turismo", "eventos"); });
+    }
+
+    async function renderTurismoRoteirosView() {
+      const area = document.getElementById("content-area");
+      const fleet = await garantirFrotaTurismo();
+      const veic = fleet.find(v => v.placa === turismoState.selectedVehicleKey) || fleet[0];
+      area.innerHTML = `
+        <div class="turismo-hero"><div><h2>Roteiros &amp; Excursões — SP</h2><p>Parques, zoológicos e passeios com precificação por PAX e envio direto para Eventos em SP.</p></div></div>
+        <div class="event-cards">${turismoState.roteiros.map(ev => {
+          const calc = calcularOrcamentoEvento(ev, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
+          return `<div class="event-card" data-rot="${esc(ev.id)}"><div class="event-top"><span class="event-date">${esc(ev.data)}</span><span class="event-alert alert-vip">${esc(ev.tipo)}</span></div><h4 class="event-title">${esc(ev.nome)}</h4><div class="event-venue">${esc(ev.local)} • ${ev.km} km</div><div class="event-price-row"><span class="event-pax-price">${fmtBRL(calc.precoLucroPax)}/pax</span><span class="event-pax-sub">Enviar →</span></div></div>`;
+        }).join("")}</div>
+      `;
+      area.querySelectorAll("[data-rot]").forEach(card => card.addEventListener("click", () => {
+        const rot = turismoState.roteiros.find(r => r.id === card.dataset.rot);
+        if (!rot) return;
+        const clone = { ...rot, id: `rot-${Date.now()}` };
+        turismoState.events.unshift(clone); turismoState.selectedEventId = clone.id; saveTurismoState(); renderSection("turismo", "eventos");
+      }));
+    }
+
+    async function buscarImagensBanda(query) {
+      const q = String(query || "").trim();
+      if (!q) return [];
+      const results = [];
+      try {
+        const j = await fetchHttpJson(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=musicArtist,album&limit=4`);
+        (j.results || []).forEach(item => {
+          const img = (item.artworkUrl100 || "").replace("100x100bb", "600x600bb");
+          if (img) results.push({ title: item.artistName || item.collectionName || q, url: img, source: "iTunes" });
+        });
+      } catch (_) {}
+      try {
+        const j = await fetchHttpJson(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url&iiurlwidth=800`);
+        Object.values(j.query?.pages || {}).forEach(p => {
+          const info = p.imageinfo?.[0];
+          const src = info?.thumburl || info?.url;
+          if (src && /\.(jpe?g|png|webp)/i.test(src)) results.push({ title: (p.title || q).replace(/^File:/i, ""), url: src, source: "Wikimedia" });
+        });
+      } catch (_) {}
+      return results.slice(0, 6);
+    }
+
+    async function gerarCopyFolderIA(ev, calc, bandaQuery) {
+      if (window.MKO_AI_CONFIG?.enabled && window.MKO_AI_CONFIG?.endpoint) {
+        try {
+          const data = await fetchHttpJson(window.MKO_AI_CONFIG.endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ evento: ev, precoPax: calc.precoLucroPax, vagas: calc.paxPagantes, banda: bandaQuery })
+          });
+          if (data?.headline) return data;
+        } catch (_) {}
+      }
+      const isShow = ev.tipo === "Show" || ev.tipo === "Festival";
+      return {
+        selo: isShow ? "EXCURSÃO OFICIAL • SHOW" : `EXCURSÃO • ${String(ev.tipo || "SP").toUpperCase()}`,
+        headline: isShow ? `${ev.nome.split("—")[0].trim()} AO VIVO EM SP` : ev.nome,
+        subheadline: `Saída ${ev.data} • ${ev.local} • Ida e volta sem estresse`,
+        cta: `Garanta sua vaga por ${fmtBRL(calc.precoLucroPax)}/pax`
+      };
+    }
+
+    async function renderTurismoEventosMultiView() {
+      const area = document.getElementById("content-area");
+      const fleet = await garantirFrotaTurismo();
+      const veic = fleet.find(v => v.placa === turismoState.selectedVehicleKey) || fleet[0];
+      const ev = turismoState.events.find(e => e.id === turismoState.selectedEventId) || turismoState.events[0];
+      if (!ev) return;
+      turismoState.selectedEventId = ev.id;
+      if (!turismoState.passageirosPorEvento[ev.id]) turismoState.passageirosPorEvento[ev.id] = [];
+      if (!turismoState.foldersPorEvento[ev.id]) {
+        turismoState.foldersPorEvento[ev.id] = { query: ev.artistaBusca || ev.nome, photos: [], selectedPhotoUrl: "", selo: `EXCURSÃO • ${String(ev.tipo || "SP").toUpperCase()}`, headline: ev.nome, subheadline: `${ev.data} • ${ev.local}`, cta: "" };
+      }
+      const folderCfg = turismoState.foldersPorEvento[ev.id];
+      const calc = calcularOrcamentoEvento(ev, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
+      if (!folderCfg.cta) folderCfg.cta = `A partir de ${fmtBRL(calc.precoLucroPax)}/pax`;
+
+      area.innerHTML = `
+        <div class="turismo-hero">
+          <div><h2>Gerenciador de Eventos em SP (${turismoState.events.length} ativos)</h2><p>Evento selecionado: <strong>${esc(ev.nome)}</strong> • Veículo: <strong>${esc(veic.placa)}</strong> (${calc.paxPagantes} vagas).</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-import" id="btn-novo-evento-toggle">+ Novo Evento</button>
+            <button type="button" class="btn btn-download" id="btn-voltar-orcamentos">Radar / Preços</button>
+            <button type="button" class="btn btn-del-solid" id="btn-excluir-evento">Excluir Evento</button>
+          </div>
+        </div>
+        <div class="multi-events-bar" id="multi-events-bar">
+          ${turismoState.events.map(item => {
+            const c = calcularOrcamentoEvento(item, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
+            const paxCount = (turismoState.passageirosPorEvento[item.id] || []).length;
+            return `<div class="ev-pill-card ${item.id === ev.id ? "active" : ""}" data-pick-ev="${esc(item.id)}"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#0369a1;"><span>${esc(item.data)}</span><span>${paxCount} pax</span></div><div style="font-weight:800;font-size:14px;margin:4px 0;color:#0f172a;">${esc(item.nome)}</div><div style="font-size:12px;color:#64748b;">${fmtBRL(c.precoLucroPax)}/pax • ${esc(item.tipo)}</div></div>`;
+          }).join("")}
+        </div>
+        <form id="form-novo-evento" style="display:none;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:16px;margin-bottom:18px;">
+          <div class="modal-field" style="margin:0;"><label>Nome do Evento / Banda *</label><input name="nome" required placeholder="Ex.: Iron Maiden — SP" /></div>
+          <div class="modal-field" style="margin:0;"><label>Data</label><input name="data" placeholder="15 mai/2027" /></div>
+          <div class="modal-field" style="margin:0;"><label>Local</label><input name="local" placeholder="Allianz Parque (SP)" /></div>
+          <div class="modal-field" style="margin:0;"><label>Tipo</label><select name="tipo" class="filter-select"><option value="Show">Show</option><option value="Festival">Festival</option><option value="Feira">Feira</option><option value="Esporte">Esporte</option></select></div>
+          <div class="modal-field" style="margin:0;"><label>KM Ida/Volta</label><input name="km" type="number" value="140" /></div>
+          <div class="modal-field" style="margin:0;"><label>Pedágio (R$)</label><input name="pedagio" type="number" value="85" /></div>
+          <div style="display:flex;align-items:end;gap:6px;"><button type="submit" class="btn btn-import" style="flex:1;justify-content:center;">Salvar</button><button type="button" class="btn" id="btn-cancel-novo-ev" style="background:#e2e8f0;color:#0f172a;">Cancelar</button></div>
+        </form>
+        <div class="promo-grid">
+          <div class="card">
+            <h3>Estúdio de Folder com IA (Busca de Banda / Atração)</h3>
+            <div class="filter-row">
+              <input id="folder-band-query" class="filter-input" type="text" value="${esc(folderCfg.query)}" placeholder="Nome da banda ou evento..." style="flex:1;min-width:190px;" />
+              <button type="button" class="btn btn-upload" id="btn-buscar-fotos-banda">Buscar Fotos</button>
+              <button type="button" class="btn btn-ai" id="btn-ia-folder">Gerar Folder IA</button>
+            </div>
+            <div class="filter-row" style="margin-bottom:8px;">
+              <label class="btn btn-download" style="cursor:pointer;">↑ Foto própria<input type="file" id="input-folder-foto" accept="image/*" style="display:none;" /></label>
+              <span id="folder-ai-status" style="font-size:12px;color:#475569;">Pronto para gerar.</span>
+            </div>
+            <div class="media-thumbs" id="folder-media-thumbs"></div>
+            <div class="detail-list">
+              <div class="modal-field" style="margin:0;"><label>Título no Folder</label><input id="folder-headline" type="text" value="${esc(folderCfg.headline)}" style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;" /></div>
+              <div class="modal-field" style="margin:0;"><label>Subtítulo / Embarque</label><input id="folder-subheadline" type="text" value="${esc(folderCfg.subheadline)}" style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;" /></div>
+              <div class="modal-field" style="margin:0;"><label>Chamada de Preço / CTA</label><input id="folder-cta" type="text" value="${esc(folderCfg.cta)}" style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;" /></div>
+            </div>
+          </div>
+          <div class="promo-canvas-wrap">
+            <canvas id="mko-folder-canvas" width="1080" height="1350"></canvas>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-upload" id="btn-baixar-folder" style="flex:1;justify-content:center;">Baixar Folder (PNG)</button>
+              <button type="button" class="btn btn-import" id="btn-enviar-folder-wa" style="flex:1;justify-content:center;">Enviar no WhatsApp</button>
+            </div>
+          </div>
+        </div>
+        <div class="matrix-panel" style="margin-top:20px;">
+          <div class="rt-header"><h2>Lista de Passageiros — ${esc(ev.nome)}</h2><small>Independente por evento • Compatível com Excel (.xlsx).</small></div>
+          <div class="rt-actions">
+            <button type="button" class="btn btn-download" id="btn-ev-pax-download">↓ Baixar Lista (.xlsx)</button>
+            <button type="button" class="btn btn-upload" id="btn-ev-pax-upload-trigger">↑ Upload e Importar (.xlsx)</button>
+            <input type="file" id="input-ev-pax-xlsx" accept=".xlsx,.xls" style="display:none;" />
+          </div>
+          <form id="form-ev-pax-insert" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:16px;">
+            <input name="nome" required placeholder="Nome completo *" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+            <input name="cpf_rg" placeholder="CPF / RG" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+            <input name="telefone" placeholder="(11) 99999-9999" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+            <input name="ponto_embarque" placeholder="Ponto de embarque" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+            <select name="pago" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"><option value="Sim">Pago: Sim</option><option value="Não">Pago: Não</option></select>
+            <button class="btn btn-import" type="submit">+ Salvar</button>
+          </form>
+          <div id="ev-pax-table" class="table-wrap"></div>
+        </div>
+      `;
+
+      area.querySelectorAll("[data-pick-ev]").forEach(el => el.addEventListener("click", () => { turismoState.selectedEventId = el.dataset.pickEv; saveTurismoState(); renderTurismoEventosMultiView(); }));
+      const formNovo = document.getElementById("form-novo-evento");
+      document.getElementById("btn-novo-evento-toggle").addEventListener("click", () => { formNovo.style.display = formNovo.style.display === "none" ? "grid" : "none"; });
+      document.getElementById("btn-cancel-novo-ev").addEventListener("click", () => { formNovo.style.display = "none"; });
+      formNovo.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const novo = { id: `ev-${Date.now()}`, nome: String(fd.get("nome") || "").trim(), data: String(fd.get("data") || "A definir").trim(), local: String(fd.get("local") || "São Paulo (SP)").trim(), tipo: String(fd.get("tipo") || "Show"), km: Number(fd.get("km")) || 140, pedagio: Number(fd.get("pedagio")) || 85, mult: 1.1, alerta: "Novo evento", cls: "alert-vip", artistaBusca: String(fd.get("nome") || "").split("—")[0].trim() };
+        turismoState.events.unshift(novo); turismoState.selectedEventId = novo.id; saveTurismoState(); renderTurismoEventosMultiView();
+      });
+      document.getElementById("btn-excluir-evento").addEventListener("click", () => {
+        if (turismoState.events.length <= 1) return alert("Mantenha pelo menos 1 evento na lista.");
+        if (!confirm(`Excluir "${ev.nome}"?`)) return;
+        turismoState.events = turismoState.events.filter(e => e.id !== ev.id);
+        delete turismoState.passageirosPorEvento[ev.id]; delete turismoState.foldersPorEvento[ev.id];
+        turismoState.selectedEventId = turismoState.events[0].id; saveTurismoState(); renderTurismoEventosMultiView();
+      });
+      document.getElementById("btn-voltar-orcamentos").addEventListener("click", () => renderSection("turismo", "orcamentos"));
+
+      let loadedBgImg = null;
+      const redrawFolder = () => drawMkoFolderArt(ev, veic, calc, folderCfg, loadedBgImg);
+      const loadBgImage = (url) => {
+        if (!url) { loadedBgImg = null; redrawFolder(); return; }
+        const img = new Image();
+        img.onload = () => { loadedBgImg = img; redrawFolder(); };
+        img.onerror = () => { loadedBgImg = null; redrawFolder(); };
+        applySafeImgCors(img, url);
+      };
+      const paintThumbs = () => {
+        const box = document.getElementById("folder-media-thumbs"); if (!box) return;
+        box.innerHTML = folderCfg.photos.map(p => `<div class="media-thumb ${p.url === folderCfg.selectedPhotoUrl ? "active" : ""}" data-url="${esc(p.url)}" title="${esc(p.title)}"><img src="${esc(p.url)}" alt="${esc(p.title)}" /></div>`).join("");
+        box.querySelectorAll("img").forEach(img => applySafeImgCors(img, img.getAttribute("src")));
+        box.querySelectorAll("[data-url]").forEach(el => el.addEventListener("click", () => { folderCfg.selectedPhotoUrl = el.dataset.url; saveTurismoState(); paintThumbs(); loadBgImage(folderCfg.selectedPhotoUrl); }));
+      };
+      const executarBuscaFotos = async () => {
+        const q = document.getElementById("folder-band-query").value.trim(); folderCfg.query = q;
+        const st = document.getElementById("folder-ai-status"); st.textContent = `Buscando imagens de "${q}"...`;
+        const fotos = await buscarImagensBanda(q); folderCfg.photos = fotos;
+        if (fotos.length && !folderCfg.selectedPhotoUrl) folderCfg.selectedPhotoUrl = fotos[0].url;
+        saveTurismoState(); paintThumbs(); if (folderCfg.selectedPhotoUrl) loadBgImage(folderCfg.selectedPhotoUrl);
+        st.textContent = fotos.length ? `${fotos.length} imagem(ns) encontrada(s).` : "Sem fotos externas; usando arte vetorial MKO.";
+        redrawFolder();
+      };
+      document.getElementById("btn-buscar-fotos-banda").addEventListener("click", executarBuscaFotos);
+      document.getElementById("btn-ia-folder").addEventListener("click", async () => {
+        const st = document.getElementById("folder-ai-status"); st.textContent = "IA montando copy...";
+        const ia = await gerarCopyFolderIA(ev, calc, document.getElementById("folder-band-query").value);
+        folderCfg.selo = ia.selo; folderCfg.headline = ia.headline; folderCfg.subheadline = ia.subheadline; folderCfg.cta = ia.cta;
+        document.getElementById("folder-headline").value = ia.headline; document.getElementById("folder-subheadline").value = ia.subheadline; document.getElementById("folder-cta").value = ia.cta;
+        if (!folderCfg.photos.length) await executarBuscaFotos();
+        saveTurismoState(); redrawFolder(); st.textContent = "Folder gerado com IA!";
+      });
+      document.getElementById("input-folder-foto").addEventListener("change", (e) => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { const dataUrl = String(reader.result || ""); folderCfg.photos.unshift({ title: file.name, url: dataUrl, source: "Upload" }); folderCfg.selectedPhotoUrl = dataUrl; saveTurismoState(); paintThumbs(); loadBgImage(dataUrl); };
+        reader.readAsDataURL(file);
+      });
+      ["folder-headline", "folder-subheadline", "folder-cta"].forEach(id => {
+        document.getElementById(id).addEventListener("input", (e) => {
+          if (id === "folder-headline") folderCfg.headline = e.target.value;
+          if (id === "folder-subheadline") folderCfg.subheadline = e.target.value;
+          if (id === "folder-cta") folderCfg.cta = e.target.value;
+          saveTurismoState(); redrawFolder();
+        });
+      });
+      paintThumbs();
+      if (folderCfg.selectedPhotoUrl) loadBgImage(folderCfg.selectedPhotoUrl); else executarBuscaFotos();
+      redrawFolder();
+
+      const textoWa = `GRUPO MKO TURISMO\n${folderCfg.headline}\n${folderCfg.subheadline}\n${folderCfg.cta}\nReservas: ${MKO_SHARE_URL}`;
+      document.getElementById("btn-enviar-folder-wa").addEventListener("click", () => openSafeExternalUrl(`https://wa.me/?text=${encodeURIComponent(textoWa)}`));
+      document.getElementById("btn-baixar-folder").addEventListener("click", () => {
+        const c = document.getElementById("mko-folder-canvas");
+        try { const a = document.createElement("a"); a.download = `MKO_Folder_${ev.id}.png`; a.href = c.toDataURL("image/png"); a.click(); }
+        catch (_) { alert("A imagem externa bloqueou exportação Canvas (CORS). Use 'Foto própria' para baixar PNG com foto."); }
+      });
+
+      const paintEvPax = () => {
+        const lista = turismoState.passageirosPorEvento[ev.id] || [];
+        const wrap = document.getElementById("ev-pax-table");
+        wrap.innerHTML = lista.length
+          ? `<table><thead><tr><th>Nome</th><th>CPF/RG</th><th>Telefone</th><th>Embarque</th><th>Pago</th><th>Ação</th></tr></thead><tbody>${lista.map((p, i) => `<tr><td><strong>${esc(p.nome)}</strong></td><td>${esc(p.cpf_rg || "—")}</td><td>${esc(p.telefone || "—")}</td><td>${esc(p.ponto_embarque || "—")}</td><td>${esc(p.pago)}</td><td><button type="button" class="btn-danger" data-del-p="${i}">Excluir</button></td></tr>`).join("")}</tbody></table>`
+          : `<p style="color:#64748b;">Nenhum passageiro cadastrado neste evento.</p>`;
+        wrap.querySelectorAll("[data-del-p]").forEach(b => b.addEventListener("click", () => { turismoState.passageirosPorEvento[ev.id].splice(Number(b.dataset.delP), 1); saveTurismoState(); paintEvPax(); }));
+      };
+      paintEvPax();
+      document.getElementById("form-ev-pax-insert").addEventListener("submit", (e) => {
+        e.preventDefault(); const fd = new FormData(e.target);
+        turismoState.passageirosPorEvento[ev.id].push({ nome: String(fd.get("nome") || "").trim(), cpf_rg: String(fd.get("cpf_rg") || "").trim(), telefone: String(fd.get("telefone") || "").trim(), ponto_embarque: String(fd.get("ponto_embarque") || "").trim(), pago: String(fd.get("pago") || "Não") });
+        e.target.reset(); saveTurismoState(); paintEvPax();
+      });
+      document.getElementById("btn-ev-pax-download").addEventListener("click", () => {
+        const cols = ["nome", "cpf_rg", "telefone", "ponto_embarque", "pago"];
+        const lista = turismoState.passageirosPorEvento[ev.id];
+        const rows = lista.length ? lista : [Object.fromEntries(cols.map(c => [c, ""]))];
+        const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows, { header: cols }), "Passageiros"); XLSX.writeFile(wb, `MKO_Passageiros_${ev.id}.xlsx`);
+      });
+      document.getElementById("btn-ev-pax-upload-trigger").addEventListener("click", () => document.getElementById("input-ev-pax-xlsx").click());
+      document.getElementById("input-ev-pax-xlsx").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+        const raw = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+        raw.forEach(r => { if (String(r.nome || "").trim()) turismoState.passageirosPorEvento[ev.id].push({ nome: String(r.nome).trim(), cpf_rg: String(r.cpf_rg || "").trim(), telefone: String(r.telefone || "").trim(), ponto_embarque: String(r.ponto_embarque || "").trim(), pago: String(r.pago || "Não") }); });
+        saveTurismoState(); paintEvPax(); e.target.value = "";
+      });
+    }
+
+    function drawMkoFolderArt(ev, veic, calc, folderCfg, bgImg) {
+      const canvas = document.getElementById("mko-folder-canvas"); if (!canvas) return;
+      const ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
+      const grad = ctx.createLinearGradient(0, 0, w, h); grad.addColorStop(0, "#070d19"); grad.addColorStop(0.55, "#1e1b4b"); grad.addColorStop(1, "#0369a1");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+      if (bgImg) { const ratio = Math.max(w / bgImg.width, h / bgImg.height); const nw = bgImg.width * ratio, nh = bgImg.height * ratio; ctx.globalAlpha = 0.42; ctx.drawImage(bgImg, (w - nw) / 2, (h - nh) / 2, nw, nh); ctx.globalAlpha = 1; }
+      const overlay = ctx.createLinearGradient(0, 0, 0, h); overlay.addColorStop(0, "rgba(7,13,25,0.75)"); overlay.addColorStop(0.45, "rgba(7,13,25,0.35)"); overlay.addColorStop(1, "rgba(7,13,25,0.95)");
+      ctx.fillStyle = overlay; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.roundRect(56, 48, 86, 86, 20); ctx.fill();
+      ctx.fillStyle = "#070d19"; ctx.font = "900 32px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillText("MKO", 99, 103); ctx.textAlign = "left";
+      ctx.fillStyle = "#fff"; ctx.font = "900 30px Inter, sans-serif"; ctx.fillText("GRUPO MKO TURISMO", 162, 86);
+      ctx.fillStyle = "#bae6fd"; ctx.font = "700 20px Inter, sans-serif"; ctx.fillText(folderCfg.selo || "EXCURSÃO SP", 162, 120);
+      ctx.fillStyle = "#fff"; ctx.font = "900 68px Inter, sans-serif";
+      const words = String(folderCfg.headline || ev.nome).split(" "); let line = "", y = 660;
+      for (const word of words) { const test = line ? `${line} ${word}` : word; if (ctx.measureText(test).width > w - 112) { ctx.fillText(line, 56, y); line = word; y += 78; } else line = test; }
+      if (line) { ctx.fillText(line, 56, y); y += 64; }
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "700 30px Inter, sans-serif"; ctx.fillText(String(folderCfg.subheadline || `${ev.data} • ${ev.local}`).slice(0, 56), 56, y);
+      const pGrad = ctx.createLinearGradient(56, h - 320, w - 56, h - 130); pGrad.addColorStop(0, "#16a34a"); pGrad.addColorStop(1, "#15803d");
+      ctx.fillStyle = pGrad; ctx.beginPath(); ctx.roundRect(56, h - 320, w - 112, 180, 28); ctx.fill();
+      ctx.fillStyle = "#dcfce7"; ctx.font = "800 24px Inter, sans-serif"; ctx.fillText(`FROTA ${veic.placa} • ${calc.paxPagantes} VAGAS DISPONÍVEIS`, 92, h - 256);
+      ctx.fillStyle = "#fff"; ctx.font = "900 64px Inter, sans-serif"; ctx.fillText(String(folderCfg.cta || fmtBRL(calc.precoLucroPax)), 92, h - 178);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "700 24px Inter, sans-serif"; ctx.fillText("Reservas imediatas via WhatsApp • Grupo MKO Turismo", 56, h - 64);
+    }
+
+    // ===== MODAL RELATÓRIO ESTRATÉGICO =====
+    function montarTextoRelatorio() {
+      const s = lastRouteSnapshot;
+      if (!s) return `Grupo MKO — Relatório Estratégico\nPágina: ${document.getElementById("page-title").textContent}`;
+      return `GRUPO MKO — ${s.codigo} | ${s.nome}`;
+    }
+    function openStrategicModal() { document.getElementById("modal-resumo").value = montarTextoRelatorio(); document.getElementById("strategic-modal").classList.add("open"); }
+    function closeStrategicModal() { document.getElementById("strategic-modal").classList.remove("open"); }
+    document.getElementById("btn-open-strategic-modal").addEventListener("click", openStrategicModal);
+    document.getElementById("btn-close-modal").addEventListener("click", closeStrategicModal);
+    document.getElementById("strategic-modal").addEventListener("click", (e) => { if (e.target.id === "strategic-modal") closeStrategicModal(); });
+    document.getElementById("btn-send-email").addEventListener("click", () => {
+      const to = document.getElementById("modal-email").value.trim() || "juliomello_comex@yahoo.com.br";
+      openSafeExternalUrl(`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent("Grupo MKO — Relatório Estratégico")}&body=${encodeURIComponent(document.getElementById("modal-resumo").value)}`);
+    });
+    document.getElementById("btn-send-whatsapp").addEventListener("click", () => {
+      const phone = document.getElementById("modal-whatsapp").value.replace(/\D/g, "");
+      const text = encodeURIComponent(document.getElementById("modal-resumo").value);
+      openSafeExternalUrl(phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`);
+    });
 
     // ===== NAVEGAÇÃO & SESSÃO =====
     document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => renderSection(btn.dataset.unit, btn.dataset.section)));
