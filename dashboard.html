@@ -1122,73 +1122,81 @@ async function montarMapaOnibus(rota, alunos) {
     }
 
     async function carregarRotaCompleta() {
-      const codigo = document.getElementById("rota-codigo-input").value.trim();
-      if (!codigo) {
-        setRotaStatus("err", "Digite um código de rota (ex.: RT-001).");
-        return;
-      }
+  const codigo = document.getElementById("rota-codigo-input").value.trim();
+  if (!codigo) {
+    setRotaStatus("err", "Digite um código de rota (ex.: RT-004).");
+    return;
+  }
 
-      setRotaStatus("info", `Buscando dados da rota ${codigo}...`);
+  setRotaStatus("info", `Buscando dados da rota ${codigo}...`);
 
-      const [{ data: rota }, { data: alunos }, { data: veiculos }] = await Promise.all([
+  try {
+    const [{ data: rota, error: errRota }, { data: alunos, error: errAlunos }, { data: veiculos, error: errVeic }] =
+      await Promise.all([
         sb.from("mko_rotas").select("*").eq("codigo_rota", codigo).maybeSingle(),
         sb.from("mko_alunos").select("*").eq("codigo_rota", codigo),
         sb.from("mko_veiculos").select("*")
       ]);
 
-      const listaAlunos = alunos || [];
-      const totalPassageiros = listaAlunos.length;
-      const km = Number(rota?.km_ida_volta || 0);
-      const vanRef = (veiculos || []).find(v => Number(v.consumo_km_l) > 0);
-      const litrosEst = km && vanRef ? (km / Number(vanRef.consumo_km_l)).toFixed(1) : "—";
-      const capRef = vanRef?.capacidade ? Number(vanRef.capacidade) : null;
-      const ocupacaoPct = capRef ? Math.round((totalPassageiros / capRef) * 100) : null;
-
-      const passageirosHtml = listaAlunos.length
-        ? listaAlunos.map((a, i) => `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e2e8f0;">
-              <div>
-                <strong>${i + 1}. ${esc(a.nome || a.matricula)}</strong><br/>
-                <small style="color:#64748b;">Matrícula: ${esc(a.matricula || "—")} • CEP: ${esc(a.cep || "—")}</small>
-              </div>
-              <button class="btn btn-upload" type="button" data-idx="${i}">Ver fachada</button>
-            </div>
-          `).join("")
-        : `<p style="margin-top:8px;">Nenhum aluno vinculado a <code>${esc(codigo)}</code> em <code>mko_alunos</code>.</p>`;
-
-      document.getElementById("rota-detalhes").innerHTML = `
-        <h3>Rota ${esc(codigo)}${rota?.nome_rota ? ` — ${esc(rota.nome_rota)}` : ""}</h3>
-        <p>
-          <strong>Passageiros:</strong> ${totalPassageiros}
-          ${ocupacaoPct !== null ? `(${ocupacaoPct}% de ${capRef} lugares)` : ""}<br/>
-          <strong>Origem → Destino:</strong> ${esc(rota?.origem_cep || "—")} → ${esc(rota?.destino_cep || "—")}<br/>
-          <strong>KM Ida/Volta:</strong> ${km || "—"} • <strong>Diesel est.:</strong> ${litrosEst === "—" ? "—" : `${litrosEst} L`}<br/>
-          <strong>Status:</strong> ${esc(rota?.status || (rota ? "—" : "Não encontrada em mko_rotas"))}
-        </p>
-        <div style="margin-top:14px;">
-          <strong>Pontos de Embarque</strong>
-          <div id="lista-embarque">${passageirosHtml}</div>
-        </div>
-      `;
-
-      document.querySelectorAll("#lista-embarque button[data-idx]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const aluno = listaAlunos[Number(btn.dataset.idx)];
-          renderFachadaSomente(aluno?.cep || rota?.origem_cep, aluno?.nome || codigo);
-        });
-      });
-
-      const primeiro = listaAlunos[0];
-      renderFachadaSomente(primeiro?.cep || rota?.origem_cep || rota?.destino_cep, primeiro?.nome || codigo);
-      setRotaStatus("ok", `Rota ${codigo} carregada (${totalPassageiros} passageiro(s)).`);
+    if (errRota || errAlunos || errVeic) {
+      throw new Error((errRota || errAlunos || errVeic).message);
     }
 
-    // ===== NAVEGAÇÃO =====
-    document.querySelectorAll(".nav-item").forEach(btn => {
+    const listaAlunos = alunos || [];
+    const totalPassageiros = listaAlunos.length;
+    const km = Number(rota?.km_ida_volta || 0);
+    const vanRef = (veiculos || []).find(v => Number(v.consumo_km_l) > 0);
+    const litrosEst = km && vanRef ? (km / Number(vanRef.consumo_km_l)).toFixed(1) : "—";
+    const capRef = vanRef?.capacidade ? Number(vanRef.capacidade) : null;
+    const ocupacaoPct = capRef ? Math.round((totalPassageiros / capRef) * 100) : null;
+
+    const passageirosHtml = listaAlunos.length
+      ? listaAlunos.map((a, i) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e2e8f0;">
+            <div>
+              <strong>${i + 1}. ${esc(a.nome || a.matricula)}</strong><br/>
+              <small style="color:#64748b;">Matrícula: ${esc(a.matricula || "—")} • CEP: ${esc(a.cep || "—")}</small>
+            </div>
+            <button class="btn btn-upload" type="button" data-idx="${i}">Ver fachada</button>
+          </div>
+        `).join("")
+      : `<p style="margin-top:8px;">Nenhum aluno vinculado a <code>${esc(codigo)}</code>.</p>`;
+
+    document.getElementById("rota-detalhes").innerHTML = `
+      <h3>Rota ${esc(codigo)}${rota?.nome_rota ? ` — ${esc(rota.nome_rota)}` : ""}</h3>
+      <p>
+        <strong>Passageiros:</strong> ${totalPassageiros} ${ocupacaoPct !== null ? `(${ocupacaoPct}% de ${capRef} lugares)` : ""}<br/>
+        <strong>Origem → Destino:</strong> ${esc(rota?.origem_cep || "—")} → ${esc(rota?.destino_cep || "—")}<br/>
+        <strong>KM Ida/Volta:</strong> ${km || "—"} • <strong>Diesel est.:</strong> ${litrosEst === "—" ? "—" : `${litrosEst} L`}<br/>
+        <strong>Status:</strong> ${esc(rota?.status || "—")}
+      </p>
+      <div style="margin-top:14px;">
+        <strong>Pontos de Embarque</strong>
+        <div id="lista-embarque">${passageirosHtml}</div>
+      </div>
+    `;
+
+    document.querySelectorAll("#lista-embarque button[data-idx]").forEach(btn => {
       btn.addEventListener("click", () => {
-        renderSection(btn.dataset.unit, btn.dataset.section);
+        const aluno = listaAlunos[Number(btn.dataset.idx)];
+        renderFachadaSomente(aluno?.cep || rota?.origem_cep, aluno?.nome || codigo);
       });
     });
+
+    const primeiro = listaAlunos[0];
+    renderFachadaSomente(primeiro?.cep || rota?.origem_cep || rota?.destino_cep, primeiro?.nome || codigo);
+    setRotaStatus("ok", `Rota ${codigo} carregada (${totalPassageiros} passageiro(s)).`);
+
+    if (typeof montarMapaOnibus === "function") {
+      montarMapaOnibus(rota, listaAlunos).catch(err => {
+        console.warn("Mapa não carregou:", err);
+      });
+    }
+  } catch (err) {
+    setRotaStatus("err", "Erro ao consultar rota: " + err.message);
+  }
+}
+   
 
     // ===== AUTENTICAÇÃO E INICIALIZAÇÃO =====
     async function init() {
