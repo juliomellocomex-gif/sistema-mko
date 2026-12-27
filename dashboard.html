@@ -199,7 +199,6 @@
     .btn-download { background: var(--navy); color: #fff; }
     .btn-upload { background: var(--blue); color: #fff; }
     .btn-import { background: var(--green); color: #fff; }
-    .btn-waze { background: #0ea5e9; color: #fff; }
     .btn-del-solid { background: var(--red); color: #fff; }
     .btn-ai { background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%); color: #fff; }
     .btn-strategic {
@@ -211,25 +210,10 @@
       padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
 
-    .cols-hint {
-      font-size: 12px; color: var(--muted); background: #f8fafc; border: 1px dashed #cbd5e1;
-      border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; overflow-x: auto;
-    }
-    .model-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
-    .model-box h4 { margin: 0 0 8px; font-size: 13px; color: var(--navy); }
-    .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; font-size: 12px; color: #334155; }
-    .model-item { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
     .rt-status { padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; display: none; }
     .rt-status.info { display: block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
     .rt-status.ok   { display: block; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
     .rt-status.err  { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-
-    .summary-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
-    .pill-new { background: #dbeafe; color: #1e40af; }
-    .pill-upd { background: #fef3c7; color: #92400e; }
-    .pill-same { background: #e2e8f0; color: #334155; }
-    .pill-err { background: #fee2e2; color: #991b1b; }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -241,21 +225,9 @@
     .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
     .badge-new { background: #dbeafe; color: #1e40af; }
     .badge-upd { background: #fef3c7; color: #92400e; }
-    .badge-same { background: #e2e8f0; color: #475569; }
-    .badge-err { background: #fee2e2; color: #991b1b; }
     .badge-done { background: #dcfce7; color: #166534; }
     .table-wrap { overflow-x: auto; margin-top: 8px; }
 
-    /* Big Numbers KPIs & Charts */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .kpi-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 16px; position: relative; overflow: hidden;
-    }
-    .kpi-card::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--kpi-color, var(--blue)); }
-    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
-    .kpi-val { font-size: 24px; font-weight: 900; color: var(--text); margin-top: 4px; }
-    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 18px; }
     .chart-canvas { width: 100%; height: 220px; display: block; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
 
@@ -263,9 +235,6 @@
     .map-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-top: 16px; }
     @media (max-width: 980px) { .map-grid { grid-template-columns: 1fr; } }
     .map-box { height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; }
-    .mode-switch { display: inline-flex; gap: 6px; }
-    .mode-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer; }
-    .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .route-anim-wrap { position: relative; width: 100%; height: 100%; background: #070d19; }
     .route-anim-wrap canvas { width: 100%; height: 100%; display: block; }
     .route-hud-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none; }
@@ -274,52 +243,9 @@
     .route-progress-track { width: 100%; height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.25); overflow: hidden; margin-top: 6px; }
     .route-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #3b82f6, #38bdf8); transition: width 0.12s linear; }
     .waze-ext-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: #f0f9ff; border: 1px solid #bae6fd; font-size: 12px; color: #0c4a6e; }
-
-    .alt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .alt-card { background: rgba(2, 6, 23, 0.62); border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 12px; padding: 11px 12px; cursor: pointer; }
-    .alt-card.active { border-color: #22c55e; background: rgba(34, 197, 94, 0.12); }
-    .alt-title { font-size: 12px; font-weight: 800; color: #fff; }
-    .alt-meta { font-size: 11px; color: #93c5fd; margin-top: 4px; }
-
     .eta-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
-    .eta-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #f8fafc; cursor: pointer; }
-    .eta-item.active { border-color: var(--blue); background: #eff6ff; }
-    .eta-time { font-size: 11px; font-weight: 700; color: #1d4ed8; }
-    .eta-name { font-size: 13px; font-weight: 700; margin-top: 2px; }
-    .eta-cep { font-size: 11px; color: var(--muted); }
 
-    .ai-panel {
-      position: relative; overflow: hidden; margin-top: 18px; border-radius: 18px; padding: 20px;
-      background: linear-gradient(135deg, #070d19 0%, #0f172a 48%, #172554 100%);
-      color: #f8fafc; border: 1px solid rgba(96, 165, 250, 0.35); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
-    }
-    .ai-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .ai-score-card { display: flex; align-items: center; gap: 14px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 14px; padding: 10px 16px; }
-    .ai-ring { --pct: 0; --ring-color: #22c55e; width: 64px; height: 64px; border-radius: 999px; display: grid; place-items: center; background: conic-gradient(var(--ring-color) calc(var(--pct) * 1%), rgba(148, 163, 184, 0.2) 0); }
-    .ai-ring-inner { width: 50px; height: 50px; border-radius: 999px; background: #0b1220; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
-    .ai-score-num { font-size: 17px; font-weight: 900; color: #fff; }
-    .ai-score-sub { font-size: 9px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
-    .ai-meter { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; margin: 14px 0 16px; }
-    .ai-meter-fill { height: 100%; width: 0%; transition: width 0.65s cubic-bezier(.22,1,.36,1); }
-    .ai-pulse { width: 10px; height: 10px; border-radius: 999px; background: #22c55e; flex-shrink: 0; }
-    .intel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .intel-card { background: rgba(2, 6, 23, 0.58); border: 1px solid rgba(148, 163, 184, 0.24); border-top: 3px solid var(--ic, #38bdf8); border-radius: 12px; padding: 11px 12px; }
-    .intel-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
-    .intel-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #cbd5e1; }
-    .intel-status { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
-    .intel-val { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .intel-detail { font-size: 11px; color: #94a3b8; line-height: 1.4; }
-    .intel-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .intel-link-btn { font-size: 11px; font-weight: 700; color: #bae6fd; background: rgba(37, 99, 235, 0.24); border: 1px solid rgba(125, 211, 252, 0.35); padding: 5px 10px; border-radius: 8px; text-decoration: none; }
-    .ai-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .ai-section { background: rgba(15, 23, 42, 0.62); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 14px; padding: 14px; }
-    .ai-section-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #93c5fd; margin: 0 0 10px; }
-    .ai-list { display: flex; flex-direction: column; gap: 8px; }
-    .ai-item { background: rgba(2, 6, 23, 0.55); border-left: 3px solid var(--accent, #38bdf8); border-radius: 8px; padding: 9px 11px; font-size: 12px; line-height: 1.45; }
-    .ai-chip { display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; margin-right: 6px; text-transform: uppercase; background: rgba(56,189,248,0.22); color: #7dd3fc; }
-
-    .filter-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-    .filter-input, .filter-select { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13px; background: #fff; }
+    .filter-select { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13px; background: #fff; }
 
     /* MKO Turismo */
     .turismo-hero {
@@ -363,9 +289,6 @@
     .quote-kpi { background: rgba(2,6,23,0.55); border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 10px 12px; }
     .quote-kpi-l { font-size: 10px; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
     .quote-kpi-v { font-size: 16px; font-weight: 800; color: #fff; margin-top: 3px; }
-    .critique-banner { margin-top: 12px; padding: 11px 13px; border-radius: 12px; font-size: 12px; line-height: 1.45; border-left: 4px solid #22c55e; background: rgba(22,163,74,0.16); color: #dcfce7; }
-    .critique-banner.warn { border-left-color: #f59e0b; background: rgba(245,158,11,0.18); color: #fef3c7; }
-    .critique-banner.bad  { border-left-color: #ef4444; background: rgba(239,68,68,0.2); color: #fecaca; }
 
     /* Múltiplos eventos bar + IA Convite */
     .multi-events-bar {
@@ -390,6 +313,12 @@
     .ai-invite-field input, .ai-invite-field select, .ai-invite-field textarea {
       border-radius: 9px; border: 1px solid rgba(148,163,184,0.35);
       background: rgba(2,6,23,0.65); color: #fff; padding: 8px 10px; font-size: 12px; font-family: inherit;
+    }
+    .ai-status-line {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #c4b5fd;
+      min-height: 16px;
     }
 
     .promo-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; margin-top: 16px; }
@@ -575,19 +504,8 @@
 
     let activeMatrixKey = "rotas";
     let pendingRows = [];
-    let lastRouteSnapshot = null;
-    let aiScoreRaf = null;
     let mapInstance = null;
     let mapLayers = null;
-    const cepGeoCache = new Map();
-
-    let routeAnimState = {
-      rafId: null, playing: true, speed: 1, points: [], pathSamples: [],
-      totalLen: 0, dist: 0, lastTs: 0, wheelPhase: 0, routeCode: "",
-      sourceType: "3D Simulado", selectedStopIdx: 0, totalMinutes: 45,
-      viewMode: "3d", alternatives: [], selectedAltIdx: 0,
-      wazeEndpoints: { firstCep: "", firstLabel: "", firstCoord: null, lastCep: "", lastLabel: "", lastCoord: null, url: "", embedUrl: "" }
-    };
 
     let turismoState = {
       events: [...SP_EVENTS_RADAR],
@@ -606,23 +524,7 @@
 
     function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function fmtBRL(n) { return `R$ ${(Number(n) || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
-    function buildGoogleMapsUrl(cep) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}`; }
-    function buildWazeNavigateUrl(coord, cep) {
-      if (coord && Number.isFinite(coord.lat) && Number.isFinite(coord.lng)) return `https://www.waze.com/ul?ll=${coord.lat}%2C${coord.lng}&navigate=yes`;
-      return `https://www.waze.com/ul?q=${encodeURIComponent(`${String(cep || "").trim()}, Brasil`)}&navigate=yes`;
-    }
-    function buildWazeEmbedUrl(coord) {
-      if (!coord || !Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) return "";
-      return `https://embed.waze.com/iframe?zoom=14&lat=${coord.lat}&lon=${coord.lng}&ct=livemap`;
-    }
-
-    function stopRouteAnimation() {
-      if (routeAnimState.rafId) { cancelAnimationFrame(routeAnimState.rafId); routeAnimState.rafId = null; }
-      if (aiScoreRaf) { cancelAnimationFrame(aiScoreRaf); aiScoreRaf = null; }
-    }
-    function destroyMap() {
-      if (mapInstance) { try { mapInstance.remove(); } catch (_) {} mapInstance = null; mapLayers = null; }
-    }
+    function destroyMap() { if (mapInstance) { try { mapInstance.remove(); } catch (_) {} mapInstance = null; mapLayers = null; } }
     function normalizeVal(val, col, meta) {
       if (val === undefined || val === null || String(val).trim() === "") return null;
       if (meta.numeric.includes(col)) { const n = Number(String(val).replace(",", ".")); return Number.isNaN(n) ? null : n; }
@@ -665,14 +567,11 @@
       const lucroLiquido = receitaAlvo - custoTotalComTributos;
       const precoMinPax = custoTotalComTributos / paxPagantes;
       const precoLucroPax = receitaAlvo / paxPagantes;
-      let diagnostico = "Margem saudável para operação turística em SP.", nivel = "ok";
-      if (ocupPct < 70) { diagnostico = "Alerta crítico: ocupação abaixo de 70% exige ticket alto; avalie migrar para veículo menor."; nivel = "bad"; }
-      else if (cap < 25 && (ev.tipo === "Show" || ev.tipo === "Festival")) { diagnostico = "Atenção: van executiva em evento de massa costuma ter custo/PAX superior ao ônibus."; nivel = "warn"; }
-      return { cap, kml, paxPagantes, litros, custoDiesel, pedagio, comissao, refeicao, diaria, custoOperacional, tributosEst, custoTotalComTributos, receitaAlvo, lucroLiquido, precoMinPax, precoLucroPax, diagnostico, nivel };
+      return { cap, kml, paxPagantes, litros, custoDiesel, pedagio, comissao, refeicao, diaria, custoOperacional, tributosEst, custoTotalComTributos, receitaAlvo, lucroLiquido, precoMinPax, precoLucroPax };
     }
 
     function renderSection(unit, sectionKey) {
-      stopRouteAnimation(); destroyMap();
+      destroyMap();
       const unitObj = SECTIONS[unit], sec = unitObj?.items[sectionKey];
       if (!sec) return;
       document.getElementById("unit-badge").textContent = unitObj.badge;
@@ -899,24 +798,53 @@
     }
 
     // ===== EVENTOS EM SP (MÚLTIPLOS EVENTOS + IA DINÂMICA DE CONVITE + CONCLUÍDO) =====
-    function gerarConviteIA(ev, veic, calc, estilo, embarque, cta) {
-      const hooks = {
-        Urgência: `ÚLTIMAS VAGAS • ${ev.data}`,
-        VIP: `EXPERIÊNCIA MKO VIP • ${ev.local}`,
-        Família: `PASSEIO SEM ESTRESSE • ${ev.data}`,
-        Corporativo: `LOGÍSTICA EXECUTIVA • ${ev.local}`
+    function gerarConviteIA(ev, veic, calc, estilo, embarque, cta, variacaoIdx = 0) {
+      const hooksByStyle = {
+        Urgência: [
+          `ÚLTIMAS VAGAS • ${ev.data}`,
+          `FECHANDO EMBARQUE • ${ev.local}`,
+          `RESTAM POUCOS ASSENTOS • ${ev.data}`
+        ],
+        VIP: [
+          `EXPERIÊNCIA MKO VIP • ${ev.local}`,
+          `CONFORTO EXECUTIVO • ${ev.data}`,
+          `TRANSFER EXCLUSIVO MKO • ${ev.local}`
+        ],
+        Família: [
+          `PASSEIO SEM ESTRESSE • ${ev.data}`,
+          `DIA INESQUECÍVEL EM SP • ${ev.local}`,
+          `EMBARQUE TRANQUILO MKO • ${ev.data}`
+        ],
+        Corporativo: [
+          `LOGÍSTICA EXECUTIVA • ${ev.local}`,
+          `ROTA CORPORATIVA MKO • ${ev.data}`,
+          `PONTUALIDADE E CONFORTO • ${ev.local}`
+        ]
       };
-      const hook = hooks[estilo] || hooks.Urgência;
+      const pool = hooksByStyle[estilo] || hooksByStyle.Urgência;
+      const hook = pool[Math.abs(Number(variacaoIdx) || 0) % pool.length];
+      const veiculoLabel = `${veic.placa}${veic.modelo ? ` (${veic.modelo})` : ""}`;
+      const embLabel = embarque || "São Roque & Região";
+      const ctaLabel = cta || "Reserve já no WhatsApp!";
+
       const copy = [
         `${hook}`,
         `GRUPO MKO TURISMO apresenta: ${ev.nome}`,
-        `Embarque: ${embarque || "São Roque & Região"} • Destino: ${ev.local}`,
-        `Transporte: ${veic.placa} (${veic.modelo || veic.tipo || "Executivo"}) • ${calc.paxPagantes} vagas`,
+        `Embarque: ${embLabel} • Destino: ${ev.local}`,
+        `Transporte: ${veiculoLabel} • ${calc.paxPagantes} vagas`,
         `Valor por passageiro: ${fmtBRL(calc.precoLucroPax)} (ida e volta)`,
-        `${cta || "Garanta seu assento agora via WhatsApp!"}`,
+        `${ctaLabel}`,
         `${MKO_SHARE_URL}`
       ].join("\n");
-      return { hook, copy, cta: cta || "Garanta sua vaga agora!" };
+
+      return {
+        hook,
+        copy,
+        estilo: estilo || "Urgência",
+        embarque: embLabel,
+        cta: ctaLabel,
+        variacaoIdx: (Number(variacaoIdx) || 0) + 1
+      };
     }
 
     async function renderTurismoEventosDetalhadosView() {
@@ -935,7 +863,7 @@
       const calc = calcularOrcamentoEvento(ev, veic, turismoState.ocupPct, turismoState.margemPct, turismoState.dieselPrice);
       if (!turismoState.passageirosPorEvento[ev.id]) turismoState.passageirosPorEvento[ev.id] = [];
       if (!turismoState.invitesByEvent[ev.id]) {
-        turismoState.invitesByEvent[ev.id] = gerarConviteIA(ev, veic, calc, "Urgência", "São Roque Centro / Rodovia", "Reserve já no WhatsApp!");
+        turismoState.invitesByEvent[ev.id] = gerarConviteIA(ev, veic, calc, "Urgência", "São Roque Centro", "Reserve já no WhatsApp!", 0);
       }
       const inv = turismoState.invitesByEvent[ev.id];
 
@@ -976,6 +904,7 @@
             <div class="ai-invite-field"><label>Chamada (CTA)</label><input id="ia-cta" value="${esc(inv.cta || "Reserve já no WhatsApp!")}" /></div>
           </div>
           <div class="ai-invite-field" style="margin-top:10px;"><label>Texto do Convite Gerado</label><textarea id="ia-copy" rows="4">${esc(inv.copy)}</textarea></div>
+          <div class="ai-status-line" id="ia-status-line">Pronto • Variação #${inv.variacaoIdx || 1}</div>
         </div>
 
         <div class="promo-grid">
@@ -1036,22 +965,55 @@
         renderTurismoEventosDetalhadosView();
       });
 
-      document.getElementById("btn-ia-gerar-convite").addEventListener("click", async () => {
+      const btnIa = document.getElementById("btn-ia-gerar-convite");
+      const statusLine = document.getElementById("ia-status-line");
+      btnIa.addEventListener("click", async () => {
         const estilo = document.getElementById("ia-estilo").value;
         const embarque = document.getElementById("ia-embarque").value;
         const cta = document.getElementById("ia-cta").value;
-        let gerado = gerarConviteIA(ev, veic, calc, estilo, embarque, cta);
+        const prevLabel = btnIa.textContent;
+        const nextVar = turismoState.invitesByEvent[ev.id]?.variacaoIdx || 0;
+
+        btnIa.disabled = true;
+        btnIa.textContent = "Gerando...";
+        if (statusLine) statusLine.textContent = "Gerando convite dinâmico...";
+
+        let gerado = gerarConviteIA(ev, veic, calc, estilo, embarque, cta, nextVar);
+        let origem = "IA Local MKO";
+
         if (window.MKO_AI_CONFIG?.enabled && window.MKO_AI_CONFIG?.endpoint) {
           try {
-            const res = await fetch(window.MKO_AI_CONFIG.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: ev, vehicle: veic, calc, estilo, embarque, cta }) });
-            const j = await res.json();
-            if (j?.copy) gerado.copy = j.copy;
-          } catch (_) {}
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 8000);
+            const res = await fetch(window.MKO_AI_CONFIG.endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: controller.signal,
+              body: JSON.stringify({ event: ev, vehicle: veic, calc, estilo, embarque, cta })
+            });
+            clearTimeout(timer);
+            if (res.ok) {
+              const j = await res.json();
+              if (j?.copy) {
+                gerado.copy = String(j.copy);
+                origem = "Endpoint IA";
+              }
+            }
+          } catch (err) {
+            console.warn("Endpoint IA indisponível, usando fallback local:", err);
+            origem = "Fallback Local (endpoint offline)";
+          }
         }
-        gerado.estilo = estilo; gerado.embarque = embarque;
+
         turismoState.invitesByEvent[ev.id] = gerado;
-        document.getElementById("ia-copy").value = gerado.copy;
+        const ta = document.getElementById("ia-copy");
+        if (ta) ta.value = gerado.copy;
         drawMkoEventPromoArt(ev, veic, calc, gerado);
+
+        if (statusLine) statusLine.textContent = `${origem} • Variação #${gerado.variacaoIdx} • Gancho: ${gerado.hook}`;
+        btnIa.disabled = false;
+        btnIa.textContent = "✓ Gerado";
+        setTimeout(() => { btnIa.textContent = prevLabel; }, 1800);
       });
 
       document.getElementById("ia-copy").addEventListener("input", e => {
